@@ -41,7 +41,7 @@ function article(a){
  if(key==='dialogue')content=`<h2>${esc(a.title)}’s dialogue</h2><p class="prose">Open a quest to read its dialogue. Contains story spoilers.</p>${a.quests.map((q,i)=>`<details class="dialogue"><summary>${i+1}. ${esc(q.title)}</summary>${Object.entries(q.dialogue||{}).map(([phase,lines])=>`<h3>${esc(phase)}</h3>${lines.map(line=>`<p class="prose">“${esc(line)}”</p>`).join('')}`).join('')}</details>`).join('')}`;
  if(key==='notes')content=`<h2>Sources & accuracy</h2><p class="prose">${esc(a.source)}.</p>${a.verificationNote?`<p class="note">${esc(a.verificationNote)}</p>`:''}<div class="note">${a.verified?'The listed data was read from the open Studio project on '+esc(snapshotDateLabel(a))+'. This is a configuration check, not confirmation that the published Roblox version has the same values.':'This article is based on saved design notes and project artwork. Some details are still being checked.'}</div><p class="prose">Honeywild is in development. If an in-game value differs, follow the game’s current display.</p>`;
  if(key==='overview'&&a.category==='bees')content=beeOverview(a);
- if(key==='overview')content=planningActions(a)+(upgradePlannerView(a)??progressionView(a)??fieldDetailView(a)??updatesView(a)??knowledgeView(a)??planningView(a)??discoveryView(a)??content);
+ if(key==='overview')content=planningActions(a)+(synergyView(a)??upgradePlannerView(a)??progressionView(a)??fieldDetailView(a)??updatesView(a)??knowledgeView(a)??planningView(a)??discoveryView(a)??content);
  $('#article-content').innerHTML=content;
  if(a.category==='bees')bindBeeOverview(a);
  bindDiscovery(a,key);
@@ -50,6 +50,7 @@ function article(a){
  bindCurrentGuide(a,key);
  bindProgression(a,key);
  bindUpgradePlanner(a,key);
+ bindSynergies(a,key);
  bindFieldDetail(a,key);
  bindSectionLinks(a,key);
  bindReference(a,key);
@@ -78,7 +79,7 @@ function render(){
  document.title=`${categoryName(id)} · ${WIKI_NAME} Wiki`;
  const list=ARTICLES.filter(a=>id==='tools'?a.type==='Tool':id==='bags'?a.type==='Bag':a.category===id);
  $('#main').innerHTML=`<div class="breadcrumb"><a href="#home">Home</a><span>/</span><span>${categoryName(id)}</span></div><div class="directory-heading"><div><div class="eyebrow">EXPLORE / ${list.length} ARTICLES</div><h1>${categoryName(id)}</h1><p class="lead">${CATEGORY_COPY[id]||(id==='tools'?'Compare gathering patterns, base stats, and tool passives.':'Find the right capacity for your next field trip.')}</p></div>${icon(id)}</div><div class="directory-controls"><label for="directory-filter">Filter articles<input id="directory-filter" type="search" maxlength="100" placeholder="Name, rarity, or color…"></label><span id="directory-count" role="status"></span></div><div id="directory-results"></div><div class="pagination"><button id="load-more" aria-controls="directory-results">Load more</button></div>`;
- if(id==='bees'){document.querySelector('.directory-heading').insertAdjacentHTML('afterend','<nav class="bee-guide-nav" aria-label="Bee guide sections"><button data-bee-jump="bee-obtaining">Obtaining bees</button><button data-bee-jump="bee-levels">Bee levels</button><button data-bee-jump="bee-colors">Bee colors</button></nav>');$('#main').insertAdjacentHTML('beforeend',beeGuide());}
+ if(id==='bees'){document.querySelector('.directory-heading').insertAdjacentHTML('afterend','<nav class="bee-guide-nav" aria-label="Bee guide sections"><button data-bee-jump="bee-obtaining">Obtaining bees</button><button data-bee-jump="bee-levels">Bee levels</button><button data-bee-jump="bee-colors">Bee colors</button><a href="#hive-synergies">Hive Synergies</a></nav>');$('#main').insertAdjacentHTML('beforeend',beeGuide());}
  document.querySelector('.directory-heading').insertAdjacentHTML('afterend',discoveryShortcuts(id));
  mountDirectory(list);
  if(id==='bees')bindBeeGuide();

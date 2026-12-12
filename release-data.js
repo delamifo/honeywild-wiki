@@ -1,5 +1,16 @@
 const WIKI_RELEASES=[
 {
+  "date": "2026-12-12",
+  "kind": "Wiki feature",
+  "title": "Hive Synergies",
+  "changes": [
+    "Browse 133 formations across eight shapes and the Amulet Calibration task.",
+    "Find recipes by bee or bonus, switch between normal and Ascended portraits, and share a recipe link.",
+    "Check starter slots, conversion training, repeatable drops and shared bonus limits."
+  ],
+  "links": ["hive-synergies", "bees", "hive-expansion"]
+},
+{
   "date": "2026-11-25",
   "kind": "Partial configuration refresh",
   "title": "Lower Sahara, Wellkeeper Bear & six shop offers",

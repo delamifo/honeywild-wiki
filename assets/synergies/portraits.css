@@ -1,0 +1,72 @@
+/* The sheet contains each normal portrait, followed immediately by its Ascended variant. */
+.bee-face {
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--bee-size, 54px);
+  aspect-ratio: 1;
+  background: url('./portraits.jpg') no-repeat;
+  background-size: 1150% 667.5%;
+}
+.bee-face[data-bee="BasicBee"] { background-position: 0.0000000% 0.0000000%; }
+.bee-face[data-bee="BasicBee"][data-ascended="true"] { background-position: 9.5238095% 0.0000000%; }
+.bee-face[data-bee="HappyBee"] { background-position: 19.0476190% 0.0000000%; }
+.bee-face[data-bee="HappyBee"][data-ascended="true"] { background-position: 28.5714286% 0.0000000%; }
+.bee-face[data-bee="QuickBee"] { background-position: 38.0952381% 0.0000000%; }
+.bee-face[data-bee="QuickBee"][data-ascended="true"] { background-position: 47.6190476% 0.0000000%; }
+.bee-face[data-bee="NoobBee"] { background-position: 57.1428571% 0.0000000%; }
+.bee-face[data-bee="NoobBee"][data-ascended="true"] { background-position: 66.6666667% 0.0000000%; }
+.bee-face[data-bee="SourBee"] { background-position: 76.1904762% 0.0000000%; }
+.bee-face[data-bee="SourBee"][data-ascended="true"] { background-position: 85.7142857% 0.0000000%; }
+.bee-face[data-bee="CharmBee"] { background-position: 95.2380952% 0.0000000%; }
+.bee-face[data-bee="CharmBee"][data-ascended="true"] { background-position: 0.0000000% 17.6211454%; }
+.bee-face[data-bee="EpicBee1"] { background-position: 9.5238095% 17.6211454%; }
+.bee-face[data-bee="EpicBee1"][data-ascended="true"] { background-position: 19.0476190% 17.6211454%; }
+.bee-face[data-bee="EpicBee2"] { background-position: 28.5714286% 17.6211454%; }
+.bee-face[data-bee="EpicBee2"][data-ascended="true"] { background-position: 38.0952381% 17.6211454%; }
+.bee-face[data-bee="EpicBee3"] { background-position: 47.6190476% 17.6211454%; }
+.bee-face[data-bee="EpicBee3"][data-ascended="true"] { background-position: 57.1428571% 17.6211454%; }
+.bee-face[data-bee="TsunamiBee"] { background-position: 66.6666667% 17.6211454%; }
+.bee-face[data-bee="TsunamiBee"][data-ascended="true"] { background-position: 76.1904762% 17.6211454%; }
+.bee-face[data-bee="SparkleBee"] { background-position: 85.7142857% 17.6211454%; }
+.bee-face[data-bee="SparkleBee"][data-ascended="true"] { background-position: 95.2380952% 17.6211454%; }
+.bee-face[data-bee="LunarBee"] { background-position: 0.0000000% 35.2422907%; }
+.bee-face[data-bee="LunarBee"][data-ascended="true"] { background-position: 9.5238095% 35.2422907%; }
+.bee-face[data-bee="EmberBee"] { background-position: 19.0476190% 35.2422907%; }
+.bee-face[data-bee="EmberBee"][data-ascended="true"] { background-position: 28.5714286% 35.2422907%; }
+.bee-face[data-bee="SproutBee"] { background-position: 38.0952381% 35.2422907%; }
+.bee-face[data-bee="SproutBee"][data-ascended="true"] { background-position: 47.6190476% 35.2422907%; }
+.bee-face[data-bee="BubbleBee"] { background-position: 57.1428571% 35.2422907%; }
+.bee-face[data-bee="BubbleBee"][data-ascended="true"] { background-position: 66.6666667% 35.2422907%; }
+.bee-face[data-bee="SolarBee"] { background-position: 76.1904762% 35.2422907%; }
+.bee-face[data-bee="SolarBee"][data-ascended="true"] { background-position: 85.7142857% 35.2422907%; }
+.bee-face[data-bee="FrostBee"] { background-position: 95.2380952% 35.2422907%; }
+.bee-face[data-bee="FrostBee"][data-ascended="true"] { background-position: 0.0000000% 52.8634361%; }
+.bee-face[data-bee="StormBee"] { background-position: 9.5238095% 52.8634361%; }
+.bee-face[data-bee="StormBee"][data-ascended="true"] { background-position: 19.0476190% 52.8634361%; }
+.bee-face[data-bee="PetalBee"] { background-position: 28.5714286% 52.8634361%; }
+.bee-face[data-bee="PetalBee"][data-ascended="true"] { background-position: 38.0952381% 52.8634361%; }
+.bee-face[data-bee="CrystalBee"] { background-position: 47.6190476% 52.8634361%; }
+.bee-face[data-bee="CrystalBee"][data-ascended="true"] { background-position: 57.1428571% 52.8634361%; }
+.bee-face[data-bee="CandyBee"] { background-position: 66.6666667% 52.8634361%; }
+.bee-face[data-bee="CandyBee"][data-ascended="true"] { background-position: 76.1904762% 52.8634361%; }
+.bee-face[data-bee="ShadowBee"] { background-position: 85.7142857% 52.8634361%; }
+.bee-face[data-bee="ShadowBee"][data-ascended="true"] { background-position: 95.2380952% 52.8634361%; }
+.bee-face[data-bee="MusicBee"] { background-position: 0.0000000% 70.4845815%; }
+.bee-face[data-bee="MusicBee"][data-ascended="true"] { background-position: 9.5238095% 70.4845815%; }
+.bee-face[data-bee="TerraBee"] { background-position: 19.0476190% 70.4845815%; }
+.bee-face[data-bee="TerraBee"][data-ascended="true"] { background-position: 28.5714286% 70.4845815%; }
+.bee-face[data-bee="RainBee"] { background-position: 38.0952381% 70.4845815%; }
+.bee-face[data-bee="RainBee"][data-ascended="true"] { background-position: 47.6190476% 70.4845815%; }
+.bee-face[data-bee="HoneycombBee"] { background-position: 57.1428571% 70.4845815%; }
+.bee-face[data-bee="HoneycombBee"][data-ascended="true"] { background-position: 66.6666667% 70.4845815%; }
+.bee-face[data-bee="NeonBee"] { background-position: 76.1904762% 70.4845815%; }
+.bee-face[data-bee="NeonBee"][data-ascended="true"] { background-position: 85.7142857% 70.4845815%; }
+.bee-face[data-bee="RoseBee"] { background-position: 95.2380952% 70.4845815%; }
+.bee-face[data-bee="RoseBee"][data-ascended="true"] { background-position: 0.0000000% 88.1057269%; }
+.bee-face[data-bee="MagnetBee"] { background-position: 9.5238095% 88.1057269%; }
+.bee-face[data-bee="MagnetBee"][data-ascended="true"] { background-position: 19.0476190% 88.1057269%; }
+.bee-face[data-bee="PearlBee"] { background-position: 28.5714286% 88.1057269%; }
+.bee-face[data-bee="PearlBee"][data-ascended="true"] { background-position: 38.0952381% 88.1057269%; }
+.bee-face[data-bee="ClockBee"] { background-position: 47.6190476% 88.1057269%; }
+.bee-face[data-bee="ClockBee"][data-ascended="true"] { background-position: 57.1428571% 88.1057269%; }
+
