@@ -193,3 +193,40 @@ body:has(.id-dialog[open]){overflow:hidden}
 .id-anchor:hover{border-color:gold;background:#41321b}
 @container(max-width:810px){.id-filters .id-modes{grid-column:1/-1}.id-presets{gap:7px}}
 @container(max-width:380px){.id-portrait .id-art{width:61%}.id-phases{font-size:12px}}
+.ideas .id-rate{display:block;color:#b9eb9a;font:500 14px/1.35 var(--title);margin-top:5px}
+.id-sheet .id-rate{margin-top:10px;font-size:16px}
+.id-harvest{background:#332a18;border:1px solid var(--rim);border-radius:14px;padding:17px}
+.id-harvest .id-winner{font:500 20px/1.35 var(--title);color:#ffdc76;margin:17px 0 11px}
+.id-yields{display:grid;gap:6px;margin-bottom:14px}
+.id-yields .id-yield{display:grid;grid-template-columns:46px minmax(160px,1fr) 100px minmax(80px,1.8fr) 76px;align-items:center;text-align:left;gap:14px;padding:10px 15px;background:#282112;border:1px solid #554325}
+.id-yield .idea-bee-art{width:46px;height:46px;border-radius:6px}
+.id-yield-name{font-size:19px;color:#ffe9b9}
+.id-yield-result{font-size:22px;text-align:right;color:#c2f2a0}
+.id-yield small{display:block;font:400 13px/1.3 var(--title);color:var(--dim);margin-top:2px}
+.id-yield meter{width:100%;height:21px;appearance:none;background:transparent}
+.id-yield meter::-webkit-meter-bar{background:#4e4127;border:0;border-radius:6px}
+.id-yield meter::-webkit-meter-optimum-value{background:#91c879;border-radius:6px}
+.id-yield:first-child meter::-webkit-meter-optimum-value{background:#ffcf54}
+.id-yield:first-child{border-color:#b89141}
+.id-yield:first-child .id-yield-result{color:#ffd75a}
+@container(max-width:690px){
+  .id-tabs span{display:none}
+  .id-yields .id-yield{grid-template-columns:38px minmax(0,1fr) 86px 63px;gap:6px 10px;padding:10px}
+  .id-yield .idea-bee-art{width:38px;height:38px}
+  .id-yield meter{grid-column:1/-1;grid-row:2;height:13px}
+  .id-yield-name{font-size:17px}
+  .id-harvest{padding:10px}
+}
+@container(max-width:500px){
+  .id-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+  .id-tabs button,.id-tabs button[aria-pressed=true]{padding:7px 0}
+  .id-tabs span{display:inline-block}
+  .id-yields .id-yield{grid-template-columns:36px minmax(0,1fr) 58px;gap:3px 8px}
+  .id-yield-load{grid-column:2;font-size:13px;color:var(--dim)}
+  .id-yield-load small{display:inline;margin-left:4px}
+  .id-yield-result{grid-column:3;grid-row:1/3;font-size:19px}
+  .id-yield .idea-bee-art{grid-row:1/3;width:36px;height:36px}
+  .id-yield meter{grid-row:3}
+  .id-yield-name small{font-size:12px}
+  .id-harvest .id-presets button{font-size:14px}
+}

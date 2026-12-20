@@ -34,7 +34,8 @@ const beeIdeas = (() => {
     comb: token('Wax Seal', 'Gather', 30, 5, 20, 'Your next three full hive deliveries within 30 seconds take 20% less time. Partial loads save the seal for a full one.'),
     steam: token('Kettle Call', 'Gather', 30, 6, 24, 'Start conversion within 20 seconds. Every third hive delivery takes half the usual time, up to three times on this visit.'),
     mender: token('Patch Up', 'Both', 30, 5, 18, 'Restore 5 energy to your most tired awake bee. At full energy the patch is wasted.'),
-    dusk: token('Dusk Bell', 'Both', 25, 6, 24, 'Give your hive +10% ability rate for 12 seconds. At dusk or night, your next non-Link pickup extends it once by 6 seconds.')
+    dusk: token('Dusk Bell', 'Both', 25, 6, 24, 'Give your hive +10% ability rate for 12 seconds. At dusk or night, your next non-Link pickup extends it once by 6 seconds.'),
+    garland: token('Garland', 'Gather', 30, 6, 24, 'For 12 seconds, the first three different Gatherer species to finish a full gather each add a petal. At three petals, their next gathers within 8 seconds take half the usual time. Each bee gets one faster gather. A partial set expires without a bonus.')
   };
 
   // Base gather amount / seconds, convert amount / seconds, speed, energy, attack, optional independent hit interval.
@@ -48,7 +49,7 @@ const beeIdeas = (() => {
     'Picks fights with its own reflection. Still waiting for a rematch.',
     'A cheap first fighter. Save its one hard hit for a sturdy target.',
     'Sharp Sting gains one extra charge. The next two hits within 6 seconds each deal 50% more damage.', 'Barbed red eyes and a sharp sideways smile.');
-  bee('Poppy','Regular','Gatherer','Red','Bloom',[10,4,55,5,11,38,0.8],'red',
+  bee('Poppy','Regular','Gatherer','Red','Bloom',[12,4,55,5,11,38,0.8],'red',
     'Keeps a spare poppy behind one antenna in case a friend forgets theirs.',
     'A single red boost. Take it to red fields and let other bees do the fighting.',
     'When Poppy rolls Red Boost, it has a 10% chance to drop three Red Boost tokens instead of one.', 'Scarlet poppy eyes with dark seed centers and a tiny smile.');
@@ -60,7 +61,7 @@ const beeIdeas = (() => {
     'Calls everyone in for dinner, including bees that have already eaten.',
     'An early way to collect loose drops. Its own gathering is weak.',
     '+3% bee speed.', 'Gold whistle eyes and a little round mouth.');
-  bee('Dew','Regular','Gatherer','Blue','Bloom',[10,4,55,5,11,38,0.8],'blue',
+  bee('Dew','Regular','Gatherer','Blue','Bloom',[12,4,55,5,11,38,0.8],'blue',
     'Practices holding a single drop on its head all the way home.',
     'One blue boost. Makes a blue patch worth staying on for a few more cuts.',
     'When Dew rolls Blue Boost, it has a 10% chance to drop three Blue Boost tokens instead of one.', 'Two bright water drops and a ripple smile.');
@@ -107,7 +108,7 @@ const beeIdeas = (() => {
     'Wants a hug. Offers a very detailed safety briefing first.',
     'Stand inside a pack and time the shield. Safe kiting leaves the quills unused.',
     'Quill Fan can hit a fourth enemy.', 'Banded quill eyes and a worried little frown.');
-  bee('Squall','Rare','Gatherer','Blue','Scout',[14,3.5,72,5,15,34,1.8],'static',
+  bee('Squall','Rare','Gatherer','Blue','Scout',[17,3.5,72,5,15,34,1.8],'static',
     'Races the wind to the end of the field and always demands a head start.',
     'Line up a full row, then cut into the wind. Turning at the edge wastes the gust.',
     'Tailwind reaches a fifth flower.', 'Two curled wind eyes under a pale front of cloud.');
@@ -128,7 +129,7 @@ const beeIdeas = (() => {
     'Collects scary titles. Secretly warms cold tea for the nursery.',
     'Spend energy for two heavy hits. A long boss fight can leave Demon asleep.',
     'Ember Pact costs 2 energy and requires 4.', 'Curved ivory horns, golden eyes and two fangs.');
-  bee('Nimbus','Epic','Gatherer','Blue','Bloom',[20,4,130,5,12,42,2.2],'rain blue',
+  bee('Nimbus','Epic','Gatherer','Blue','Bloom',[27,4,130,5,12,42,2.2],'rain blue',
     'Finds the driest flower in a field and gives it a private rainstorm.',
     'Set up wet flowers for Frost. Its blue boost still helps when no ice bee is nearby.',
     'Pocket Shower wets a fourth flower.', 'A white cloud, dangling lightning and a laughing face.');
@@ -150,7 +151,7 @@ const beeIdeas = (() => {
     'Bring back a nearly full bag to unload in one surge. Short runs rarely fill it enough.',
     'Whale Fall needs a 60% full bag instead of 75%.', 'Two deep blue waves breaking over a whale’s smile.');
 
-  bee('Marigold','Regular','Gatherer','Red','Bloom',[11,4,40,5,10,35,0.7],'red',
+  bee('Marigold','Regular','Gatherer','Red','Bloom',[13,4,40,5,10,35,0.7],'red',
     'Counts its petals after every landing and always finds one more.',
     'An extra source of Red Boost. Bigger gathers than Poppy, but a slower return and smaller hive loads.',
     'Gather one extra nectar per trip during Red Boost.', 'Orange rosette eyes with amber centers.');
@@ -162,7 +163,7 @@ const beeIdeas = (() => {
     'Flashes twice for a friend and three times for a snack.',
     'Another early Link carrier. Trade Whistle’s larger hive loads for a blue Relay slot.',
     'This bee gains 5 energy.', 'Twin beacon lights with bright lemon centers.');
-  bee('Clover','Uncommon','Gatherer','Colorless','Bloom',[12,4,57,5,12,39,1],'clover',
+  bee('Clover','Uncommon','Gatherer','Colorless','Bloom',[15,4,57,5,12,39,1],'clover',
     'Presses its favorite leaves between two flakes of wax.',
     'Stay on a small patch and cut each marked flower once. A depleted patch wastes the marks.',
     'Lucky Patch lasts 3 seconds longer.', 'Two four-leaf clovers and a crooked smile.');
@@ -174,7 +175,7 @@ const beeIdeas = (() => {
     'Patches torn wings. Sometimes patches perfectly good wings for practice.',
     'Keep one tired bee on its feet. Sleeping bees need Drowsy instead.',
     'Patch Up restores 7 energy.', 'Two crossed bandages with pink pads.');
-  bee('Dandelion','Rare','Gatherer','Colorless','Scout',[15,3.5,82,5,14,38,1.9],'drift white',
+  bee('Dandelion','Rare','Gatherer','Colorless','Scout',[18,3.5,82,5,14,38,1.9],'drift white',
     'Makes wishes for the whole hive and forgets to save one for itself.',
     'Loop back to a seeded flower before the next gust. A straight route loses the bonus.',
     'Seed Drift gives you 5 more seconds to return.', 'Pale seed heads on green stems.');
@@ -186,6 +187,18 @@ const beeIdeas = (() => {
     'Rings a bell for the last flower to close each evening.',
     'Use a manual pickup to extend the evening chorus. Daylight leaves a shorter window.',
     'Dusk Bell adds 8 seconds at dusk or night.', 'Indigo bells with small golden clappers.');
+  bee('Sickle','Rare','Gatherer','Red','Bloom',[22,4,54,5,11,44,1.3],'red',
+    'Trims the whole field to one height. Leaves the tallest poppy standing.',
+    'A dependable red harvester with a single familiar boost. It takes big cuts but carries little back at the hive.',
+    'After a full gather, Sickle takes 0.5 seconds less on its next gather. A partial gather resets the bonus.', 'Two curved silver blades with amber handles.');
+  bee('Zipper','Epic','Gatherer','Colorless','Scout',[15,2,68,5,17,28,1.5],'speed',
+    'Draws a zigzag between the flowers and calls it a shortcut.',
+    'Its quick, small gathers suit a field other bees have picked over. Fast work burns through 28 energy, so pair it with a bee that helps it rest.',
+    'Every third consecutive full gather costs Zipper no energy. A partial gather breaks the streak.', 'Two bright zipper pulls with interlocking silver teeth.');
+  bee('Orchid','Legendary','Gatherer','Red','Bloom',[35,3.5,110,5,12,39,2.5],'garland',
+    'Saves a place in every garland for the very first flower it ever visited.',
+    'Takes huge loads from untouched flowers. On a depleted field it struggles to fill a load or finish a garland. Give it two different gathering partners.',
+    'A completed Garland gives its three contributors 12 seconds to use their faster gather.', 'Violet orchid eyes with golden throats and a crown of three petals.');
   const order = ['Regular','Uncommon','Rare','Epic','Legendary'];
   bees.sort((a,b)=>order.indexOf(a.rarity)-order.indexOf(b.rarity));
 
@@ -207,7 +220,10 @@ const beeIdeas = (() => {
     ['Kiln Crew','Line','Honeycomb','Wax','Mason','Mason finishes its next full load 15% faster after Wax Seal ends.'],
     ['Lighthouse','Triangle','Rain','Beacon','Mender','Patch Up restores 2 extra energy during rain.'],
     ['Tea Break','Line','Candy','Kettle','Vesper','The first Kettle Call delivery after Dusk Bell takes 20% less time.'],
-    ['Fair Wind','Triangle','Petal','Dandelion','Squall','Tailwind crossing a Seed Drift flower lets Dandelion collect the seed from up to 3 studs away.']
+    ['Fair Wind','Triangle','Petal','Dandelion','Squall','Tailwind crossing a Seed Drift flower lets Dandelion collect the seed from up to 3 studs away.'],
+    ['First Cut','Line','Sprout','Sickle','Marigold','When Sickle takes a full load, the next gather by each of Sprout and Marigold within 8 seconds collects up to 3 more nectar. One stored bonus per bee.'],
+    ['Quiet Hour','Triangle','Quick','Zipper','Drowsy','A Power Nap that reaches Zipper shortens its rest by an extra 3 seconds. Quick and Drowsy each gain 4 energy.'],
+    ['Flower Crown','Triangle','Petal','Orchid','Poppy','A full gather from this Petal Bee can supply one petal to Garland and earn the faster gather. Poppy and Orchid each gain 5 energy.']
   ];
   // Each row gives the copy count, distinct species count and highest active tier.
   const tags = {

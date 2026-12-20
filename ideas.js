@@ -7,7 +7,11 @@ function mountIdeas(main) {
   const carriers = id => bees.filter(b => dropsFor(b).includes(id));
   const options = field => [...new Set(bees.map(b => b[field]))].map(x => `<option>${x}</option>`).join('');
   const query = new URLSearchParams(location.hash.split('?')[1]);
-  const tabs = {bees:'Bees',tokens:'Tokens',hive:'Tags & synergies'};
+  const tabs = {bees:'Bees',gather:'Gathering',tokens:'Tokens',hive:'Tags & synergies'};
+  const gatherers = bees.filter(b=>b.role==='Gatherer');
+  const tabCounts = {bees:bees.length,gather:gatherers.length,tokens:Object.keys(tokens).length};
+  const gatherRate = b => b.stats[0]/b.stats[1];
+  const fmtRate = n => Number(n.toFixed(2));
   let view = Object.hasOwn(tabs,query.get('tab')) ? query.get('tab') : 'bees';
   let flat = false, asc = false, focusBee, list = bees, size = 25;
   main.innerHTML = `<div class="ideas">
@@ -18,7 +22,7 @@ function mountIdeas(main) {
       <div class="id-flight" role="img" aria-label="Poppy, Match and Mantis Bee">${['poppy','match','mantis'].map(id=>ideaBeeArt(id)).join('')}</div>
     </div>
     <div class="id-tabs" role="group" aria-label="Explore ideas">${Object.entries(tabs).map(([key,title]) =>
-      `<button data-idea-tab="${key}">${title}${key==='hive'?'':` <span>${key==='bees'?bees.length:Object.keys(tokens).length}</span>`}</button>`).join('')}</div>
+      `<button data-idea-tab="${key}">${title}${tabCounts[key]?` <span>${tabCounts[key]}</span>`:''}</button>`).join('')}</div>
     <div data-section="bees">
       <div class="id-filters">
         <label>${icon('search')}<input type="search" aria-label="Search bee concepts" placeholder="Find a bee, token or tag" maxlength="70"></label>
@@ -29,6 +33,7 @@ function mountIdeas(main) {
       <div class="id-count"><span role="status"></span><button data-reset hidden>Clear filters</button></div>
       <div class="id-grid"></div>
     </div>
+    <div data-section="gather" hidden></div>
     <div data-section="tokens" hidden></div>
     <div data-section="hive" hidden></div>
     <dialog aria-labelledby="id-name" class="id-dialog"></dialog>
@@ -59,12 +64,57 @@ function mountIdeas(main) {
         <span class="id-stage">${badge(b)}${art(b,flat)}</span>
         <span class="id-body"><strong>${b.name}</strong>
           <span class="id-meta"><b data-role="${b.role}">${b.role}</b> · ${b.trait}</span>
+          ${b.role==='Gatherer'?`<span class="id-rate">${fmtRate(gatherRate(b))} nectar/s base</span>`:''}
           <span class="id-drops">${dropsFor(b).map(id=>`<span>${ideaTokenIcon(id)}${tokens[id].name}${b.ascDrops.includes(id)?' · Ascended':''}</span>`).join('')||'<span>No tokens</span>'}
             ${b.passive?`<span class="id-passive-label">Passive · ${b.passive[0]}</span>`:''}</span>
         </span>
       </button>`).join('') || '<p class="id-empty">No bees match. Try a different name or clear the filters.</p>';
   }
 
+  function renderGathering() {
+    const pane = find('[data-section="gather"]');
+    pane.innerHTML = `
+      <div class="id-intro"><h2>Which bee fills the bag fastest?</h2>
+        <p>Orchid takes big loads from full flowers. Zipper makes smaller cuts twice as often as Sickle. Try a patch with just 12 nectar left on each flower to see who comes out ahead.</p></div>
+      <div class="id-harvest">
+        <div class="id-presets" role="group" aria-label="Nectar per flower">
+          <button data-left="full" aria-pressed="true">Full flowers</button>
+          <button data-left="12" aria-pressed="false">12 nectar left</button>
+          <label><input type="checkbox" id="id-travel"> Fly 8 studs between flowers</label>
+        </div>
+        <p class="id-winner" role="status"></p>
+        <div class="id-yields"></div>
+        <small>Level 1 estimate. Each bee takes up to the nectar left on one flower. Divide that amount by gather time plus any flight time. Each visit starts with a fresh target. This leaves out bonuses, token casts, rest, bag limits and conversion.</small>
+      </div>`;
+    const choices=pane.querySelectorAll('[data-left]');
+    const travel=find('#id-travel');
+    function calculate() {
+      const supply=Number(pane.querySelector('[aria-pressed=true]').dataset.left)||Infinity;
+      const distance=travel.checked?8:0;
+      const order=gatherers.map(b=>{
+        const [amount,seconds,,,speed]=b.stats;
+        const load=Math.min(amount,supply);
+        const rate=load/(seconds+distance/speed);
+        return {b,load,rate};
+      }).sort((a,b)=>b.rate-a.rate);
+      const first=order[0];
+      find('.id-winner').textContent=first.b.name+' leads at '+fmtRate(first.rate)+' nectar per second.';
+      find('.id-yields').innerHTML=order.map(({b,load,rate})=>`
+        <button class="id-yield" data-concept="${b.id}" aria-haspopup="dialog">
+          ${ideaBeeArt(b.id,true)}
+          <span class="id-yield-name">${b.name}<small>${b.rarity} · ${b.color}</small></span>
+          <span class="id-yield-load">${load} / ${b.stats[1]}s<small>${distance?'+'+(distance/b.stats[4]).toFixed(2)+'s flight':'per gather'}</small></span>
+          <meter min="0" max="${first.rate}" value="${rate}" aria-label="Relative gathering speed"></meter>
+          <span class="id-yield-result">${fmtRate(rate)}<small>nectar/s</small></span>
+        </button>`).join('');
+    }
+    for (const choice of choices) choice.onclick=()=>{
+      for (const el of choices) el.setAttribute('aria-pressed',String(choice===el));
+      calculate();
+    };
+    travel.onchange=calculate;
+    calculate();
+  }
   function tokenBlock(id, showBees=false) {
     const t = tokens[id];
     const activity = t.activity==='Both'?'Gather + combat':t.activity;
@@ -194,6 +244,7 @@ function mountIdeas(main) {
         <p class="id-use">${b.use}</p>
         <h3>Level 1 stats</h3>
         <div class="id-stats">${stats.map(([name,value])=>`<div><span>${name}</span><b>${value}</b></div>`).join('')}</div>
+        <p class="id-rate">Base gathering · ${fmtRate(gatherRate(b))} nectar/s on full flowers before travel and rest.</p>
         <p class="id-ascend"><b>Ascended</b> ${b.ascended}</p>
         ${b.passive?`<div class="id-passive"><h3>Passive · ${b.passive[0]}</h3><p>${b.passive[1]}</p>
           ${b.phases?`<div class="id-phases"><b>Phase</b><b>Courier</b><b>Shared</b>${b.phases.map(row=>row.map(x=>`<span>${x}</span>`).join('')).join('')}</div>
@@ -219,6 +270,7 @@ function mountIdeas(main) {
     root.querySelectorAll('[data-section]').forEach(el=>el.hidden=el.dataset.section!==key);
     const section = find('[data-section="'+key+'"]');
     if (!section.children.length) {
+      if (key==='gather') renderGathering();
       if (key==='tokens') renderTokens();
       if (key==='hive') renderHive();
     }

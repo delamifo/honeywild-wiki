@@ -157,6 +157,11 @@ const ideaTokenArt = (() => {
       [-45, 45].map(deg => `<g transform="rotate(${deg} 24 23)">` +
         path('M14 18h20a5 5 0 0 1 0 10H14a5 5 0 0 1 0-10Z', '#ffe3a9') +
         pair(dot(14, 23, 1.6, '#a35b36')) + light('M20 19h8v8h-8Z', '#f6a865') + '</g>').join('')),
+    garland: coin('#156b58', '#58b66f',
+      dot(24,24,11,'none',ink,5)+dot(24,24,11,'none','#a6e259',3)+
+      [[24,13],[15,30],[33,30]].map(([x,y])=>dot(x,y,6,'#ef74bc',ink)+
+        dot(x,y,2.7,gold)+dot(x-2,y-2,1.3,cream)).join('')+
+      light('M24 19L25 23L29 24L25 25L24 29L23 25L19 24L23 23Z')),
     dusk: coin('#2e245f', '#7d51a7',
       dot(24, 32, 4, '#fa9433', ink) + dot(24, 13, 3.7, gold, ink) +
       path('M12 32q5-5 4-10a8 8 0 1 1 16 0q-1 5 4 10Z', gold) +
