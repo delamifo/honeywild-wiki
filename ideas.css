@@ -230,3 +230,61 @@ body:has(.id-dialog[open]){overflow:hidden}
   .id-yield-name small{font-size:12px}
   .id-harvest .id-presets button{font-size:14px}
 }
+/* Bee lessons and the field sampler live inside the Ideas route. */
+.id-tabs{flex-wrap:wrap;gap:4px 16px;scroll-margin-top:85px}
+.ideas .id-source{color:#ffdc76;margin:12px 0}
+.id-swaps>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--rim)}
+.id-swaps b{font:500 16px var(--title)}
+.id-swaps small{flex:1 1 270px}
+.id-drops>span:first-child{flex-basis:100%;font-weight:600;color:#fff4d8}
+.ideas .id-noob-link{color:#ffda69;margin-bottom:12px}
+.id-path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.id-path button{display:grid;gap:7px;justify-items:center;align-content:center;padding:11px 5px}
+.id-path .idea-bee-art{width:75%;max-width:98px;height:auto;border-radius:12%}
+.id-rarity[data-rarity=Special]{color:#ffbdc7}
+.id-lesson{margin-bottom:20px}
+.id-lesson .id-profile{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.id-lesson .id-portrait .id-art{max-width:255px}
+.id-lesson .id-step{color:#ffe28d;border-left:3px solid #e6a438;padding-left:12px}
+.id-lesson .id-stats{margin-top:7px}
+.id-field{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:center}
+.id-bed{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;background:#1a2c1e;border-radius:14px}
+.id-bed button{aspect-ratio:1;padding:0;background:#446441;color:#bedf94;border:1px solid #5b7b4a;font-size:clamp(16px,2.4cqw,26px)}
+.id-bed button:nth-child(2n){background:#37573c}
+.id-bed button.id-picked{background:#ffdf88;color:#5a260d;border-color:#ffc144}
+.id-bed button[aria-pressed=true]{border:2px solid #fff4a8;background:#b54428;color:#fff;box-shadow:0 0 0 2px #e59328}
+.id-bed button:hover{border-color:white;box-shadow:inset 0 0 0 2px white}
+.id-field .id-presets{margin:12px 0;gap:6px}
+.id-field .id-presets button{display:flex;gap:5px;align-items:center;padding:6px 9px;font-size:15px}
+.id-field label{display:flex;gap:10px;align-items:center}
+.id-field input{accent-color:#ffc848;padding:0;width:40%}
+.id-field output{display:block;color:#ffdc76;font:600 23px/1.2 var(--title);margin:10px 0}
+.id-field p{margin:6px 0}
+@container(max-width:770px){
+  .id-tabs{gap:4px 10px}
+  .id-path{gap:5px}
+  .id-path .id-rarity{font-size:10px;padding:3px 4px;letter-spacing:0}
+  .id-field{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+}
+@container(max-width:640px){
+  .id-path{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .id-path .idea-bee-art{max-width:72px}
+  .id-lesson .id-profile,.id-field{grid-template-columns:minmax(0,1fr)}
+  .id-lesson .id-portrait .id-art{max-width:158px}
+  .id-bed{width:100%;max-width:285px;margin:auto;box-sizing:border-box}
+  .id-bed button{font-size:20px}
+  .id-field .id-presets button{padding:5px;font-size:14px}
+  .id-lesson .id-stats b{font-size:16px}
+  .id-lesson .id-stats>div{padding:8px}
+}
+@container(max-width:550px){
+  .id-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .id-tabs button:last-child{grid-column:1/-1}
+  .id-tabs button,.id-tabs button[aria-pressed=true]{padding:7px 0}
+  .id-path button{padding:6px 0}
+  .id-field .id-presets button{flex:1 0 44%}
+}
+@container(max-width:360px){
+  .id-field .id-presets button{flex-basis:100%}
+  .id-path .id-rarity{font-size:9px}
+}
