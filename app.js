@@ -15,6 +15,34 @@ $('.sidebar-note small').textContent='THE '+WIKI_NAME.toUpperCase()+' WIKI';
 
 
 $('#navigation').innerHTML=CATEGORIES.map(([id,title])=>`<a href="#${id}" data-category="${id}">${icon(id)}<span>${title}</span></a>`).join('');
+const ideasLink = '<a href="#ideas" class="ideas-link" data-category="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9 20h6m-4 3h2M9.5 9l2.5 2.5L14.5 9M12 12v5"/></svg><span>IDEAS</span></a>';
+$('#navigation [data-category="bees"]').insertAdjacentHTML('afterend', ideasLink);
+
+// Load the concept gallery separately. It must never enter the playable catalog.
+let ideasReady;
+function openIdeas() {
+  document.title = 'Bee ideas · ' + WIKI_NAME + ' Wiki';
+  $('#main').innerHTML = '<p role="status">Opening bee ideas…</p>';
+  if (!ideasReady) {
+    ideasReady = Promise.all(['ideas.css','idea-tokens.js','idea-art.js','idea-data.js','ideas.js'].map(file =>
+      new Promise((resolve, reject) => {
+        const css = file.endsWith('.css');
+        const el = document.createElement(css ? 'link' : 'script');
+        if (css) { el.rel = 'stylesheet'; el.href = file; }
+        else el.src = file;
+        el.onload = resolve;
+        el.onerror = reject;
+        document.head.append(el);
+      })
+    ));
+  }
+  ideasReady.then(() => {
+    if (getId() === 'ideas') mountIdeas($('#main'));
+  }).catch(error => {
+    console.error(error);
+    if (getId() === 'ideas') $('#main').innerHTML = '<p role="alert">Bee ideas could not load. Refresh to retry.</p>';
+  });
+}
 $('.search-wrap>span').innerHTML=icon('search');
 function cards(articles){return `<div class="cards article-cards">${articles.map(a=>`<a class="card" href="#${a.id}">${a.image?`<div class="card-art"><img src="${assetPath(a.image)}" alt="" loading="lazy" decoding="async">${a.imageNote?`<small class="art-note">${esc(a.imageNote)}</small>`:''}</div>`:`<div class="card-icon">${icon(a.category)}</div>`}<div class="card-copy"><small>${esc(a.type)}</small><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><span class="card-end">Read article <span aria-hidden="true">↗</span></span></div></a>`).join('')}</div>`}
 function questDialogue(q){const phases=[['Claim','On accepting'],['Progress','While in progress'],['Complete','On completion']];for(const phase of Object.keys(q.dialogue||{}))if(!phases.some(([id])=>id===phase))phases.push([phase,readable(phase)]);return '<section class="quest-dialogue"><h3>Dialogue</h3>'+phases.filter(([id])=>q.dialogue?.[id]?.length).map(([id,label])=>'<details class="dialogue-phase"><summary>'+esc(label)+'</summary><div>'+q.dialogue[id].map(line=>'<p>'+esc(line)+'</p>').join('')+'</div></details>').join('')+'</section>'}
@@ -68,7 +96,8 @@ function render(){
  const id=getId(),a=ARTICLES.find(a=>a.id===id),category=a?.category||(['tools','bags'].includes(id)?'gear':id);
  document.querySelectorAll('nav a').forEach(el=>{const active=el.dataset.category===category;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  document.body.classList.remove('nav-open');$('#menu').setAttribute('aria-expanded','false');$('#results').hidden=true;$('#search').value='';
- if(a){document.title=`${a.title} · ${WIKI_NAME} Wiki`;article(a)}
+ if(id==='ideas')openIdeas();
+ else if(a){document.title=`${a.title} · ${WIKI_NAME} Wiki`;article(a)}
  else if(id==='home'){
  document.title=`${WIKI_NAME} Wiki`;
  $('#main').innerHTML=`<section class="home-welcome"><h1>Welcome to the ${esc(WIKI_NAME)} Wiki!</h1><div class="home-wordmark" aria-hidden="true"><img src="${assetPath('gathering.png')}" alt=""><span>${esc(WIKI_NAME)}</span><small>A little hive. A world to explore.</small></div><p>A guide to ${esc(WIKI_NAME)}, a Roblox bee-collecting adventure. Find information about bees, quests, equipment, items, and the world around your hive.</p><p class="welcome-note">Browse playable content and items with documented acquisition sources.</p><a class="home-update-link" href="#wiki-updates">What’s new in the wiki <span>→</span></a></section><section class="wiki-directory"><h2>Wiki Articles</h2><div class="icon-grid">${[
@@ -81,6 +110,7 @@ function render(){
  $('#main').innerHTML=`<div class="breadcrumb"><a href="#home">Home</a><span>/</span><span>${categoryName(id)}</span></div><div class="directory-heading"><div><div class="eyebrow">EXPLORE / ${list.length} ARTICLES</div><h1>${categoryName(id)}</h1><p class="lead">${CATEGORY_COPY[id]||(id==='tools'?'Compare gathering patterns, base stats, and tool passives.':'Find the right capacity for your next field trip.')}</p></div>${icon(id)}</div><div class="directory-controls"><label for="directory-filter">Filter articles<input id="directory-filter" type="search" maxlength="100" placeholder="Name, rarity, or color…"></label><span id="directory-count" role="status"></span></div><div id="directory-results"></div><div class="pagination"><button id="load-more" aria-controls="directory-results">Load more</button></div>`;
  if(id==='bees'){document.querySelector('.directory-heading').insertAdjacentHTML('afterend','<nav class="bee-guide-nav" aria-label="Bee guide sections"><button data-bee-jump="bee-obtaining">Obtaining bees</button><button data-bee-jump="bee-levels">Bee levels</button><button data-bee-jump="bee-colors">Bee colors</button></nav>');$('#main').insertAdjacentHTML('beforeend',beeGuide());}
  document.querySelector('.directory-heading').insertAdjacentHTML('afterend',discoveryShortcuts(id));
+ if(id==='bees')$('.discovery-shortcuts').insertAdjacentHTML('beforeend', ideasLink);
  mountDirectory(list);
  if(id==='bees')bindBeeGuide();
  }else{document.title=`Page not found · ${WIKI_NAME}`;$('#main').innerHTML='<div class="eyebrow">UNEXPLORED TERRITORY</div><h1>Page not found.</h1><p class="lead">This entry is not in the field guide yet.</p><a class="button-link" href="#home">Back to the field guide</a>'}

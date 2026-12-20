@@ -78,3 +78,7 @@ main{background:#282211;border:1px solid var(--line);margin-top:0;margin-bottom:
 
 /* Keep unphotographed equipment compact instead of showing empty image panels. */
 .stock-art:empty{display:none}
+
+#navigation .ideas-link,.discovery-shortcuts .ideas-link{display:flex;align-items:center;gap:12px;color:#ffdb65;background:#4c3715;border:1px solid #876126;letter-spacing:.08em;font:600 15px Fredoka,sans-serif}
+#navigation .ideas-link:is(:hover,.active),.discovery-shortcuts .ideas-link:hover{background:#ffda65;color:#302008;box-shadow:none}
+.discovery-shortcuts .ideas-link svg{width:18px;height:18px}
