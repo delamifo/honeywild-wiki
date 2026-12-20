@@ -35,7 +35,9 @@ const beeIdeas = (() => {
     steam: token('Kettle Call', 'Gather', 30, 6, 24, 'Start conversion within 20 seconds. Every third hive delivery takes half the usual time, up to three times on this visit.'),
     mender: token('Patch Up', 'Both', 30, 5, 18, 'Restore 5 energy to your most tired awake bee. At full energy the patch is wasted.'),
     dusk: token('Dusk Bell', 'Both', 25, 6, 24, 'Give your hive +10% ability rate for 12 seconds. At dusk or night, your next non-Link pickup extends it once by 6 seconds.'),
-    garland: token('Garland', 'Gather', 30, 6, 24, 'For 12 seconds, the first three different Gatherer species to finish a full gather each add a petal. At three petals, their next gathers within 8 seconds take half the usual time. Each bee gets one faster gather. A partial set expires without a bonus.')
+    garland: token('Garland', 'Gather', 30, 6, 24, 'For 12 seconds, the first three different Gatherer species to finish a full gather each add a petal. At three petals, their next gathers within 8 seconds take half the usual time. Each bee gets one faster gather. A partial set expires without a bonus.'),
+    scoop: token('Second Scoop', 'Gather', 35, 5, 18, 'For the next 15 seconds, Pail can finish two partial loads from a second flower. Each time, take only the missing nectar from the richest adjacent flower. A full load spends no charge.'),
+    mosaic: token('Color Match', 'Gather', 30, 6, 22, 'Your next tool cut within 6 seconds picks a flower color. For 15 seconds, each of Mosaic’s next three gathers on that color also takes up to 8 nectar from one adjacent flower of a different color. No neighbor means no extra nectar.')
   };
 
   // Base gather amount / seconds, convert amount / seconds, speed, energy, attack, optional independent hit interval.
@@ -199,6 +201,18 @@ const beeIdeas = (() => {
     'Saves a place in every garland for the very first flower it ever visited.',
     'Takes huge loads from untouched flowers. On a depleted field it struggles to fill a load or finish a garland. Give it two different gathering partners.',
     'A completed Garland gives its three contributors 12 seconds to use their faster gather.', 'Violet orchid eyes with golden throats and a crown of three petals.');
+  bee('Reed','Uncommon','Gatherer','Blue','Scout',[13,3,44,5,14,32,1],'blue',
+    'Plays a tune on a hollow stem. Dew knows the second verse.',
+    'A quick Blue Boost bee for your first blue patch. It gathers more often than Dew but tires sooner and carries less at the hive.',
+    'Reed gathers 2 extra nectar from wet blue flowers.', 'Two green reeds with golden seed heads above a ripple smile.');
+  bee('Pail','Epic','Gatherer','Red','Keeper',[32,4.5,90,5,10,47,1.9],'scoop',
+    'Draws a tiny fill line inside every bucket. Goes back for the last drop.',
+    'Work along the edge of a freshly cut patch. A full neighbor can make up for a thin flower. Gaps between flowers cost this slow flier time.',
+    'Second Scoop can finish three partial loads instead of two.', 'Two red pails with silver handles and a glint of honey.');
+  bee('Mosaic','Legendary','Gatherer','Colorless','Bloom',[24,2.5,98,5,14,33,2.4],'mosaic',
+    'Arranges petals into stained glass. Always leaves one piece for a friend.',
+    'Cut the most common color where two flower colors meet. Frequent medium loads keep it busy, but a single-color patch wastes Color Match.',
+    'Color Match can take up to 12 nectar from the neighboring flower each time.', 'Faceted red, white and blue tile eyes under a tiny glass crest.');
   const order = ['Regular','Uncommon','Rare','Epic','Legendary'];
   bees.sort((a,b)=>order.indexOf(a.rarity)-order.indexOf(b.rarity));
 
@@ -223,7 +237,10 @@ const beeIdeas = (() => {
     ['Fair Wind','Triangle','Petal','Dandelion','Squall','Tailwind crossing a Seed Drift flower lets Dandelion collect the seed from up to 3 studs away.'],
     ['First Cut','Line','Sprout','Sickle','Marigold','When Sickle takes a full load, the next gather by each of Sprout and Marigold within 8 seconds collects up to 3 more nectar. One stored bonus per bee.'],
     ['Quiet Hour','Triangle','Quick','Zipper','Drowsy','A Power Nap that reaches Zipper shortens its rest by an extra 3 seconds. Quick and Drowsy each gain 4 energy.'],
-    ['Flower Crown','Triangle','Petal','Orchid','Poppy','A full gather from this Petal Bee can supply one petal to Garland and earn the faster gather. Poppy and Orchid each gain 5 energy.']
+    ['Flower Crown','Triangle','Petal','Orchid','Poppy','A full gather from this Petal Bee can supply one petal to Garland and earn the faster gather. Poppy and Orchid each gain 5 energy.'],
+    ['Pond Song','Line','Rain','Reed','Dew','During Blue Boost, Reed and Dew each take 0.4 seconds less to gather on wet flowers. Extra stacks do not shorten the time further.'],
+    ['Bucket Brigade','Line','Honeycomb','Pail','Mason','When Second Scoop fills a load, Mason’s next hive delivery carries 25 extra nectar. Store up to two deliveries.'],
+    ['Stained Glass','Triangle','Crystal','Mosaic','Ribbon','When Color Match collects a second color, the next tool cut within 5 seconds gathers 12% more white nectar. Store one cut at a time.']
   ];
   // Each row gives the copy count, distinct species count and highest active tier.
   const tags = {

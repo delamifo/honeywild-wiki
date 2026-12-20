@@ -75,10 +75,11 @@ function mountIdeas(main) {
     const pane = find('[data-section="gather"]');
     pane.innerHTML = `
       <div class="id-intro"><h2>Which bee fills the bag fastest?</h2>
-        <p>Orchid takes big loads from full flowers. Zipper makes smaller cuts twice as often as Sickle. Try a patch with just 12 nectar left on each flower to see who comes out ahead.</p></div>
+        <p>Orchid takes big loads, Mosaic makes quick medium cuts and Zipper works in short bursts. Change how much nectar each flower has left to see when the lead changes.</p></div>
       <div class="id-harvest">
         <div class="id-presets" role="group" aria-label="Nectar per flower">
           <button data-left="full" aria-pressed="true">Full flowers</button>
+          <button data-left="22" aria-pressed="false">22 nectar left</button>
           <button data-left="12" aria-pressed="false">12 nectar left</button>
           <label><input type="checkbox" id="id-travel"> Fly 8 studs between flowers</label>
         </div>

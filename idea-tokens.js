@@ -162,6 +162,22 @@ const ideaTokenArt = (() => {
       [[24,13],[15,30],[33,30]].map(([x,y])=>dot(x,y,6,'#ef74bc',ink)+
         dot(x,y,2.7,gold)+dot(x-2,y-2,1.3,cream)).join('')+
       light('M24 19L25 23L29 24L25 25L24 29L23 25L19 24L23 23Z')),
+    scoop: coin('#146575', '#50c1c6',
+      '<g transform="rotate(12 24 23)">' +
+      line('M14 23C14 6 34 6 34 23', ink, 4.5) +
+      line('M14 23C14 6 34 6 34 23', cream, 1.9) +
+      path('M12 20h24l-4 14q-8 4-16 0Z', '#ff4647') +
+      light('M30 22h4l-3 11-5 1Z', '#bf1638') +
+      line('M18 26l1 5', '#ffbe94', 2.4) +
+      path('M11 20q0-3 13-3t13 3q0 3-6 3v3a3 3 0 0 1-6 0v-2q-14 0-14-4Z', gold, ink, 1.6) +
+      line('M16 20h6', cream, 1.8) + '</g>' +
+      path('M31 8q-8 10 0 10 8 0 0-10Z', gold, ink, 1.5)),
+    mosaic: coin('#285342', '#55b77d',
+      [[24, 15.5, '#fffdf1'], [17.25, 29, '#ff5757'], [30.75, 29, '#55caff']].map(([x, y, petals]) =>
+        `<g transform="translate(${x} ${y})">` +
+        path('M-4-6.75h8q2.75 0 2.75 2.75v8q0 2.75-2.75 2.75h-8q-2.75 0-2.75-2.75v-8q0-2.75 2.75-2.75Z', ink, '#ffdc7f', 1) +
+        light('M-2.5-2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 0 5 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 0-5Z', petals) +
+        dot(0, 0, 1.8, gold, ink, 0.8) + '</g>').join('')),
     dusk: coin('#2e245f', '#7d51a7',
       dot(24, 32, 4, '#fa9433', ink) + dot(24, 13, 3.7, gold, ink) +
       path('M12 32q5-5 4-10a8 8 0 1 1 16 0q-1 5 4 10Z', gold) +
