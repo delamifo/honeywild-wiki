@@ -82,3 +82,18 @@ main{background:#282211;border:1px solid var(--line);margin-top:0;margin-bottom:
 #navigation .ideas-link,.discovery-shortcuts .ideas-link{display:flex;align-items:center;gap:12px;color:#ffdb65;background:#4c3715;border:1px solid #876126;letter-spacing:.08em;font:600 15px Fredoka,sans-serif}
 #navigation .ideas-link:is(:hover,.active),.discovery-shortcuts .ideas-link:hover{background:#ffda65;color:#302008;box-shadow:none}
 .discovery-shortcuts .ideas-link svg{width:18px;height:18px}
+.bee-formations{margin-top:28px;overflow-wrap:anywhere}
+.bee-formations .bf-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 15px;margin-bottom:14px}
+.bee-formations .bf-heading h2{margin:0}
+.bf-heading a,.bf-more summary{font:500 16px Fredoka,sans-serif;color:#ffda69}
+.bf-row{border:1px solid #68522a;background:#352b19;padding:15px 17px;border-radius:11px;margin:10px 0}
+.bf-title{font:600 21px Fredoka,sans-serif}
+.bf-meta{display:block;color:#dbcb9b;font-size:14px;margin:4px 0 10px}
+.bf-lineup,.bf-member{display:flex;align-items:center;gap:6px}
+.bf-lineup{flex-wrap:wrap}
+.bf-member{--bee-size:30px;padding:4px 9px 4px 4px;background:#231f12;color:#fff4d7;font:500 15px Fredoka,sans-serif;border:1px solid #66522f;border-radius:7px}
+.bf-member .bee-face{flex-shrink:0}
+.bf-current{background:#554019;border-color:#ffc747}
+.bf-wild{color:#c6b88d;font-size:14px}
+.bf-row .bf-effect{margin:12px 0 0;font-size:15px;line-height:1.45}
+.bf-more summary{cursor:pointer;padding:9px 0}

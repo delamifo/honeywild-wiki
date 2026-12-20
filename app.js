@@ -68,10 +68,15 @@ function article(a){
  if(key==='quests')content=quests(a);
  if(key==='dialogue')content=`<h2>${esc(a.title)}’s dialogue</h2><p class="prose">Open a quest to read its dialogue. Contains story spoilers.</p>${a.quests.map((q,i)=>`<details class="dialogue"><summary>${i+1}. ${esc(q.title)}</summary>${Object.entries(q.dialogue||{}).map(([phase,lines])=>`<h3>${esc(phase)}</h3>${lines.map(line=>`<p class="prose">“${esc(line)}”</p>`).join('')}`).join('')}</details>`).join('')}`;
  if(key==='notes')content=`<h2>Sources & accuracy</h2><p class="prose">${esc(a.source)}.</p>${a.verificationNote?`<p class="note">${esc(a.verificationNote)}</p>`:''}<div class="note">${a.verified?'The listed data was read from the open Studio project on '+esc(snapshotDateLabel(a))+'. This is a configuration check, not confirmation that the published Roblox version has the same values.':'This article is based on saved design notes and project artwork. Some details are still being checked.'}</div><p class="prose">Honeywild is in development. If an in-game value differs, follow the game’s current display.</p>`;
- if(key==='overview'&&a.category==='bees')content=beeOverview(a);
+ if(key==='overview'&&a.category==='bees')content=beeOverview(a)+beeFormationsForArticle(a);
  if(key==='overview')content=planningActions(a)+(synergyView(a)??upgradePlannerView(a)??progressionView(a)??fieldDetailView(a)??updatesView(a)??knowledgeView(a)??planningView(a)??discoveryView(a)??content);
  $('#article-content').innerHTML=content;
- if(a.category==='bees')bindBeeOverview(a);
+ if(a.category==='bees'){
+   bindBeeOverview(a);
+   const section = $('#article-content .bee-formations');
+   const back = section?.previousElementSibling;
+   if(back?.querySelector('a.button-link[href="#bees"]'))section.after(back);
+ }
  bindDiscovery(a,key);
  bindPlanning(a,key);
  bindKnowledge(a,key);
@@ -136,5 +141,47 @@ mobileSidebar.addEventListener('change',syncSidebar);
 $('#drawer-backdrop').onclick=()=>{document.body.classList.remove('nav-open');$('#menu').setAttribute('aria-expanded','false');$('#menu').focus()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileSidebar.matches)$('#menu').focus();if(e.key==='Tab'&&mobileSidebar.matches&&document.body.classList.contains('nav-open')){const focusable=[$('#menu'),...[...$('#sidebar').querySelectorAll('a,button')].filter(el=>el.getClientRects().length)];const index=focusable.indexOf(document.activeElement);e.preventDefault();const next=(index+(e.shiftKey?-1:1)+focusable.length)%focusable.length;focusable[next].focus()}});
 syncSidebar();
+
+// Playable bee pages use the same catalog, portraits and filters as Hive Synergies.
+function beeFormationsForArticle(a) {
+  if (a?.category !== 'bees') return '';
+  const id = beeDefinition(a)?.Id;
+  if (!id || id === 'CharmBee' || !HIVE_SYNERGIES.bees[id]) return '';
+
+  const matches = SYNERGIES.filter(e => e.Shape !== 'Task' && synergyMatch(e, {bee: id}));
+  if (!matches.length) return '';
+  const named = matches.filter(e => e.Bees);
+  const flexible = matches.filter(e => !e.Bees);
+  const rows = named.concat(flexible);
+
+  function recipe(e) {
+    const shape = HIVE_SYNERGIES.groups.find(g => g.Id === e.Shape).Label;
+    const meta = [shape, !e.Bees && 'Flexible', e.Requirement !== 'None' && e.Requirement];
+    // A partial Ascended minimum never fixes which positions must be Ascended.
+    const ascended = !!e.Bees && e.MinAscended === e.Bees.length;
+    const lineup = (e.Bees || [id]).map((bee, i) => {
+      const center = i === 1 && e.Members?.Center === bee;
+      const name = HIVE_SYNERGIES.bees[bee].name;
+      return `<span class="bf-member${bee === id ? ' bf-current' : ''}">${synergyFace(bee, ascended)}<span>${esc(name)}${center ? ' · Center' : ''}</span></span>`;
+    }).join(' ');
+    const wildcard = e.Bees ? '' : `<span class="bf-wild">${esc(e.Recipe)}</span>`;
+    return `<div class="bf-row">
+      <a class="bf-title" href="#hive-synergies?recipe=${encodeURIComponent(e.Id)}">${esc(e.Title)}</a>
+      <small class="bf-meta">${esc(meta.filter(Boolean).join(' · '))}</small>
+      <div class="bf-lineup">${lineup} ${wildcard}</div>
+      <p class="bf-effect">${esc(e.Description)}</p>
+    </div>`;
+  }
+
+  const first = 3;
+  const more = rows.slice(first);
+  return `<section class="bee-formations" aria-labelledby="bee-formations-heading">
+    <div class="bf-heading"><h2 id="bee-formations-heading">Appears in hive synergies</h2>
+      <a href="#hive-synergies?bee=${encodeURIComponent(id)}">View all ${rows.length} in Hive Synergies</a>
+    </div>
+    ${rows.slice(0, first).map(recipe).join('')}
+    ${more.length ? `<details class="bf-more"><summary>Show ${more.length} more ${more.length === 1 ? 'recipe' : 'recipes'}</summary>${more.map(recipe).join('')}</details>` : ''}
+  </section>`;
+}
 
 
