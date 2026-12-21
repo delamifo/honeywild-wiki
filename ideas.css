@@ -323,3 +323,46 @@ body:has(.id-dialog[open]){overflow:hidden}
   .id-grid .id-gift b{font-size:14px}
   .id-upgraded .id-stage .id-rarity{font-size:8px;left:4px;padding:4px}
 }
+
+/* Progression controls are shared by the gallery, the field and opened sheets. */
+.id-levels{background:#302717;border:1px solid var(--rim);border-radius:12px;padding:12px 15px;margin-bottom:14px}
+.id-build{display:grid;grid-template-columns:minmax(99px,.85fr) minmax(180px,1.5fr) minmax(148px,1.1fr) auto;gap:12px;align-items:end}
+.id-build label{display:grid;gap:5px;font:500 14px/1.2 var(--title);color:#ecce8c;min-width:0}
+.id-build select,.id-field select{width:100%;background:#211b10;font-size:15px;padding:7px 8px;min-height:36px}
+.id-build select:disabled{color:#c8b794;opacity:.88}
+.id-build .id-match{display:flex;align-items:center;min-height:36px;color:#ffebbc;cursor:pointer}
+.id-build input{height:18px;width:18px;accent-color:#ffc343;flex:none}
+.id-math{margin-top:9px}
+.id-math summary{font:500 15px/1.35 var(--title);color:#f0d08a;cursor:pointer}
+.id-math p{margin:7px 0;font-size:14px}
+.id-math b{color:#a8e6c0}
+.id-sheet .id-build{margin-top:14px}
+.id-sheet .id-example{margin:12px 0 7px}
+.id-combo{border-left:3px solid #a998c6;padding:4px 0 4px 12px;margin-top:14px}
+.id-combo b{font:500 18px var(--title);color:#e3c5ff}
+.id-combo p{font-size:14px;margin-top:4px}
+.id-combo[data-ready=true]{border-color:#baf1a3}
+.id-combo[data-ready=true] b{color:#baf1a3}
+.ideas .id-result{display:block;font:500 16px/1.3 var(--title);color:#bcf2ae;margin:9px 0 6px}
+.id-field label{margin:8px 0;font:500 16px var(--title)}
+.id-field select{width:auto;max-width:78%}
+.id-bed button.id-picked{font-size:clamp(11px,1.85cqw,21px);font-variant-numeric:tabular-nums}
+@container(max-width:740px){
+  .id-build{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:7px 10px}
+  .id-bed button.id-picked{font-size:13px}
+}
+@container(max-width:460px){
+  .id-levels{padding:10px}
+  .id-build label{font-size:13px}
+  .id-build select{padding:5px 4px;font-size:13px}
+  .id-field select{max-width:70%;font-size:14px}
+  .id-build .id-match{gap:3px}
+  .id-bed button.id-picked{font-size:clamp(10px,3.5cqw,14px)}
+}
+@container(max-width:330px){
+  .id-build{grid-template-columns:1fr 1.22fr;gap:6px}
+  .id-build select{font-size:12px;padding:5px 1px}
+  .id-build .id-match{font-size:12px}
+  .id-levels{padding:7px}
+  .id-field select{font-size:13px}
+}

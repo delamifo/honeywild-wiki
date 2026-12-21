@@ -38,7 +38,7 @@ function openIdeas() {
       new Promise((resolve, reject) => {
         const css = file.endsWith('.css');
         const el = document.createElement(css ? 'link' : 'script');
-        const url = file+'?v=asc6';
+        const url = file+'?v=scale7';
         if (css) { el.rel = 'stylesheet'; el.href = url; }
         else el.src = url;
         el.onload = resolve;

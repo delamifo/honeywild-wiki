@@ -7,38 +7,38 @@ const beeIdeas = (() => {
     'Each stack grants +20% ' + color.toLowerCase() + ' nectar for 20 seconds. All sources share one limit of 10 stacks.');
   const tokens = {
     // Only the corresponding Ascended bee adds these rolls to its kit.
-    brick: token('Wax Brick','Gather',35,5,20,'Mason presses up to 94 nectar from your bag into a brick. It flies home alone to unload the brick, then returns to you. You can stay in the field.'),
-    kite: token('Paper Kite','Gather',30,6,22,'A kite hangs above the drop for 8 seconds. Make a tool cut to pull it to you. The string gathers up to 12 nectar from each of the first eight flowers along the straight line.'),
-    thermos: token('Thermos','Gather',30,6,26,'Bring the flask home within 25 seconds. The first hive delivery fills it with steam. Your first tool cut after this visit releases the steam, gathering up to 10 from each flower in a 3 × 3 square. If Kettle Call whistled during that visit, the steam also wets those flowers for 12 seconds. Carry one flask at a time.'),
+    brick: token('Wax Brick','Gather',35,5,20,'Mason flies home with 25% of the nectar in your bag, capped at 100% of its Convert. Each consecutive full Mason gather raises that cap by 25% of Convert, up to 200% before the Rank 1 combo. Dispatching a brick or taking a partial gather resets the streak.'),
+    kite: token('Paper Kite','Gather',30,6,22,'A kite hangs above the drop for 8 seconds. Cut a flower to reel it in. Each flower along the string yields 70% of Gather, up to 6 flowers plus one at levels 3 and 6.'),
+    thermos: token('Thermos','Gather',30,6,26,'Bring the flask home within 25 seconds. The first hive delivery fills it with steam. The first cut back in the field splits 60% of Kettle’s Convert equally among nine flowers in a 3 × 3 square. A Kettle Call whistle also wets those flowers for 12 seconds. One flask at a time.'),
     burrow: token('Buried Acorn','Combat',35,5,16,'Plant a nut underfoot for 8 seconds. A tiny tree sprouts beneath the first enemy to cross it and deals twice Acorn’s damage. Its branches catch up to two other enemies within 6 studs for one hit each.'),
     bobbin: token('Spool of Thread','Gather',30,6,22,'Stitch together your next two tool cuts within 8 seconds. Walk across the thread once in the next 6 seconds to reel in up to three eligible drops within 5 studs of it. They land at your feet with their remaining time.'),
-    bellflower: token('Bellflower','Gather',25,6,26,'Plant a bell for 12 seconds. The first three different Gatherer species to finish a gather within 8 studs each ring it once. Ring one takes up to 8 from the center, ring two up to 8 from each of its eight neighbors, and ring three up to 8 from each of the 16 flowers around them.'),
+    bellflower: token('Bellflower','Gather',25,6,26,'Plant a bell for 12 seconds. The first three different Gatherer species to finish a gather within 8 studs each ring it once. Ring one takes 100% of Orchid’s Gather from the center. Ring two takes 40% per flower in the inner ring of eight. Ring three takes 20% per flower in the outer ring of sixteen.'),
     // Shared jobs from the existing roster use familiar names. Amounts below are gallery proposals.
-    bomb: token('Nectar Bomb','Gather',25,4,8,'Burst on pickup. Collect up to 21 nectar from the center and 14 from each of its eight neighbors. A full square yields 133.'),
-    flame: token('Ember Spark','Gather',30,5,14,'Light the center and four side neighbors for 6 seconds. Each second, collect up to 3 nectar per burning flower. Keep up to three patches. Overlaps tick once.'),
+    bomb: token('Nectar Bomb','Gather',25,4,8,'Burst on pickup. Each of the eight neighbors yields 75% of Gather + 100% of Attack as nectar. The center yields twice that amount.'),
+    flame: token('Ember Spark','Gather',30,5,14,'Light the center and four side neighbors. Each burning flower yields 20% of Gather every second for 6 seconds, plus one second at levels 3 and 6. Keep up to three patches. Overlaps tick once.'),
     water: token('Watering Can','Gather',25,6,30,'Water a random 3 × 3 patch in your field for 120 seconds. Double its capacity without instantly filling it. Another watering refreshes the timer.'),
-    freeze: token('Ice Bomb','Gather',35,6,14,'Freeze wet flowers in a 3 × 3 square for 5 seconds. Empty a frozen flower to shatter it, gathering up to 6 from each side neighbor. A shatter cannot start another shatter.'),
-    prism: token('Prism','Gather',20,7,20,'Send six rays from the drop. Collect up to 12 nectar each from the flowers immediately east and west and the four diagonal neighbors.'),
-    lightning: token('Lightning','Gather',20,6,18,'Strike the center and the nearest 14 other flowers within two tiles. Draw up to 6 from each, or 9 from blue flowers. Skips empty tiles.'),
+    freeze: token('Ice Bomb','Gather',35,6,14,'Freeze wet flowers in a 3 × 3 square for 5 seconds. Empty a frozen flower to shatter it, gathering 25% of the caster’s Gather from each side neighbor. A shatter cannot start another shatter.'),
+    prism: token('Prism','Gather',20,7,20,'Send six rays from the drop. Each takes 50% of Gather from one flower. They hit the flowers east and west of the drop and all four diagonal neighbors.'),
+    lightning: token('Lightning','Gather',20,6,18,'Strike the center and up to 9 other flowers within two tiles, plus one more target per level after the first. Each yields 25% of Gather. Blue flowers yield 50% more. Skip empty tiles.'),
     mark: token('Nectar Mark','Gather',25,5,20,'Draw a circle with a 7-stud radius for 5 seconds. Stand inside to gain +25% nectar per connected mark, up to 5 stacks.'),
     luck: token('Beginner’s Luck','Both',22,7,22,'Roll one surprise for 20 seconds. Gain +10% honey from tokens, nectar or conversion, or +5 percentage points of critical chance. All four are equally likely.'),
-    petals: token('Petal Pop','Gather',40,4,10,'Collect 8 nectar from the center and up to 8 from each diagonal flower. Red petals point to the four corners.'),
-    bubble: token('Pop Bubble','Gather',40,4,10,'Pop a bubble for up to 10 nectar from the center and 6 from each side neighbor. Wet those five flowers for 8 seconds.'),
-    rake: token('Garden Rake','Gather',35,5,12,'Your next tool cut within 6 seconds pulls a row of five flowers toward you. Take up to 10 nectar per flower across the row, perpendicular to your last movement.'),
-    cut: token('Reap','Gather',35,5,15,'Sweep the eight flowers around the drop for up to 12 nectar each. Leave the middle flower standing for a full gather.'),
-    zip: token('Zip Stitch','Gather',35,5,15,'Walk away from the drop. For 6 seconds Zipper follows your trail, collecting up to 10 nectar on each of the first eight different flowers you cross.'),
-    spill: token('Bucket Tip','Gather',30,6,18,'Tip a pail over a 2 × 3 strip ahead of you. Take up to 16 nectar per flower, then leave the strip wet for 12 seconds.'),
+    petals: token('Petal Pop','Gather',40,4,10,'Pop the center and four diagonal flowers. Each yields 65% of Gather. The four flowers directly beside the drop stay untouched.'),
+    bubble: token('Pop Bubble','Gather',40,4,10,'The center yields 85% of Gather and the four side neighbors yield 50% each. Wet those five flowers for 8 seconds.'),
+    rake: token('Garden Rake','Gather',35,5,12,'Your next tool cut within 6 seconds pulls a row of five flowers toward you. Take 75% of Gather per flower, perpendicular to your last movement.'),
+    cut: token('Reap','Gather',35,5,15,'Sweep the eight flowers around the drop for 55% of Gather each. Leave the middle flower standing for a full gather.'),
+    zip: token('Zip Stitch','Gather',35,5,15,'Walk away from the drop. Zipper follows for 6 seconds, collecting 65% of Gather on each of the first eight different flowers you cross.'),
+    spill: token('Bucket Tip','Gather',30,6,18,'Tip a pail over a 2 × 3 strip ahead of you. Each flower yields 35% of Gather + 5% of Convert as nectar. Leave the strip wet for 12 seconds.'),
     surf: token('Skip Strike','Combat',40,4,12,'Bounce a stone off the current enemy for one basic hit. It skips to up to two different enemies within 8 studs, dealing half a hit to each.'),
     skewer: token('Pepper Skewer','Combat',35,5,14,'Throw a hot skewer through the target for one hit and strike the first mob up to 8 studs behind it for a second hit.'),
     riposte: token('Parry','Combat',35,5,14,'Catch the next melee attack aimed at you within 4 seconds. Block one hit and strike the attacker for twice the defending bee’s damage. One parry can be ready at a time.'),
-    carry: token('Handcart','Gather',30,5,18,'Return to the hive within 25 seconds. The bee that dropped this token immediately moves one normal load from the bag into the hive before starting its usual deliveries. One cart per bee.'),
+    carry: token('Handcart','Gather',30,5,18,'Return to the hive within 25 seconds. Before the usual deliveries, the casting bee immediately unloads 100% of its Convert from the bag. One cart per bee.'),
     post: token('Special Delivery','Both',30,6,18,'Send Courier to fetch your farthest eligible bee drop within 35 studs. Courier brings it back for pickup at your feet, preserving its remaining lifetime during flight. Cannot move drops that require manual pickup.'),
     mend: token('Safety Pin','Both',30,6,20,'Pin your next fading gathering token in place for 6 seconds just before it expires. The pin waits 12 seconds for a drop and cannot save one that has already been pinned.'),
     butter: token('Butter Trail','Combat',35,5,16,'Leave a buttery trail on your next 10 studs of movement within 5 seconds. The first three ordinary enemies that cross it slip for 1 second and take one Toast hit each. Bosses only take the hit.'),
     blanket: token('Patchwork Quilt','Both',25,7,24,'Walk over two different types of bee drop within 8 seconds to stitch a blanket. It catches up to three other fading drops within 12 studs and lays them at your feet with 5 seconds left. Each drop can be caught only once.'),
-    tumble: token('Oops!','Gather',35,5,14,'Run over the pot to tip it toward your last step (forward if still) and gather up to 12 nectar from each of three flowers in a line. Leave it for 5 seconds and it breaks on the center for up to 12.'),
-    picnic: token('Picnic Basket','Gather',25,7,28,'Noob sets a picnic on the field. For 12 seconds each of the first four different teammates to gather nearby collects a second normal load from one adjacent flower and recovers 2 energy. Stay within 8 studs of the basket.'),
-    lanternfly: token('Firefly','Gather',30,6,18,'Light a path to the richest flower within 3 tiles. Reach it in 6 seconds to gather up to 18 nectar there and 8 from each side neighbor. Ties favor the nearest flower.'),
+    tumble: token('Oops!','Gather',35,5,14,'Step on the pot to aim it along your last step, or forward if still. Collect 80% of Noob’s Gather per flower in a line of three. After 5 seconds an untouched pot breaks for 80% of Gather on the center alone.'),
+    picnic: token('Picnic Basket','Gather',25,7,28,'Stay within 8 studs of the basket. For 12 seconds the first four different teammates to gather nearby each take 100% of their own Gather from one adjacent flower and recover 5% of their own max energy.'),
+    lanternfly: token('Firefly','Gather',30,6,18,'Follow a firefly to the richest flower within 3 tiles. Reach it in 6 seconds to gather 150% of Gather there and 60% per side neighbor. Ties favor the nearest flower.'),
     mitt: token('Mitten Punch','Combat',40,4,12,'Punch the current enemy for one basic hit. If it is winding up a melee attack, interrupt that swing. An enemy can lose only one swing every 8 seconds. Bosses keep their swing.'),
     acorn: token('Acorn Drop','Combat',35,5,14,'Hang an acorn above the target. It falls after 2 seconds for two hits of damage. Land a basic hit on that mob before it falls to crack the shell and scatter three pieces for half a hit each. One piece per nearby enemy within 6 studs.'),
     red: colorBoost('Red'), blue: colorBoost('Blue'), white: colorBoost('White'),
@@ -47,32 +47,32 @@ const beeIdeas = (() => {
     critical: token('Critical', 'Both', 100/3, 4.5, 4.5, 'Gain 2.5 percentage points of critical chance for 45 seconds. Up to eight stacks.'),
     sting: token('Sharp Sting', 'Combat', 40, 4, 10, 'This bee’s next hit within 6 seconds deals 50% more damage. One charge.'),
     guard: token('Shell Up', 'Combat', 35, 5, 15, 'Take 20% less damage from the next damage source within 5 seconds. One shield per player.'),
-    throw: token('Pebble Throw', 'Combat', 35, 5, 14, 'On pickup, throw a pebble at the current enemy for Pebble’s damage × (3 × bee level). At level 1 with 3.1 attack, that’s 9.3 damage. Only Ascended Pebble drops it.'),
+    throw: token('Pebble Throw', 'Combat', 35, 5, 14, 'Throw a pebble at the current enemy for Pebble’s Attack × (3 × bee level). Only Ascended Pebble drops it.'),
     pepper: token('Pepper Reinforcement', 'Both', 30, 6, 20, 'Give every red bee in your hive +1 damage for 15 seconds. Another pickup refreshes the timer.'),
     convert: token('Converting Boost', 'Gather', 100/3, 5, 9, 'Each stack grants ×1.10 conversion at the hive for 60 seconds. Up to five stacks, each with its own timer. Multiply active stacks together.'),
     // Future mob effect resistance should reduce or prevent the stun separately from bomb damage.
-    fuse: token('Short Fuse', 'Combat', 30, 6, 16, 'Stick a bomb to the current mob. After 2 seconds it explodes on that mob for (2 × Match’s damage) + min(20, 10 + Match’s max energy ÷ 10). At 3.3 attack and 28 energy, it deals 19.4 damage. The bomb expires if its target dies.'),
+    fuse: token('Short Fuse', 'Combat', 30, 6, 16, 'Stick a bomb to the current mob. After 2 seconds it explodes for (2 × Match’s Attack) + min(20, 10 + Match’s max energy ÷ 10). The bomb expires if its target dies.'),
     pincer: token('Crosscut', 'Combat', 35, 5, 16, 'Mantis jumps onto a random awake, unpaired ally. For up to 12 seconds they fly stacked. On each of the ally’s attacks, both hit once at their own damage. After three successful paired attacks, Mantis bites the ally, drains its energy to zero and gives you +15% tool nectar for 20 seconds. The pair separates if combat ends. A missed pair doesn’t count.'),
     quill: token('Quill Fan', 'Combat', 30, 5, 18, 'The next time a mob hits you within 5 seconds, strike up to three nearby enemies for 80% of Porcupine’s attack each.'),
-    static: token('Tailwind', 'Gather', 30, 6, 18, 'The next tool cut within 6 seconds sends a gust through four flowers in the direction you walked. Squall gathers half its usual amount from each. The gust stops at the field edge.'),
+    static: token('Tailwind', 'Gather', 30, 6, 18, 'Your next tool cut within 6 seconds sends a gust through four flowers in the direction you walked. Squall takes 50% of Gather from each. The gust stops at the field edge.'),
     lantern: token('Last Light', 'Gather', 25, 6, 24, 'Give the nearest two of your gathering drops with 3 seconds or less left another 3 seconds. A drop can be lit only once.'),
-    ribbon: token('Finish Line', 'Gather', 30, 6, 20, 'Cross the ribbon between this drop and your last cut within 6 seconds. Each of your next three tool cuts within 10 seconds also collects up to 8 from each of two flowers beside the cut.'),
+    ribbon: token('Finish Line', 'Gather', 30, 6, 20, 'Cross the ribbon between this drop and your last cut within 6 seconds. Each of your next three tool cuts within 10 seconds also takes 70% of Ribbon’s Gather from each of two flowers beside the cut.'),
     lullaby: token('Power Nap', 'Gather', 25, 8, 26, 'Shorten the remaining rest of the two most tired sleeping bees by 4 seconds. Each sleeper can benefit once per rest.'),
     pact: token('Ember Pact', 'Combat', 30, 6, 24, 'Demon spends 3 energy to deal double damage on its next two hits within 8 seconds. It needs at least 5 energy to cover the pact and both hits.'),
     rain: token('Pocket Shower', 'Gather', 30, 6, 24, 'Your next three cuts within 9 seconds each wet one flower for 15 seconds. Leave them for Frost or harvest them yourself.'),
-    siren: token('Refrain', 'Both', 30, 6, 22, 'Pick up three different bee tokens in 10 seconds. The third note restores 4 energy to your three most tired awake bees. Links count once. Drops collected through a Link add no notes.'),
+    siren: token('Refrain', 'Both', 30, 6, 22, 'Pick up three different bee tokens in 10 seconds. The third note restores 10% of each recipient’s maximum energy to your three most tired awake bees. Links count once. Linked drops add no notes.'),
     caramel: token('Soft Caramel', 'Gather', 25, 6, 22, 'Reach your hive within 15 seconds. Taffy carries 40% more nectar on its next two conversion trips, using only what is in the bag.'),
     eclipse: token('Totality', 'Combat', 25, 7, 28, 'Mark one enemy for 6 seconds. The first three different Damage species to hit it each deal 40% extra damage on that hit.'),
-    jaw: token('Whale Fall', 'Gather', 30, 6, 24, 'Return to the hive within 25 seconds with a bag at least 75% full. Leviathan takes one triple load from the bag. The next three other bees to deliver each take 25% more. One surge per return.'),
-    clover: token('Lucky Patch', 'Gather', 35, 5, 14, 'Mark the four flowers directly above, below, left and right of the drop for 8 seconds. Cut a marked flower to harvest up to 12 nectar from it and 6 from the next clockwise mark. Each mark starts one sweep.'),
-    drift: token('Seed Drift', 'Gather', 30, 6, 18, 'Plant a seed on your next cut. Move at least 6 studs away and return within 12 seconds to gather one extra Dandelion load from that flower.'),
-    comb: token('Wax Seal', 'Gather', 30, 5, 20, 'Seal your next three full hive deliveries within 30 seconds. Each sealed load sends a second half-load straight from the bag to the hive. A partial load keeps its seal.'),
-    steam: token('Kettle Call', 'Gather', 30, 6, 24, 'Start conversion within 20 seconds. On every third hive delivery, Kettle sounds a whistle and immediately unloads one more Kettle load from the bag. Up to three whistles this visit.'),
-    mender: token('Patch Up', 'Both', 30, 5, 18, 'Restore 5 energy to your most tired awake bee. At full energy the patch is wasted.'),
+    jaw: token('Whale Fall', 'Gather', 30, 6, 24, 'Return within 25 seconds with a bag at least 75% full. Whale Fall takes 300% of Leviathan’s Convert from the bag. The next three other bees to deliver each take an extra 25% of their own Convert. One surge per return.'),
+    clover: token('Lucky Patch', 'Gather', 35, 5, 14, 'Mark the four flowers directly above, below, left and right of the drop for 8 seconds. Cutting a mark harvests 80% of Gather there and 40% on the next clockwise mark. Each mark starts one sweep.'),
+    drift: token('Seed Drift', 'Gather', 30, 6, 18, 'Plant a seed on your next cut. Move at least 6 studs away and return within 12 seconds to take 100% of Dandelion’s Gather from that flower.'),
+    comb: token('Wax Seal', 'Gather', 30, 5, 20, 'Seal your next three full hive deliveries within 30 seconds. Each sends another 50% of the delivering bee’s Convert from the bag into the hive. A partial load keeps its seal.'),
+    steam: token('Kettle Call', 'Gather', 30, 6, 24, 'Start conversion within 20 seconds. Every third hive delivery, Kettle whistles and immediately unloads 100% of its Convert from the bag. Up to three whistles this visit.'),
+    mender: token('Patch Up', 'Both', 30, 5, 18, 'Restore 12% of the most tired awake bee’s maximum energy. At full energy the patch is wasted.'),
     dusk: token('Dusk Bell', 'Both', 25, 6, 24, 'Ring the bell to call your two farthest awake bees back to your next flower. At dusk or night, your next pickup within 8 seconds also brings your closest fading drop to your feet.'),
     garland: token('Garland', 'Gather', 30, 6, 24, 'For 12 seconds, the first three different Gatherer species to finish a full gather each add a petal. At three petals, their next gathers within 8 seconds take half the usual time. Each bee gets one faster gather. A partial set expires without a bonus.'),
     scoop: token('Second Scoop', 'Gather', 35, 5, 18, 'For the next 15 seconds, Pail can finish two partial loads from a second flower. Each time, take only the missing nectar from the richest adjacent flower. A full load spends no charge.'),
-    mosaic: token('Color Match', 'Gather', 30, 6, 22, 'Your next tool cut within 6 seconds picks a flower color. For 15 seconds, each of Mosaic’s next three gathers on that color also takes up to 8 nectar from one adjacent flower of a different color. No neighbor means no extra nectar.')
+    mosaic: token('Color Match', 'Gather', 30, 6, 22, 'Your next tool cut within 6 seconds picks a flower color. For 15 seconds, each of Mosaic’s next three gathers on that color takes 35% of Gather from one adjacent flower of a different color. No neighbor means no extra nectar.')
   };
 
   // Base gather amount / seconds, convert amount / seconds, speed, energy, attack, optional independent hit interval.
@@ -101,7 +101,7 @@ const beeIdeas = (() => {
   bee('Dew','Regular','Gatherer','Blue','Bloom',[12,4,55,5,11,38,0.8],'bubble blue',
     'Practices holding a single drop on its head all the way home.',
     'Pop a bubble for nectar and leave a wet cross for Reed or an ice bee.',
-    ['Bubble Chain', 'When Dew rolls Blue Boost, it has a 10% chance to drop three Blue Boost tokens instead of one. Collect all three to send a bubble rolling ahead. It wets the next five flowers and gathers up to 6 from each.'], 'Two bright water drops and a ripple smile.');
+    ['Bubble Chain', 'When Dew rolls Blue Boost, it has a 10% chance to drop three Blue Boost tokens instead of one. Collect all three to send a bubble rolling ahead. It wets the next five flowers and collects 50% of Dew’s Gather from each.'], 'Two bright water drops and a ripple smile.');
   bee('Buckler','Regular','Damage','Blue','Guard',[5,5,30,3,11,50,1.7,3.5],'guard',
     'Wears the lid of a tiny pot. Refuses to say where the pot went.',
     'Time a shield for the next source of damage. A small hit can use it up before a big one.',
@@ -140,7 +140,7 @@ const beeIdeas = (() => {
   bee('Mantis','Rare','Damage','Colorless','Duelist',[9,4,80,5,14,39,3.8],'pincer sting',
     'Waits motionless for the perfect opening. Sneezes just before it arrives.',
     'Take three paired swings to power your next harvest. A Sting charge empowers the Mantis half of a swing.',
-    ['Take My Place', 'After Crosscut’s third paired hit, the bite still drains the partner to zero and gives you the harvest buff. Mantis carries it home. On its return, Mantis takes the partner’s next gather using the partner’s base load.'], 'Folded green scythes with sharp inner edges.');
+    ['Take My Place', 'After Crosscut’s third paired hit, the bite still drains the partner to zero and gives you the harvest buff. Mantis carries it home. On its return, Mantis makes one gather worth 100% of the partner’s Gather.'], 'Folded green scythes with sharp inner edges.');
   bee('Porcupine','Rare','Damage','Colorless','Guard',[9,4,85,5,11,46,4.2],'quill guard bomb',
     'Wants a hug. Offers a very detailed safety briefing first.',
     'Stand inside a pack to trigger the quills. In a field, use Nectar Bomb to clear a square.',
@@ -160,12 +160,12 @@ const beeIdeas = (() => {
   bee('Drowsy','Rare','Support','Blue','Keeper',[7,5,100,4,10,52,1.2],'lullaby mender',
     'Can fall asleep halfway through a yawn and finish it tomorrow.',
     'Shorten a nap or give a tired bee one last burst of energy. A well-rested hive gains little.',
-    ['Sleepwalking', 'The first sleeper touched by Power Nap dreams of the field. Its shadow makes one gather at the last flower you cut while the real bee keeps sleeping. Once per nap, using its own base load.'], 'Two lavender sleeping moons and a tiny yawn.');
+    ['Sleepwalking', 'The first sleeper touched by Power Nap dreams of the field. Its shadow makes one gather at the last flower you cut while the real bee keeps sleeping. Once per nap, using its own level-adjusted Gather.'], 'Two lavender sleeping moons and a tiny yawn.');
 
   bee('Demon','Epic','Damage','Red','Duelist',[10,4,95,5,14,34,5.4],'pact flame skewer red',
     'Collects scary titles. Secretly warms cold tea for the nursery.',
     'Spend energy on two heavy hits. Line up a skewer in combat, or leave flames gathering in the field.',
-    ['Playing with Fire', 'Land both Ember Pact hits on the same enemy to set it alight for 4 seconds. The first three different flowers it walks over each yield up to 12 nectar. If it stays still, the last flame deals one Demon hit instead.'], 'Curved ivory horns, golden eyes and two fangs.');
+    ['Playing with Fire', 'Land both Ember Pact hits on the same enemy to set it alight for 4 seconds. The first three different flowers it walks over each yield 50% of Demon’s Gather + 100% of its Attack as nectar. If it stays still, the last flame deals one Demon hit instead.'], 'Curved ivory horns, golden eyes and two fangs.');
   bee('Nimbus','Epic','Gatherer','Blue','Bloom',[27,4,130,5,12,42,2.2],'lightning rain freeze blue',
     'Finds the driest flower in a field and gives it a private rainstorm.',
     'Wet a patch, freeze it, then use Lightning to empty frozen flowers. A dry patch still gives a normal strike.',
@@ -173,7 +173,7 @@ const beeIdeas = (() => {
   bee('Siren','Epic','Support','Blue','Relay',[9,4,108,5,14,39,2.1],'siren dusk speed',
     'Sings two notes, then waits for someone else to finish the tune.',
     'Call your bees back, then collect different drops by hand to keep them awake. Repeating one drop never completes the tune.',
-    ['Encore', 'Finish Refrain to record the last eligible harvest among its three notes. Your next tool cut within 6 seconds plays its pattern again at the new flower. It remembers Nectar Bomb, Petal Pop, Pop Bubble, Prism or Reap. One replay per song.'], 'Coral shell eyes with pearl centers and a singing mouth.');
+    ['Encore', 'Finish Refrain to record the last eligible harvest among its three notes. Your next tool cut within 6 seconds plays its pattern again at the new flower. It remembers Nectar Bomb, Petal Pop, Pop Bubble, Prism or Reap. Use the original caster’s stats, without its Rank or Ascended extras. One replay per song.'], 'Coral shell eyes with pearl centers and a singing mouth.');
   bee('Taffy','Epic','Converter','Red','Keeper',[11,4,210,4,12,46,2.3],'carry caramel mend speed',
     'Can stretch one sweet across the entire hive. Has never managed to share it.',
     'Pin a fading pickup and get the cart home while the caramel is soft. A long walk can cost both boosted trips.',
@@ -191,11 +191,11 @@ const beeIdeas = (() => {
   bee('Marigold','Regular','Gatherer','Red','Bloom',[13,4,40,5,10,35,0.7],'flame red',
     'Counts its petals after every landing and always finds one more.',
     'Light a patch and work the flowers around it. The flame keeps collecting while you walk.',
-    ['Last Ember', 'When Ember Spark finishes its sixth tick, the fire jumps to the four diagonal flowers. Gather up to 8 from each, then the embers go out.'], 'Orange rosette eyes with amber centers.');
+    ['Last Ember', 'On Ember Spark’s last tick, fire jumps to the four diagonal flowers. Take 60% of Gather from each, then the embers go out.'], 'Orange rosette eyes with amber centers.');
   bee('Mason','Regular','Converter','Colorless','Keeper',[5,5,94,4,10,41,0.9],'',
     'Stacks wax blocks by size and sleeps on the smallest one.',
     'Steady hive work with no pickup to chase. Small field loads make it a poor first gatherer.',
-    ['Wax Brick', 'Press up to 94 nectar into a wax brick and send Mason to unload it while the rest of the hive keeps gathering.', 'brick'], 'Two little terracotta brick walls and a level mouth.');
+    ['Wax Brick', 'Press 25% of your bag’s nectar into a brick. Each consecutive full gather raises the cap from 100% toward 200% of Mason’s Convert. Mason flies it home alone.', 'brick'], 'Two little terracotta brick walls and a level mouth.');
   bee('Beacon','Regular','Support','Blue','Relay',[5,4,52,5,11,42,1],'lanternfly link',
     'Flashes twice for a friend and three times for a snack.',
     'Follow the firefly to a rich flower. Use Link for the drops you passed on the way.',
@@ -211,7 +211,7 @@ const beeIdeas = (() => {
   bee('Mender','Uncommon','Support','Colorless','Guard',[6,4,68,5,13,38,1.3],'mender',
     'Patches torn wings. Sometimes patches perfectly good wings for practice.',
     'Keep one tired bee on its feet. Sleeping bees need Drowsy instead.',
-    ['Second Wind', 'Patch Up leaves a bandage on the bee it healed for 10 seconds. If its energy hits zero from working during that time, the bandage tears and restores 3 energy before it falls asleep. Once per rest.'], 'Two crossed bandages with pink pads.');
+    ['Second Wind', 'Patch Up leaves a bandage on the bee it healed for 10 seconds. If its energy hits zero from working during that time, the bandage tears and restores 8% of its max energy before it falls asleep. Once per rest.'], 'Two crossed bandages with pink pads.');
   bee('Dandelion','Rare','Gatherer','Colorless','Scout',[18,3.5,82,5,14,38,1.9],'drift petals white',
     'Makes wishes for the whole hive and forgets to save one for itself.',
     'Plant a seed and pop the surrounding petals on your way back. Save the seeded flower for the return.',
@@ -227,11 +227,11 @@ const beeIdeas = (() => {
   bee('Sickle','Rare','Gatherer','Red','Bloom',[22,4,54,5,11,44,1.3],'cut red',
     'Trims the whole field to one height. Leaves the tallest poppy standing.',
     'Reap the ring of eight flowers and leave the middle for a full gather. Your hive loads are small.',
-    ['Second Harvest', 'Reap leaves a stalk in the center for 6 seconds. Take a full gather there with any bee to swing a second, wider ring. It collects up to 4 nectar from each of the 16 flowers around the first ring.'], 'Two curved silver blades with amber handles.');
+    ['Second Harvest', 'Reap leaves a stalk in the center for 6 seconds. Take a full gather there with any bee to swing a second, wider ring. The 16 outer flowers each yield 20% of Gather.'], 'Two curved silver blades with amber handles.');
   bee('Zipper','Epic','Gatherer','Colorless','Scout',[15,2,68,5,17,28,1.5],'zip speed',
     'Draws a zigzag between the flowers and calls it a shortcut.',
-    'Sew a trail through eight flowers. Short, quick gathers suit picked-over fields but burn through 28 energy.',
-    ['Zip It Up', 'Cross your own Zip Stitch trail after visiting at least four different flowers. The loop zips shut, collecting up to 10 from each of the first eight flowers inside it, nearest first. One loop per stitch.'], 'Two bright zipper pulls with interlocking silver teeth.');
+    'Sew a trail through eight flowers. Short, quick gathers suit picked-over fields but burn through energy quickly.',
+    ['Zip It Up', 'Cross your own Zip Stitch trail after visiting at least four different flowers. The loop zips shut, collecting 65% of Gather per flower inside it, up to eight, nearest first. One loop per stitch.'], 'Two bright zipper pulls with interlocking silver teeth.');
   bee('Orchid','Legendary','Gatherer','Red','Bloom',[35,3.5,110,5,12,39,2.5],'cut garland flame petals red',
     'Saves a place in every garland for the very first flower it ever visited.',
     'Complete a garland with two other species. Reap an outer ring and keep the center full. Place fire away from the flowers you want for Garland.',
@@ -239,15 +239,15 @@ const beeIdeas = (() => {
   bee('Reed','Uncommon','Gatherer','Blue','Scout',[13,3,44,5,14,32,1],'rake blue',
     'Plays a tune on a hollow stem. Dew knows the second verse.',
     'Rake a short row across your path. Pair with Dew for wet blue flowers.',
-    ['Irrigation', 'If Garden Rake crosses a wet flower, water runs along the row. The rake also harvests up to 6 from each flower in the parallel row one tile farther ahead. Both rows stay wet for 8 seconds.'], 'Two green reeds with golden seed heads above a ripple smile.');
+    ['Irrigation', 'If Garden Rake crosses a wet flower, water runs along the row. The rake also harvests 45% of Gather per flower in the parallel row one tile farther ahead. Both rows stay wet for 8 seconds.'], 'Two green reeds with golden seed heads above a ripple smile.');
   bee('Pail','Epic','Gatherer','Red','Keeper',[32,4.5,90,5,10,47,1.9],'spill scoop water',
     'Draws a tiny fill line inside every bucket. Goes back for the last drop.',
     'Tip a bucket over the next two rows. Save a full neighbor so Second Scoop can top up a partial gather.',
-    ['Splash Back', 'Bucket Tip leaves a puddle in each of the six tiles it hits. Step in any one within 8 seconds to flip the bucket once. It gathers up to 12 per flower in a fresh 2 × 3 strip facing the way you step.'], 'Two red pails with silver handles and a glint of honey.');
+    ['Splash Back', 'Bucket Tip leaves a puddle in each of the six tiles it hits. Step in any one within 8 seconds to flip the bucket once. It takes 40% of Gather per flower in a fresh 2 × 3 strip facing the way you step.'], 'Two red pails with silver handles and a glint of honey.');
   bee('Mosaic','Legendary','Gatherer','Colorless','Bloom',[24,2.5,98,5,14,33,2.4],'mosaic prism mark white',
     'Arranges petals into stained glass. Always leaves one piece for a friend.',
     'Pick a color by cutting, then split a prism at the edge of two colors. A single-color field wastes the extra draw.',
-    ['Looking Glass', 'After Color Match takes nectar from a second color, store its color for 10 seconds. Center Prism on that color to split its rays and also gather up to 12 from each of the three middle flowers. One reflection per match.'], 'Faceted red, white and blue tile eyes under a tiny glass crest.');
+    ['Looking Glass', 'After Color Match takes nectar from a second color, store its color for 10 seconds. Center Prism on that color to split its rays and also take 50% of Gather from each of the three middle flowers. One reflection per match.'], 'Faceted red, white and blue tile eyes under a tiny glass crest.');
   bee('Mitt','Uncommon','Damage','Blue','Guard',[7,4,45,4,12,42,2.1,3],'mitt',
     'Lost its other mitten. Tried punching a snowbank to see if it was in there.',
     'Wait for a mob to pull back for a swing, then grab the mitten. A mistimed punch still does damage.',
@@ -285,13 +285,13 @@ const beeIdeas = (() => {
       'Open 15 cells and gather from red, blue and white flowers with Noob. Drop a Nectar Bomb in the middle of a full patch.'],
     ['Legendary','Pot luck','Patches up its paper crown after every rainy day.',
       'A hand-stitched blue and gold crown and a cheek star.',[25,3.5,210,5,13,48,3.2],['tumble','bomb','luck','mark','water'],
-      'Open 25 cells and tip the pot across three flowers with nectar five times. A full three-flower tip now bounces at the last flower and takes up to 8 from each side of the line.'],
+      'Open 25 cells and tip the pot across three flowers with nectar five times. A full three-flower tip now bounces at the last flower and takes 40% of Gather from each side of the line.'],
     ['Special','Saved you a seat','Brought enough sandwiches for the entire hive. Even the bees that used to laugh at the pot.',
       'A homemade star crown, a raised eyebrow and a fluffy collar.',[26,3.5,240,5,14,55,3.5],['picnic','tumble','bomb','luck','mark','water'],
       'Open 35 cells and bring home a full bag from three different fields with Noob. Keep the pot’s sideways bounce and unpack a picnic so four friends can take a second bite.']
   ].map(([rarity,title,character,look,stats,drops,lesson],i)=>({id:'noob'+i,name:'Noob Bee',rarity,title,character,look,stats,drops,lesson}));
   // Lucky Mistake changes Oops! without using another saved ability slot.
-  const luckyMistake = {ascName:'Lucky Mistake', ascended:'Leave the Oops! pot alone for 5 seconds. When the pot breaks, it still takes up to 12 from the center, then randomly triggers Petal Pop, Pop Bubble or Nectar Mark there. Each has a one-in-three chance. Tip it yourself to keep the straight harvest instead.'};
+  const luckyMistake = {ascName:'Lucky Mistake', ascended:'Leave the Oops! pot alone for 5 seconds. When the pot breaks, it still takes 80% of Noob’s Gather from the center, then randomly triggers Petal Pop, Pop Bubble or Nectar Mark there. Each has a one-in-three chance. Tip it yourself to keep the straight harvest instead.'};
   // Candidate alternatives for discussion, with a single place in the hive for either version.
   const replacements = {
     marigold:['Ember Bee','Keep the spark and red stacks on a simple field bee.'],
@@ -319,20 +319,20 @@ const beeIdeas = (() => {
     ['Gift Box','Line','Basic','Ribbon','Taffy','Basic and Taffy convert 12% more per trip.'],
     ['Black Sun','Triangle','Shadow','Demon','Eclipse','Demon gains 5 energy. Shadow and Eclipse gain 8% attack.'],
     ['Reef Patrol','Line','Frost','Siren','Leviathan','When Refrain completes, Leviathan has 10 extra seconds to bring Whale Fall home. One extension per surge.'],
-    ['Seed Exchange','Triangle','Sprout','Clover','Marigold','Clover’s marks also give Marigold +2 nectar per gather on a marked flower.'],
+    ['Seed Exchange','Triangle','Sprout','Clover','Marigold','Clover’s marks also let Marigold collect 15% more nectar on a marked flower.'],
     ['Kiln Crew','Line','Honeycomb','Wax','Mason','Mason finishes its next full load 15% faster after Wax Seal ends.'],
-    ['Harbor Lights','Triangle','Rain','Beacon','Mender','Patch Up restores 2 extra energy during rain.'],
+    ['Harbor Lights','Triangle','Rain','Beacon','Mender','Patch Up restores another 5% of the recipient’s maximum energy during rain.'],
     ['Tea Break','Line','Candy','Kettle','Vesper','The first Kettle Call whistle after Dusk Bell also wakes the teammate with the shortest nap left.'],
     ['Fair Wind','Triangle','Petal','Dandelion','Squall','Tailwind crossing a Seed Drift flower lets Dandelion collect the seed from up to 3 studs away.'],
-    ['First Cut','Line','Sprout','Sickle','Marigold','When Sickle takes a full load, the next gather by each of Sprout and Marigold within 8 seconds collects up to 3 more nectar. One stored bonus per bee.'],
+    ['First Cut','Line','Sprout','Sickle','Marigold','When Sickle takes a full load, the next gather by each of Sprout and Marigold within 8 seconds takes 25% more nectar. One stored bonus per bee.'],
     ['Quiet Hour','Triangle','Quick','Zipper','Drowsy','A Power Nap that reaches Zipper shortens its rest by an extra 3 seconds. Quick and Drowsy each gain 4 energy.'],
     ['Petal Parade','Triangle','Petal','Orchid','Poppy','A full gather from this Petal Bee can supply one petal to Garland and earn the faster gather. Poppy and Orchid each gain 5 energy.'],
     ['Pond Song','Line','Rain','Reed','Dew','During Blue Boost, Reed and Dew each take 0.4 seconds less to gather on wet flowers. Extra stacks do not shorten the time further.'],
-    ['Bucket Brigade','Line','Honeycomb','Pail','Mason','When Second Scoop fills a load, Mason’s next hive delivery carries 25 extra nectar. Store up to two deliveries.'],
+    ['Bucket Brigade','Line','Honeycomb','Pail','Mason','When Second Scoop fills a load, Mason’s next hive delivery carries an extra 25% of Mason’s Convert. Store up to two deliveries.'],
     ['Stained Glass','Triangle','Crystal','Mosaic','Ribbon','When Color Match collects a second color, the next tool cut within 5 seconds gathers 12% more white nectar. Store one cut at a time.'],
     ['Winter Stash','Triangle','Terra','Mitt','Acorn','After a clean Mitten Punch, the next acorn dropped within 8 seconds lands already cracked.'],
     ['Mending Basket','Line','Honeycomb','Button','Thimble','When Button brings a cart home, Thimble takes one extra half-load from the bag. Once per visit.'],
-    ['Breakfast Club','Triangle','Happy','Toast','Kettle','The first Kettle whistle of the visit restores 3 energy each to Happy, Toast and Kettle.'],
+    ['Breakfast Club','Triangle','Happy','Toast','Kettle','The first Kettle whistle of the visit restores 8% of maximum energy to each of Happy, Toast and Kettle.'],
     ['Tucked In','Triangle','Lunar','Quilt','Drowsy','A finished blanket also shortens the longest remaining nap by 3 seconds. Once per blanket.']
   ];
   // Each row gives the copy count, distinct species count and highest active tier.
@@ -348,5 +348,76 @@ const beeIdeas = (() => {
     Keeper: ['rest speed for the whole hive', [[2,2,5],[5,3,10]]],
     Relay: ['extra lifetime for gathering tokens', [[2,2,5],[4,3,10]]]
   };
-  return {bees, tokens, recipes, tags, noob, luckyMistake, replacements};
+  // Preview only. Match BeeData for base stats. Each ability uses one scaled stat snapshot.
+  const rounding = n=>Math.round((n+1e-10)*100)/100;
+  const levelChoices = level=>[2,3,4,6].filter(n=>level>=n).length;
+  function trainingBonuses({level,training}) {
+    const steps=levelChoices(level);
+    const picks=training<0?0:Math.min(steps,training);
+    return {gather:1+picks*.05,rate:training<0?1:1+(steps-picks)/100};
+  }
+  function durations(token,setup) {
+    const {rate}=trainingBonuses(setup);
+    return [rounding(token.interval/rate),rounding(token.cooldown/rate)];
+  }
+  function projection(bee,{level,training,rank,match}) {
+    const [baseG,gs,baseC,cs,flight,energy,baseA,hit]=bee.stats;
+    const choices=trainingBonuses({level,training});
+    const factor=1+(level-1)/10;
+    const scaled=n=>rounding(n*factor);
+    const affinity={Regular:10,Uncommon:20,Rare:30,Epic:40,Legendary:50,Special:50}[bee.rarity];
+    const speed=scaled(flight);
+    const A=scaled(baseA), C=scaled(baseC), E=energy+level-1;
+    const G=scaled(baseG)*choices.gather;
+    const color=match?1+affinity/100:1;
+    const role=bee.role||'Support';
+    const charged=rank && level>=5 && !['noob0','noob1'].includes(bee.id);
+    // One proposed charge from a rank-token pickup. Never multiply a whole cast twice.
+    const extraGather=charged && role==='Gatherer' ? .15*G:0;
+    const extraLoad=charged && role==='Converter' ? .5*C:0;
+    const ticks=6+Math.floor(level/3);
+    const time=hit??rounding(3*Math.max(.55,Math.min(1.6,12/speed)));
+    return {G,C,A,E,speed,gs,cs,time,rate:choices.rate,affinity,color,level,role,charged,extraGather,extraLoad,ticks,
+      gather:G*color,drain:baseG*choices.gather,
+      tile:amount=>(amount+extraGather)*color,
+      brick:(bag,streak)=>Math.min(bag,Math.round(Math.min(bag*.25,C*(1+Math.min(4,streak)*.25)+extraLoad)))
+    };
+  }
+  // Each pair gives a normal tile and an Ascended extension. Collect the rank bonus once per distinct flower.
+  function footprint(id, p, x, y, elapsed, upgraded) {
+    const {G,A,ticks}=p;
+    const d=Math.max(x,y);
+    let main=0, extra=0;
+    switch(id){
+      case 'bomb': if(d<=1) main=(.75*G+A)*(d===0?2:1);break;
+      case 'flame':
+        if(x+y<=1) main=.20*G*elapsed;
+        if(upgraded && elapsed===ticks && x===1 && y===1) extra=.60*G;
+        break;
+      case 'petals': if(d<=1 && x===y) main=.65*G;break;
+      case 'bubble': if(x+y<=1) main=(d===0 ? .85 : .50)*G;break;
+      case 'cut':
+        if(d===1) main=.55*G;
+        if(upgraded && d===2) extra=.20*G;
+        break;
+      case 'prism':
+        if(x===1 && y<=1) main=.50*G;
+        if(upgraded && !x && y<=1) extra=.50*G;
+        break;
+    }
+    return {value:main+extra>0?p.tile(main+extra):0,extra:extra>0};
+  }
+  const patterns={bomb:'match',flame:'marigold',petals:'poppy',bubble:'dew',cut:'sickle',prism:'mosaic'};
+  function fieldCast(id,p,origin=12,elapsed=p.ticks,upgraded=false) {
+    let total=0, touched=0;
+    const tiles=Array.from({length:25},(_,i)=>{
+      const x=Math.abs(i%5-origin%5);
+      const y=Math.abs(Math.floor(i/5)-Math.floor(origin/5));
+      const tile=footprint(id,p,x,y,elapsed,upgraded);
+      if(tile.value>0){touched++;total+=tile.value;}
+      return tile;
+    });
+    return {tiles,touched,total:rounding(total)};
+  }
+  return {projection,durations,levelChoices,fieldCast,patterns,bees, tokens, recipes, tags, noob, luckyMistake, replacements};
 })();
