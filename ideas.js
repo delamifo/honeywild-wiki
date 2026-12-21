@@ -57,7 +57,7 @@ function mountIdeas(main) {
   const statsAt=b=>projection(b,setup);
   const gatherRate = b => statsAt(b).gather/b.stats[1];
   const fmtRate = n => Number((n+1e-10).toFixed(2));
-  const timers=t=>beeIdeas.durations(t,setup);
+  const timers=(t,bee)=>beeIdeas.durations(t,setup,bee);
   let refreshField, refreshGather, refreshTokens;
   function settings() {
     const n=levelChoices(setup.level);
@@ -75,6 +75,7 @@ function mountIdeas(main) {
   }
   function guide() {
     return `<details class="id-math"><summary>How levels, ranks and ability formulas work</summary>
+      <p><b>Noob Bee</b> grows through its own ranks. Choose a rank on the Noob tab or select a Noob caster in the harvest preview. Ordinary bee levels, training picks and Rank 1 combos apply only to other bees.</p>
       <p><b>Level</b> multiplies base Gather, Convert, Attack and flight speed by 1 + 10% × (level − 1). Max energy grows by one per level. Work times stay fixed. Gather means a full harvest from one flower. Convert means one load at the hive. Attack means one ordinary hit before criticals or resistance.</p>
       <p><b>Level choices</b> unlock at 2, 3, 4 and 6. Each adds 5% personal gathering or 1% ability rate. Rate divides both the attempt interval and cooldown. This proposal also lets personal Gather choices strengthen harvest abilities.</p>
       <p><b>Rank 1</b> needs level 5 and 25 pickups from that species. It grants one permanent ability. For tokenless concepts, count Mason’s full deliveries or Pebble’s landed hits instead. The extra combo here is a proposal. Collect that bee’s rank token. Support acts immediately. Other roles hold one use for 30 seconds. A second pickup refreshes the timer. Each example assumes a fresh charge.</p>
@@ -83,8 +84,7 @@ function mountIdeas(main) {
     </details>`;
   }
   function rankLine(b) {
-    if(b.fixed) return '';
-    if(b.id==='noob0'||b.id==='noob1')return '<small>The partner starts rank combos at Rare. Earlier gathers can earn credit.</small>';
+    if(b.fixed||b.partnerRank) return '';
     const p=statsAt(b);
     const options=[['link','Token Link'],['water','Watering Can'],['focus','Focus'],['speed','Speed Up'],['critical','Critical'],['mark','Nectar Mark'],['honey','Honey']].filter(([id])=>!b.drops.includes(id)).slice(0,2);
     const effect={
@@ -155,7 +155,8 @@ function mountIdeas(main) {
       case 'acorn':case 'burrow':case 'riposte':case 'pact':msg='Double hit · '+amount(2*A)+' damage';break;
       case 'skewer':case 'mitt':case 'butter':msg=amount(A)+' damage per target';break;
     }
-    return msg?`<span class="id-result">${b.name} · Lv. ${level} · ${msg}</span>`:'';
+    const progress=b.partnerRank?b.rarity+' rank':'Lv. '+level;
+    return msg?`<span class="id-result">${b.name} · ${progress} · ${msg}</span>`:'';
   }
   let view = Object.hasOwn(tabs,query.get('tab')) ? query.get('tab') : 'bees';
   // Old shared URLs used stage 5 for Special. New links use rarity names.
@@ -248,7 +249,7 @@ function mountIdeas(main) {
       <span class="id-body"><strong>Noob Bee</strong>
         <span class="id-meta"><b data-role="Support">Support</b> · Field Specialist</span>
         <span class="id-journey">Regular → Special</span>
-        <span class="id-lessons">Explore all seven stages →</span>
+        <span class="id-lessons">Explore all seven ranks →</span>
         ${asc && i<2?'<span class="id-gift">Lucky Mistake unlocks at Rare.</span>':ascSummary(luckyMistake)}
       </span>
     </button>`;
@@ -285,13 +286,13 @@ function mountIdeas(main) {
   function renderNoob() {
     const pane = find('[data-section="noob"]');
     pane.innerHTML = `
-      <div class="id-intro"><h2>Noob Bee · One partner, seven rarities</h2>
-      <p>Pick a rarity to see which hive synergies open. Your starter keeps every earlier recipe. It earns Mythic through play, then grows into Special.</p></div>
-      <div class="id-path" role="group" aria-label="Noob Bee rarity">${noob.map((b,i)=>`<button data-stage="${i}">${ideaBeeArt(b.id,true)}${badge(b)}<span>+${groups[i].length} recipes</span></button>`).join('')}</div>
+      <div class="id-intro"><h2>Noob Bee · One partner, seven ranks</h2>
+      <p>Each rank has its own stats, tricks and hive synergies. Try a rank to see the next task and a suggested ingredient. Normal bee levels and training picks have no effect here.</p></div>
+      <div class="id-path" role="group" aria-label="Noob Bee rank">${noob.map((b,i)=>`<button data-stage="${i}">${ideaBeeArt(b.id,true)}${badge(b)}<span>+${groups[i].length} recipes</span></button>`).join('')}</div>
       <div class="id-lesson"></div>
       <details class="id-rules"><summary>What if I already have a Rare Noob Bee?</summary>
-        <p>Keep it. Pick one Rare Noob to join at Rare with its level, bond, rank choices and Ascension intact. If you skip the starter, a later Rare can still join. Only one partner grows per account. Other copies stay as they are.</p>
-        <p>The partner takes one normal slot. Its early gathers count for token-based rank progress while it has no drops. It can always come home with the starter net. Keep the usual Rare egg and Jel chances. No extra rolls or duplicates for each step.</p>
+        <p>One existing Rare Noob can join at the Rare rank with earlier milestones credited. Preserve its saved experience, bond, choices and Ascension. How to credit earlier training is still open. Other copies stay as they are.</p>
+        <p>The partner takes one normal hive slot. Its seven rank previews use the listed stats directly. Rank-up ingredients are suggestions. Costs and any growth between ranks are still open. Mythic is earned through play. A separate Mythic roll is never required.</p>
         <p>Rare unlocks Rain Check, Drum Circle, Round Trip, Bright Idea, Team Lunch and Warm Up together. Promotion keeps all six. Mythic and Special share the same matching bonus. Your partner stays a Support and Field Specialist.</p>
       </details>`;
     showStage();
@@ -305,13 +306,28 @@ function mountIdeas(main) {
       <div class="id-recipe-title"><h2>${current.rarity} hive synergies</h2>
       <strong>${available} of ${partnerRecipes.length} unlocked</strong></div>
       <p>${newly.length} new at ${current.rarity}${previous.length?' · '+previous.length+' carried forward':''}. You still need the bees, shape and any listed requirements.</p>
-      ${next?`<button class="id-next" data-stage="${stage+1}">Next · ${next.rarity} unlocks ${groups[stage+1].length} more →</button>`:'<strong>Every Noob recipe is unlocked.</strong>'}
+      ${next?'':'<strong>Every Noob recipe is unlocked.</strong>'}
       <div class="id-pairs id-new-recipes">${newly.map(formation).join('')}</div>
       ${previous.length?`<details class="id-rules"><summary>Earlier unlocks · ${previous.length}</summary>
         <div class="id-pairs id-kept-recipes">${previous.map(formation).join('')}</div></details>`:''}
       ${next?`<details class="id-rules id-locked"><summary>Still locked · ${partnerRecipes.length-available}</summary>
         ${noob.slice(stage+1).map((b,j)=>`<button data-stage="${stage+1+j}">${badge(b)}<span>${groups[stage+1+j].map(r=>esc(r.title)).join(' · ')}</span></button>`).join('')}</details>`:''}
     </section>`;
+  }
+  function promotionCard(b) {
+    const next=noob[stage+1];
+    const target=next||b;
+    const [material,task]=target.promotion;
+    const images={'Treat':'treat','Sun Seed':'sun-seed','Pollen Puff':'pollenpuff','Pins':'pins','Moon Pebble':'moon-pebble','Melon':'melon'};
+    return `<div class="id-promotion">
+      <div class="id-ingredient">
+        <span>${material.split(' + ').map(key=>`<img src="assets/webp/items/${images[key]}.webp" width="48" height="48" alt="">`).join('')}</span>
+        <div><small>Suggested ingredient${material.includes('+')?'s':''}</small><b>${material}</b></div>
+      </div>
+      <div><h3>${next?'Rank up to '+next.rarity:'Special · Final rank'}</h3>
+        <p>${task}</p></div>
+      ${next?`<button class="id-next" data-stage="${stage+1}">Preview ${next.rarity} →</button>`:`<button data-stage="0">Back to Regular</button>`}
+    </div>`;
   }
   function showStage() {
     const b = noob[stage];
@@ -324,15 +340,15 @@ function mountIdeas(main) {
         <div>${badge(b)}<h2>Noob Bee · ${b.title}</h2>
           <p>${b.character}</p><small>${b.look}</small>
           <p class="id-step">${b.lesson}</p>
-          <small>Level ${setup.level} · Colorless · Support</small>${statBlock(b)}
+          <small>Partner rank ${b.partnerRank} of ${noob.length} · Colorless · Support</small>${statBlock(b)}
         </div>
       </div>
-      ${pathRecipes()}
-      ${rankLine(b)}
-      ${stage>=2?ascPanel(luckyMistake):'<p class="id-unlock">From Rare onward, Ascended Noob learns Lucky Mistake. Rarity and Ascension progress separately.</p>'}
+      ${promotionCard(b)}
+      ${stage>=2?ascPanel(luckyMistake):'<p class="id-unlock">From Rare onward, Ascended Noob learns Lucky Mistake. Partner ranks and Ascension progress separately.</p>'}
       <div class="id-intro"><h2>${learned.length?'Learns '+learned.map(id=>tokens[id].name).join(' · '):stage===5?'Learns to wet the landing':stage?'Learns a second bounce':'Just a smile'}</h2>
         <p>${stage?b.drops.length+' tokens available at this stage.':'No abilities yet. Watch it carry home its first bit of nectar.'}</p></div>
-      <div class="id-pairs">${b.drops.map(id=>tokenBlock(id,false,stage)).join('')}</div>`;
+      <div class="id-pairs">${b.drops.map(id=>tokenBlock(id,false,stage)).join('')}</div>
+      ${pathRecipes()}`;
   }
   function mountField() {
     const upgrades={flame:'marigold',cut:'sickle',rays:'mosaic',bean:'sprout',skipcoal:'ember'};
@@ -343,7 +359,7 @@ function mountIdeas(main) {
         ${Array.from({length:25},(_,i)=>`<button data-tile="${i}"></button>`).join('')}
       </div>
       <div><h2>Try a harvest</h2>
-        <p>Pick a token and its bee. Tap a flower to aim it, then change the bee’s level above.</p>
+        <p>Pick a token and a bee, then tap a flower to aim. For Noob, choose the rank in the caster menu.</p>
         <div class="id-presets" role="group" aria-label="Harvest pattern">${Object.keys(patterns).map(id=>`<button data-pattern="${id}">${ideaTokenIcon(id)}${tokens[id].name}</button>`).join('')}</div>
         <label>Cast by <select data-caster></select></label>
         <label hidden>Burn time <input type="range" min="1" max="6" value="6" aria-label="Burn seconds"><b></b></label>
@@ -380,7 +396,7 @@ function mountIdeas(main) {
       burn.nextElementSibling.textContent=burn.value+'s';
       field.querySelector('output').textContent=total+' nectar from '+touched+(touched===1?' flower':' flowers');
       field.querySelector('.id-effect').textContent=(kind==='skipcoal'||kind==='bean'?'Facing right → ':'')+tokens[kind].effect+(upgraded?' '+owner.ascended:'')+(upgraded&&kind==='bean'?' Preview assumes you cut the seed.':'');
-      field.querySelector('small').textContent='Gather '+fmtRate(p.G)+' · Attack '+p.A+(setup.match?' · +'+p.affinity+'% matching':'')+(p.extraGather?' · Rank 1 adds 15% of Gather once per flower':'')+'. Full flowers and free space. Totals use unrounded tiles.'+(upgraded?' Purple shows the Ascended extension.':'');
+      field.querySelector('small').textContent=(owner.partnerRank?'Noob · '+owner.rarity+' rank · ':'')+'Gather '+fmtRate(p.G)+' · Attack '+p.A+(setup.match?' · +'+p.affinity+'% matching':'')+(p.extraGather?' · Rank 1 adds 15% of Gather once per flower':'')+'. Full flowers and free space. Totals use unrounded tiles.'+(upgraded?' Purple shows the Ascended extension.':'');
       field.querySelector('.id-carriers').innerHTML=carrierButtons(kind);
     }
     function choose(id) {
@@ -462,7 +478,7 @@ function mountIdeas(main) {
       <div>${ideaTokenIcon(id)}<div><h3>${t.name}</h3><span>${ascOnly?'Ascended only · ':''}${activity} · ${t.chance===100/3?'1 in 3':fmtRate(t.chance)+'%'} chance</span></div></div>
       <p>${t.effect}${id==='tumble' && partnerStage>=4?' From Legendary onward, a full three-flower tip takes 40% of Gather from each side of the last flower.':''}${id==='tumble' && partnerStage>=5?' Start a full tip in your Nectar Mark to wet the last flower for 8 seconds.':''}</p>
       ${tokenExample(id,owner)}
-      <small>Try every ${timers(t)[0]}s at most · ${timers(t)[1]}s cooldown</small>
+      <small>Try every ${timers(t,owner)[0]}s at most · ${timers(t,owner)[1]}s cooldown</small>
       ${showBees?`<div class="id-carriers">${carrierButtons(id)}</div>`:''}
     </div>`;
   }
@@ -766,7 +782,7 @@ function mountIdeas(main) {
     view = key;
     root.querySelectorAll('[data-idea-tab]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.ideaTab===key)));
     root.querySelectorAll('[data-section]').forEach(el=>el.hidden=el.dataset.section!==key);
-    find('.id-levels').hidden=key==='index';
+    find('.id-levels').hidden=key==='index'||key==='noob';
     const section = find('[data-section="'+key+'"]');
     if(key==='index' && updateIndex) updateIndex();
     if (!section.children.length) {

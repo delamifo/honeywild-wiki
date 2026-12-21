@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const article = ARTICLES.find(a=>a.category==='bees' && beeDefinition(a)?.Id==='NoobBee');
   if (article) RICH_SEARCH.push({
     id:noobIdeas, article, group:'IDEAS', title:'Noob Bee · Regular to Special',
-    summary:'Design proposal · Seven stages and hive synergy unlocks',
-    text:'Grow from Regular through Mythic to Special. Explore Noob Bee’s hive synergies at every rarity, Lucky Mistake and its seven lessons. NoobBee'
+    summary:'Design proposal · Seven partner ranks and hive synergy unlocks',
+    text:'Rank up from Regular through Mythic to Special. Explore Noob Bee’s hive synergies at every rarity, Lucky Mistake and its seven lessons. NoobBee'
   });
 },{once:true});
 let ideasReady;
@@ -38,7 +38,7 @@ function openIdeas() {
       new Promise((resolve, reject) => {
         const css = file.endsWith('.css');
         const el = document.createElement(css ? 'link' : 'script');
-        const url = file+'?v=partner9';
+        const url = file+'?v=ranks10';
         if (css) { el.rel = 'stylesheet'; el.href = url; }
         else el.src = url;
         el.onload = resolve;

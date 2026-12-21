@@ -252,10 +252,6 @@ const beeIdeas = (() => {
     'Seals every jar with a tiny six-sided thumbprint.',
     'Save three wax seals for the return trip. A bag with just a little nectar leaves most of them unused.',
     ['Return Address', 'Use all three Wax Seals on full deliveries. Wax stamps the empty bag. Your next full gather goes straight to the hive instead of into the bag, then the stamp breaks.'], 'Amber wax seals with hexagonal imprints.');
-  bee('Mender','Uncommon','Support','Colorless','Guard',[6,4,68,5,13,38,1.3],'mender',
-    'Patches torn wings. Sometimes patches perfectly good wings for practice.',
-    'Keep one tired bee on its feet. Sleeping bees need Drowsy instead.',
-    ['Second Wind', 'Patch Up leaves a bandage on the bee it healed for 10 seconds. If its energy hits zero from working during that time, the bandage tears and restores 8% of its max energy before it falls asleep. Once per rest.'], 'Two crossed bandages with pink pads.');
   bee('Dandelion','Rare','Gatherer','Colorless','Scout',[18,3.5,82,5,14,38,1.9],'drift petals white',
     'Makes wishes for the whole hive and forgets to save one for itself.',
     'Plant a seed and pop the surrounding petals on your way back. Save the seeded flower for the return.',
@@ -402,30 +398,40 @@ const beeIdeas = (() => {
   bees.slice(debutCount).forEach(b=>b.returning=true);
 
   // A single optional starter path. Never add these seven stages to the hatch pool.
+  // Design examples. An ingredient and a task preview each promotion. No prices or inventory writes.
+  const promotions = [
+    null,
+    ['Treat','Let Noob finish 10 gathers.'],
+    ['Sun Seed','Open 10 hive cells and complete 5 hive deliveries with Noob.'],
+    ['Pollen Puff','Open 15 cells and gather from red, blue and white flowers with Noob.'],
+    ['Pins','Open 25 cells and tip the pot across three flowers with nectar five times.'],
+    ['Moon Pebble','Open 30 cells and tip the pot inside your own Nectar Mark three times.'],
+    ['Melon + Treat','Open 35 cells and bring home a full bag from each of three different fields with Noob.']
+  ];
   const noob = [
     ['Regular','First day','Waves at every flower. Waits for it to wave back.',
       'A tiny smile and two straight eyes.',[8,4,50,5,10,30,1],[],
       'Choose Noob for one starting slot. It can gather, convert and hit. No tokens or passive yet.'],
     ['Uncommon','Butterfingers','Wanted to wear a hat. Found a honey pot.',
       'A crooked pot with a little spill.',[11,4,70,5,11,35,1.4],['tumble'],
-      'Let Noob finish 10 gathers. Steer the falling pot by walking in the direction you want it to tip.'],
+      'Steer the falling pot by walking in the direction you want it to tip.'],
     ['Rare','Almost got it','Finally got the pot on straight. Still waters the weeds.',
       'The familiar tall eyes and wide smile under a level pot.',[15,4,100,5,11,40,2],['tumble','luck','mark','water'],
-      'Open 10 hive cells and finish 5 hive deliveries with Noob. This is where the familiar Rare bee joins the path.'],
+      'A current Rare Noob can join here. Place a Nectar Mark, then tip the pot inside it.'],
     ['Epic','Trick shot','Learned to catch the pot on the first bounce. Usually.',
       'A folded paper crown and a strip of tape on one cheek.',[20,4,150,5,12,44,2.6],['tumble','bomb','luck','mark','water'],
-      'Open 15 cells and gather from red, blue and white flowers with Noob. Drop a Nectar Bomb in the middle of a full patch.'],
+      'Drop a Nectar Bomb in the middle of a full patch.'],
     ['Legendary','Pot luck','Patches up its paper crown after every rainy day.',
       'A hand-stitched blue and gold crown and a cheek star.',[25,3.5,210,5,13,48,3.2],['tumble','bomb','luck','mark','water'],
-      'Open 25 cells and tip the pot across three flowers with nectar five times. A full three-flower tip now bounces at the last flower and takes 40% of Gather from each side of the line.'],
+      'A full three-flower tip now bounces at the last flower and takes 40% of Gather from each side of the line.'],
     ['Mythic','Midnight snack','Promised to stay up until the picnic. Made a nightcap just in case.',
       'A violet nightcap with a gold star and a crescent on one cheek.',[25,3.5,225,5,13.5,51,3.4],['tumble','bomb','luck','mark','water'],
-      'Open 30 cells and tip a pot inside your own Nectar Mark three times. From now on a full tip that starts inside your mark also wets the last flower for 8 seconds. No Mythic roll needed.'],
+      'A full tip that starts inside your mark also wets the last flower for 8 seconds. No Mythic roll needed.'],
     ['Special','Saved you a seat','Brought enough sandwiches for the entire hive. Even the bees that used to laugh at the pot.',
       'A homemade star crown, a raised eyebrow and a fluffy collar.',[26,3.5,240,5,14,55,3.5],['picnic','tumble','bomb','luck','mark','water'],
-      'Open 35 cells and bring home a full bag from three different fields with Noob. Keep the sideways bounce and watering trick. Unpack a picnic so four friends can take a second bite.']
+      'Keep the sideways bounce and the wet landing. Unpack a picnic so four friends can take a second bite.']
   // Keep the original Special art ID stable. Stage order comes from this array.
-  ].map(([rarity,title,character,look,stats,drops,lesson],i)=>({id:'noob'+[0,1,2,3,4,6,5][i],name:'Noob Bee',rarity,title,character,look,stats,drops,lesson}));
+  ].map(([rarity,title,character,look,stats,drops,lesson],i)=>({id:'noob'+[0,1,2,3,4,6,5][i],name:'Noob Bee',rarity,title,character,look,stats,drops,lesson,partnerRank:i+1,promotion:promotions[i]}));
   // Lucky Mistake changes Oops! without using another saved ability slot.
   const luckyMistake = {ascName:'Lucky Mistake', ascended:'Leave the Oops! pot alone for 5 seconds. When the pot breaks, it still takes 80% of Noob’s Gather from the center, then randomly triggers Petal Pop, Pop Bubble or Nectar Mark there. Each has a one-in-three chance. Tip it yourself to keep the straight harvest instead.'};
   // Candidate alternatives for discussion, with a single place in the hive for either version.
@@ -454,7 +460,7 @@ const beeIdeas = (() => {
     ['Reef Patrol','Line','Frost','Siren','Leviathan','When Refrain completes, Leviathan has 10 extra seconds to bring Whale Fall home. One extension per surge.'],
     ['Seed Exchange','Triangle','Sprout','Clover','Marigold','Clover’s marks also let Marigold collect 15% more nectar on a marked flower.'],
     ['Kiln Crew','Line','Honeycomb','Wax','Mason','Mason finishes its next full load 15% faster after Wax Seal ends.'],
-    ['Harbor Lights','Triangle','Rain','Beacon','Mender','Patch Up restores another 5% of the recipient’s maximum energy during rain.'],
+    ['Harbor Lights','Triangle','Rain','Beacon','Drowsy','Patch Up restores another 5% of the recipient’s maximum energy during rain.'],
     ['Tea Break','Line','Candy','Kettle','Vesper','The first Kettle Call whistle after Dusk Bell also wakes the teammate with the shortest nap left.'],
     ['Fair Wind','Triangle','Poppy','Dandelion','Squall','Tailwind crossing a Seed Drift flower lets Dandelion collect the seed from up to 3 studs away.'],
     ['First Cut','Line','Sprout','Sickle','Marigold','When Sickle takes a full load, the next gather by each of Sprout and Marigold within 8 seconds takes 25% more nectar. One stored bonus per bee.'],
@@ -515,28 +521,32 @@ const beeIdeas = (() => {
     const picks=training<0?0:Math.min(steps,training);
     return {gather:1+picks*.05,rate:training<0?1:1+(steps-picks)/100};
   }
-  function durations(token,setup) {
-    const {rate}=trainingBonuses(setup);
+  function durations(token,setup,bee) {
+    const rate=bee?.partnerRank?1:trainingBonuses(setup).rate;
     return [rounding(token.interval/rate),rounding(token.cooldown/rate)];
   }
   function projection(bee,{level,training,rank,match}) {
     const [baseG,gs,baseC,cs,flight,energy,baseA,hit]=bee.stats;
-    const choices=trainingBonuses({level,training});
-    const factor=1+(level-1)/10;
+    // The partner's current rank supplies the complete stat line, including energy.
+    // Never stack normal levels, training picks or a normal rank-token combo on top.
+    const partnerRank=bee.partnerRank;
+    const steps=partnerRank?0:level-1;
+    const choices=partnerRank?{gather:1,rate:1}:trainingBonuses({level,training});
+    const factor=1+steps/10;
     const scaled=n=>rounding(n*factor);
     const affinity={Regular:10,Uncommon:20,Rare:30,Epic:40,Legendary:50,Mythic:60,Special:bee.id==='noob5'?60:10}[bee.rarity];
     const speed=scaled(flight);
-    const A=scaled(baseA), C=scaled(baseC), E=energy+level-1;
+    const A=scaled(baseA), C=scaled(baseC), E=energy+steps;
     const G=scaled(baseG)*choices.gather;
     const color=match?1+affinity/100:1;
     const role=bee.role||'Support';
-    const charged=!bee.fixed && rank && level>=5 && !['noob0','noob1'].includes(bee.id);
+    const charged=!partnerRank && !bee.fixed && rank && level>=5;
     // One proposed charge from a rank-token pickup. Never multiply a whole cast twice.
     const extraGather=charged && role==='Gatherer' ? .15*G:0;
     const extraLoad=charged && role==='Converter' ? .5*C:0;
-    const ticks=6+Math.floor(level/3);
+    const ticks=6+Math.floor((steps+1)/3);
     const time=hit??rounding(3*Math.max(.55,Math.min(1.6,12/speed)));
-    return {G,C,A,E,speed,gs,cs,time,rate:choices.rate,affinity,color,level,role,charged,extraGather,extraLoad,ticks,
+    return {G,C,A,E,speed,gs,cs,time,rate:choices.rate,affinity,color,level:partnerRank?null:level,partnerRank,role,charged,extraGather,extraLoad,ticks,
       gather:G*color,drain:baseG*choices.gather,
       tile:amount=>(amount+extraGather)*color,
       brick:(bag,streak)=>Math.min(bag,Math.round(Math.min(bag*.25,C*(1+Math.min(4,streak)*.25)+extraLoad)))
