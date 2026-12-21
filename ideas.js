@@ -1,6 +1,6 @@
 // The Ideas page is deliberately separate from the wiki's playable roster.
 function mountIdeas(main) {
-  const {bees, tokens, recipes, tags, noob, luckyMistake, replacements} = beeIdeas;
+  const {harvestIdeas,bees, tokens, recipes, tags, noob, luckyMistake, replacements} = beeIdeas;
   const getBee = id => bees.find(b => b.id === (id==='guard'?'buckler':id));
   // Adapt the wiki catalog in memory. Keep the playable recipes and member records untouched.
   const byName = new Map([...bees,noob[0]].map(b=>[b.name.slice(0,-4),b]));
@@ -47,9 +47,12 @@ function mountIdeas(main) {
   const carriers = id => bees.filter(b => dropsFor(b).includes(id));
   const options = field => [...new Set(bees.map(b => b[field]))].map(x => `<option>${x}</option>`).join('');
   const query = new URLSearchParams(location.hash.split('?')[1]);
-  const tabs = {bees:'Bees',gather:'Gathering',tokens:'Tokens',hive:'Hive synergies',noob:'Noob Bee',index:'Index preview'};
+  const trials={};
+  let chosen=Object.hasOwn(harvestIdeas,query.get('token'))?query.get('token'):'moonmoth';
+  const proposalFor=b=>Object.keys(harvestIdeas).find(id=>harvestIdeas[id].owner===b.id);
+  const tabs = {bees:'Bees',gather:'Gathering',tokens:'Tokens',harvest:'Harvest ideas',hive:'Hive synergies',noob:'Noob Bee',index:'Index preview'};
   const gatherers = bees.filter(b=>b.role==='Gatherer');
-  const tabCounts = {bees:bees.length+1,gather:gatherers.length,tokens:Object.keys(tokens).length};
+  const tabCounts = {bees:bees.length+1,gather:gatherers.length,tokens:Object.keys(tokens).length,harvest:Object.keys(harvestIdeas).length};
   const {projection,levelChoices,patterns,fieldCast}=beeIdeas;
   const level=Math.min(6,Math.max(1,Math.trunc(Number(query.get('level')))||1));
   const setup={level,training:query.has('picks')?Math.max(-1,Math.min(levelChoices(level),Math.trunc(+query.get('picks'))||0)):-1,
@@ -189,6 +192,7 @@ function mountIdeas(main) {
     </div>
     <div data-section="gather" hidden></div>
     <div data-section="tokens" hidden></div>
+    <div data-section="harvest" hidden></div>
     <div data-section="hive" hidden></div>
     <div data-section="noob" hidden></div>
     <div data-section="index" hidden></div>
@@ -205,6 +209,7 @@ function mountIdeas(main) {
     const params = new URLSearchParams();
     if (view!=='bees') params.set('tab',view);
     if (view==='bees'&&returning) params.set('returning','1');
+    if (view==='harvest') params.set('token',chosen);
     if (view==='index'&&find('[data-sample]')) params.set('sample',find('[data-sample]').value);
     if (view==='noob') params.set('rarity',noob[stage].rarity.toLowerCase());
     if (asc) params.set('asc','1');
@@ -257,7 +262,7 @@ function mountIdeas(main) {
   function showGallery() {
     const term = search.value.trim().toLowerCase();
     list = bees.filter(b => (!returning||b.returning) && (!role.value || b.role===role.value) && (!tier.value || b.rarity===tier.value) &&
-      [b.name,replacements[b.id]?.[0],b.id==='buckler'?'Guard Bee':'',b.role,b.color,b.trait,b.rarity,b.ascName,b.id==='storm'?'Zap':'',b.passive?.[0],...dropsFor(b).map(id=>tokens[id].name),...related(b).map(r=>r.title)]
+      [b.name,replacements[b.id]?.[0],b.id==='buckler'?'Guard Bee':'',b.role,b.color,b.trait,b.rarity,b.ascName,harvestIdeas[proposalFor(b)]?.name,b.id==='storm'?'Zap':'',b.passive?.[0],...dropsFor(b).map(id=>tokens[id].name),...related(b).map(r=>r.title)]
         .join(' ').toLowerCase().includes(term));
     const partner=partnerCard(term);
     find('.id-count span').textContent = (list.length+Number(!!partner))+' of '+(bees.length+1)+' bees'+(asc?' · Ascended abilities':'');
@@ -487,6 +492,84 @@ function mountIdeas(main) {
     const partner = first===-1?'':`<button class="id-chip" data-stage="${first}">${ideaBeeArt(noob[first].id,true)}Noob · ${noob[first].rarity}</button>`;
     return carriers(id).map(beeButton).join('')+partner;
   }
+  function proposalButton(id) {
+    const t=harvestIdeas[id];
+    return `<button class="id-try-harvest" data-harvest="${id}">${ideaTokenIcon(id)}<span>${t.name} · Preview idea →</span></button>`;
+  }
+  function renderHarvest(){
+    const pane=find('[data-section="harvest"]');
+    const t=harvestIdeas[chosen],b=getBee(t.owner),p=statsAt(b);
+    const [interval,cooldown]=timers(t,b);
+    const maxTime=8+p.level;
+    const controls={
+      moonmoth:['Successful swings',[[2,'2'],[3,'3'],[6,'6'],[9,'9']],6],
+      jackpot:['Cut the golden leaf',[[0,'Now'],[Math.floor(maxTime/2),'Halfway'],[maxTime-1,'Last second'],[maxTime,'Skip it']],maxTime-1],
+      teatime:['Cups collected',[[0,'None'],[1,'One'],[2,'Two'],[3,'Three']],3],
+      snowball:['Frozen flowers on the path',[[0,'None'],[1,'One'],[2,'Two'],[3,'3 or more']],3],
+      wishfan:['After the seeds land',[[0,'Keep walking'],[1,'Return to the stem']],1]
+    };
+    const [prompt,choices,initial]=controls[chosen];
+    const state=trials[chosen]??={index:choices.findIndex(([n])=>n===initial),boost:1};
+    const boosts=[[1,'None'],[1.75,'Sweet Embrace'],[2,'Night Mark or Lucky Break'],[2.5,'Tea Time · red flowers'],[3,'Golden leaf']];
+    pane.innerHTML=`
+      <div class="id-harvest-choices" role="group" aria-label="Proposed harvest tokens">${Object.entries(harvestIdeas).map(([id,k])=>
+        `<button data-harvest="${id}" aria-pressed="${id===chosen}">${ideaTokenIcon(id)}<span>${k.name}<small>${getBee(k.owner).name}</small></span></button>`).join('')}</div>
+      <article class="id-harvest-idea" data-trial="${chosen}">
+        <div class="id-harvest-cover">
+          <div class="id-harvest-picture">${chosen==='moonmoth'?ideaMoonMothArt():ideaBeeArt(b.id,false,asc)}${ideaTokenIcon(chosen)}</div>
+          ${beeButton(b)}
+          <small>${b.rarity} · ${b.role}</small>
+        </div>
+        <div class="id-harvest-content">
+          <div class="id-kicker">Proposed · ${t.theme}</div>
+          <h2>${t.name}</h2>
+          <p>${t.effect}</p>
+          <div class="id-harvest-action">
+            <div class="id-recipe-title">
+              <strong>${prompt}</strong>
+              ${chosen==='moonmoth'?`<label>Field boost <select aria-label="Field boost">${boosts.map(([v,label])=>`<option value="${v}"${state.boost===v?' selected':''}>${label}</option>`).join('')}</select></label>`:''}
+            </div>
+            <div class="id-harvest-picks" role="group" aria-label="${prompt}">${choices.map(([,label],i)=>`<button data-pick="${i}">${label}</button>`).join('')}</div>
+            <output aria-live="polite"></output>
+          </div>
+          <p class="id-harvest-tip">${t.tip}</p>
+          <small>${t.slot} · ${t.chance}% on gather · ${interval}s between attempts · ${cooldown}s cooldown</small>
+        </div>
+      </article>
+      <details class="id-rules"><summary>How the harvest works</summary>
+        <p>${t.detail}</p>
+        <p>These five trials leave the gallery’s base kits intact. Pick them up by hand in the same field. They expire after 10 seconds on the ground. Each player can run one copy of each effect. Duplicates share its cooldown.</p>
+        <p>Use the strongest applicable timed nectar multiplier. Sweet Embrace, Night Mark, Lucky Break and Tea Time share that slot for this preview. Moon Moth doubles tool cuts separately, up to ×6 with the golden leaf. Ordinary color stacks remain separate. Bag conversion never receives these multipliers.</p>
+        <p>Examples assume full flowers and room in the bag. Extra harvests stay in the field, respect available nectar and never roll another token. Level choices and matching flowers affect the caster. A charged Gatherer adds 15% of Gather once per distinct flower. The projections assume fresh flowers for each wing sweep.</p>
+      </details>`;
+    const result=pane.querySelector('output');
+    const buttons=pane.querySelectorAll('[data-pick]');
+    const boost=pane.querySelector('select');
+    function previewCast(){
+      buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===state.index)));
+      const n=choices[state.index][0];
+      const out=beeIdeas.harvestResult(chosen,p,n,state.boost);
+      const note=p.extraGather?' · Rank 1 included':'';
+      let headline,detail;
+      if(chosen==='moonmoth'){
+        headline=state.boost>1?`×${out.tool} tool nectar during overlap`:`×2 tool nectar for ${out.duration}s`;
+        detail=`${out.sweeps} wing sweep${out.sweeps===1?'':'s'} · ${fmtRate(out.bonus)} extra nectar from ${out.sweeps*6} flowers${note}.${state.boost>1?' Only swings during the overlap count here.':''}`;
+      }else if(chosen==='jackpot'){
+        headline=`${out.banked?'×2 for '+out.banked+'s':''}${out.triple?(out.banked?' then ':'')+'×3 for 4s':''}`;
+        detail=`${out.total} boosted seconds in all. At a steady pace you gain as much extra nectar as ${out.banked+out.triple*2} unboosted seconds.`;
+      }else if(chosen==='teatime'){
+        headline=out.duration?`×2.5 red nectar for ${out.duration}s`:'Finish all three for the red boost';
+        detail=`Convert up to ${out.cap} nectar from your bag${p.extraLoad&&out.cups?' including one Rank 1 bonus':''}. A cup holds half of Kettle’s ${p.C} Convert.`;
+      }else{
+        headline=`${fmtRate(out.bonus)} nectar from ${out.flowers} flowers`;
+        detail=chosen==='snowball'?`Eight on the path and ${out.burst} in the burst${note}.`:`Eight in the fan${n?' and four on the return':''}${note}.`;
+      }
+      result.innerHTML=`<b>${headline}</b><span>${detail}</span>`;
+    }
+    buttons.forEach((btn,i)=>btn.onclick=()=>{state.index=i;previewCast()});
+    if(boost)boost.onchange=()=>{state.boost=Number(boost.value);previewCast()};
+    previewCast();
+  }
   function renderTokens() {
     const pane = find('[data-section="tokens"]');
     pane.innerHTML = `
@@ -507,6 +590,7 @@ function mountIdeas(main) {
         <button data-only-upgrades aria-pressed="false">Ascended only</button>
       </div>
       <div class="id-count" role="status"></div>
+      <div class="id-find-proposals"></div>
       <div class="id-pairs"></div>`;
     const filter=pane.querySelector('input'), activity=pane.querySelector('select');
     const upgrades=pane.querySelector('[data-only-upgrades]');
@@ -523,8 +607,16 @@ function mountIdeas(main) {
         if(noob.some(b=>b.drops.includes(id))) names.push('Noob Bee');
         return (!activity.value||t.activity.replace('Both','Gather + Combat').toLowerCase().includes(activity.value.toLowerCase())) && names.join(' ').toLowerCase().includes(term);
       });
+      const ideas=Object.keys(harvestIdeas).filter(id=>{
+        const entry=harvestIdeas[id];
+        return upgrades.getAttribute('aria-pressed')!=='true'&&(!activity.value||activity.value==='Gather')&&
+          [entry.name,getBee(entry.owner).name,entry.theme].join(' ').toLowerCase().includes(term);
+      });
+      const links=pane.querySelector('.id-find-proposals');
+      links.innerHTML=ideas.length?`<small>Harvest ideas</small>${ideas.map(proposalButton).join('')}`:'';
+      links.hidden=!ideas.length;
       pane.querySelector('.id-count').textContent=ids.length+' of '+Object.keys(tokens).length+' tokens';
-      pane.querySelector('.id-pairs').innerHTML=ids.map(id=>tokenBlock(id,true)).join('') || '<p>No tokens match. Try another bee name or activity.</p>';
+      pane.querySelector('.id-pairs').innerHTML=ids.map(id=>tokenBlock(id,true)).join('') || (ideas.length?'':'<p>No tokens match. Try another bee name or activity.</p>');
     }
     refreshTokens=listTokens;
     filter.oninput=activity.onchange=listTokens;
@@ -738,6 +830,7 @@ function mountIdeas(main) {
   dialog.addEventListener('input',calculateExample);
   function showBee(b) {
     focusBee = b;
+    const proposal=proposalFor(b);
     dialog.innerHTML = `
       <div class="id-head"><span class="id-kicker">Bee concept</span><button data-dismiss aria-label="Close bee details" autofocus>×</button></div>
       <div class="id-sheet">
@@ -765,6 +858,7 @@ function mountIdeas(main) {
           ${b.phases?`<div class="id-phases"><b>Phase</b><b>Courier</b><b>Shared</b>${b.phases.map(row=>row.map(x=>`<span>${x}</span>`).join('')).join('')}</div>
             <small>Shared values need Ascension. Proposed cycle of 9–12 minutes of daylight and 3–6 minutes of night. Morning, midday and evening divide the daylight.</small>`:''}</div>`:''}
         ${b.id==='blizzard'?'<details class="id-rules"><summary>Optional passive idea · Snow Globe</summary><p>Keep Below Zero and the four winter tokens. Once per Snowstorm, a crystal you reach while your bag is full can travel in a snow globe for 8 seconds. Your next tool cut sets it down and bursts it there. It keeps its original size, stays in the same field and cannot be carried twice.</p></details>':''}
+        ${proposal?`<div class="id-proposal-link">${proposalButton(proposal)}<small>Proposed harvest token · ${harvestIdeas[proposal].slot}</small></div>`:''}
         <h3>${b.drops.length>1?'Base tokens · '+b.drops.length:'Base tokens'}</h3>
         ${b.drops.length?b.drops.map(id=>tokenBlock(id)).join(''):'<p>No base token drops. See the proposed Rank 1 requirement above.</p>'}
         ${memberships(b)}
@@ -785,6 +879,7 @@ function mountIdeas(main) {
     find('.id-levels').hidden=key==='index'||key==='noob';
     const section = find('[data-section="'+key+'"]');
     if(key==='index' && updateIndex) updateIndex();
+    if(key==='harvest') renderHarvest();
     if (!section.children.length) {
       if (key==='gather') renderGathering();
       if (key==='tokens') renderTokens();
@@ -813,6 +908,7 @@ function mountIdeas(main) {
     refreshField?.();
     refreshGather?.();
     refreshTokens?.();
+    if(view==='harvest') renderHarvest();
     if(find('#id-mono')) renderHiveComparison();
     const inSheet=dialog.open;
     if(inSheet){
@@ -856,6 +952,14 @@ function mountIdeas(main) {
     if (!btn) return;
     const data = btn.dataset;
     if (data.ideaTab) selectTab(data.ideaTab);
+    if(data.harvest){
+      const inLab=view==='harvest'&&!dialog.open;
+      if(dialog.open) dialog.close();
+      chosen=data.harvest;
+      selectTab('harvest');
+      if(!inLab)find('.id-tabs').scrollIntoView({block:'start'});
+      find('.id-harvest-choices [aria-pressed=true]').focus({preventScroll:true});
+    }
     if ('stage' in data) {
       if(dialog.open) dialog.close();
       stage=Number(data.stage);

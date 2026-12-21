@@ -139,7 +139,7 @@ body:has(.id-dialog[open]){overflow:hidden}
   .ideas .id-hero h1{font-size:34px;margin:0;text-align:center}
   .id-hero strong{font-size:14px;max-width:250px;margin:6px auto 0}
   .id-tabs{margin:12px 0;justify-content:space-between;gap:2px}
-  .id-tabs button,.id-tabs button[aria-pressed=true]{padding:10px 0;font-size:16px}
+  .id-tabs button,.id-tabs button[aria-pressed=true],.id-tabs button:hover{padding:10px 0;font-size:16px}
   .id-tabs span{font-size:11px;padding:2px 5px;vertical-align:1px}
   .id-grid,.id-comparison{gap:9px}
   .id-art{width:83%}
@@ -218,7 +218,7 @@ body:has(.id-dialog[open]){overflow:hidden}
 }
 @container(max-width:500px){
   .id-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
-  .id-tabs button,.id-tabs button[aria-pressed=true]{padding:7px 0}
+  .id-tabs button,.id-tabs button[aria-pressed=true],.id-tabs button:hover{padding:7px 0}
   .id-tabs span{display:inline-block}
   .id-yields .id-yield{grid-template-columns:36px minmax(0,1fr) 58px;gap:3px 8px}
   .id-yield-load{grid-column:2;font-size:13px;color:var(--dim)}
@@ -278,7 +278,7 @@ body:has(.id-dialog[open]){overflow:hidden}
 @container(max-width:550px){
   .id-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
   .id-tabs button:last-child{grid-column:1/-1}
-  .id-tabs button,.id-tabs button[aria-pressed=true]{padding:7px 0}
+  .id-tabs button,.id-tabs button[aria-pressed=true],.id-tabs button:hover{padding:7px 0}
   .id-path button{padding:6px 0}
   .id-field .id-presets button{flex:1 0 44%}
 }
@@ -488,4 +488,84 @@ body:has(.id-dialog[open]){overflow:hidden}
 @container(max-width:440px){
  .id-promotion{grid-template-columns:1fr;padding:12px}
  .id-promotion button{width:100%}
+}
+
+/* Harvest token proposals. Keep the active token library and roster independent. */
+.id-harvest-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.ideas .id-harvest-choices button,.ideas .id-try-harvest{display:flex;align-items:center;text-align:left;gap:8px;padding:10px;font-size:17px}
+.id-harvest-choices small{display:block;color:inherit;font:13px/1.35 Arial,sans-serif;opacity:.86;margin-top:3px}
+.id-harvest-choices .idea-token-icon{flex:none;width:40px;height:40px}
+.id-harvest-idea{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);background:#352a19;border:1px solid #856637;border-radius:16px;overflow:hidden;margin-bottom:14px;--glow:#7560bc;--shade:#251c4a}
+.id-harvest-idea[data-trial=jackpot]{--glow:#85ae49;--shade:#1a3b2b}
+.id-harvest-idea[data-trial=teatime]{--glow:#dd793e;--shade:#632a23}
+.id-harvest-idea[data-trial=snowball]{--glow:#5cbfdf;--shade:#1a395e}
+.id-harvest-idea[data-trial=wishfan]{--glow:#d6a64f;--shade:#6c402e}
+.id-harvest-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 43%,var(--glow),var(--shade) 74%);padding:22px 10px}
+.id-harvest-cover small{color:#fff4d8}
+.id-harvest-cover .id-chip{font-size:18px;padding:5px 13px 5px 7px}
+.id-harvest-picture{width:90%;max-width:260px;position:relative;display:grid;place-items:center;aspect-ratio:1;margin-bottom:8px}
+.id-harvest-picture>.idea-bee-art,.id-harvest-picture>.id-moth-art{width:100%;height:auto;filter:drop-shadow(0 7px 3px #2418333d)}
+.id-harvest-picture>.idea-token-icon{position:absolute;right:0;bottom:-2%;width:30%;height:30%;filter:drop-shadow(0 4px 2px #22113860)}
+.id-harvest-content{padding:24px;min-width:0}
+.ideas .id-harvest-idea h2{color:#ffe28d;font-size:34px;margin:4px 0 10px}
+.ideas .id-harvest-content p{font-size:16px}
+.id-harvest-action{padding:14px 16px;border:1px solid var(--rim);border-radius:11px;background:#231d11;margin:15px 0}
+.id-harvest-action strong{font:500 17px/1.25 var(--title)}
+.id-harvest-action label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--dim);font-size:13px;min-width:0}
+.id-harvest-action select{padding:6px 9px;font-size:15px;max-width:100%}
+.id-harvest-action .id-recipe-title{flex-wrap:wrap;gap:6px}
+.id-harvest-picks{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}
+.id-harvest-picks button{padding:7px 14px;flex:1}
+.id-harvest-action output{display:block;font:14px/1.4 Arial,sans-serif}
+.id-harvest-action output b{display:block;font:500 22px/1.25 var(--title);color:#ffdc76;margin-bottom:4px}
+.ideas p.id-harvest-tip{border-left:3px solid #dba343;padding-left:10px;margin-bottom:12px;font-size:15px;color:#ffe5a0}
+.id-find-proposals,.id-proposal-link{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 14px}
+.id-find-proposals small{flex:1 0 100%}
+.ideas .id-try-harvest{color:#ffdd85;font-size:15px;padding:6px 9px}
+.id-try-harvest .idea-token-icon{width:28px;height:28px;flex:none}
+.id-proposal-link{margin:18px 0 8px;gap:10px}
+@container(max-width:980px){
+  .ideas .id-harvest-choices button{flex-direction:column;text-align:center;padding:9px 3px;gap:5px;line-height:1.05;font-size:16px}
+  .id-harvest-content{padding:18px}
+  .id-tabs{gap:4px 9px}
+  .id-tabs button,.id-tabs button[aria-pressed=true],.id-tabs button:hover{font-size:17px}
+}
+@container(max-width:760px){
+  .id-harvest-idea{grid-template-columns:minmax(0,1fr)}
+  .id-harvest-cover{display:grid;grid-template-columns:auto auto;gap:8px 18px;justify-items:center;justify-content:center;padding:9px}
+  .id-harvest-picture{width:150px;grid-row:span 2;margin-bottom:0}
+  .id-harvest-cover .id-chip{align-self:end}
+  .id-harvest-cover small{align-self:start}
+  .id-harvest-choices small{display:none}
+}
+@container(max-width:550px){
+  .id-tabs button:last-child{grid-column:1/-1}
+  .id-harvest-choices{gap:4px}
+  .ideas .id-harvest-choices button{font-size:13px;overflow-wrap:anywhere;gap:6px}
+  .id-harvest-choices .idea-token-icon{width:34px;height:34px}
+  .id-harvest-content{padding:14px}
+  .id-harvest-action{padding:12px}
+  .id-harvest-picks button{font-size:15px;flex:1 0 40%;padding:7px 2px}
+  .id-harvest-action label{width:100%}
+  .id-harvest-action select{width:100%}
+  .id-harvest-picture{width:126px}
+  .ideas .id-harvest-idea h2{font-size:29px}
+  .id-harvest-cover{gap:5px 8px}
+  .id-harvest-cover .id-chip{font-size:16px}
+}
+@container(max-width:330px){
+  .id-harvest-picture{width:105px}
+  .ideas .id-harvest-choices button{font-size:11px;padding-inline:0}
+  .id-harvest-choices .idea-token-icon{width:30px;height:30px}
+}
+
+/* Keep the tab targets still on hover when the menu spans two lines. */
+@container(min-width:551px) and (max-width:910px){
+  .ideas .id-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  .ideas .id-tabs button,.ideas .id-tabs button:last-child{grid-column:span 2;font-size:16px;padding:8px 0}
+  .ideas .id-tabs button:nth-child(5){grid-column:2/span 2}
+}
+@container(max-width:550px){
+  .ideas .id-tabs{display:grid;grid-template-columns:1fr 1fr}
+  .ideas .id-tabs button,.ideas .id-tabs button:hover{font-size:16px;padding:7px 0}
 }

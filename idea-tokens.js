@@ -69,6 +69,39 @@ const ideaTokenArt = (() => {
         dot(24 + (i - (pips - 1) / 2) * 6, 34, 2.4, gold, ink, 1.4)).join(''));
 
   return new Map(Object.entries({
+    jackpot: coin('#133f49', '#357868',
+      outlined('M24 22q1 10-4 14', '#98e854', 2.3) +
+      [-45,-135,135,45].map(deg => `<g transform="rotate(${deg} 24 22)">` +
+        path('M24 23C10 16 17 6 24 10C31 6 38 16 24 23Z', deg===45 ? gold : '#79df5d', ink, 1.8) +
+        light('M24 12Q33 10 24 20Z', deg===45 ? cream : '#bffa78') + '</g>').join('') +
+      dot(24, 22, 2.9, cream, ink, 1.5) + glint(33, 11, 4)),
+    wishfan: coin('#245774', '#538db3',
+      outlined('M18 22q5 5 5 15', '#afe86c', 2.1) +
+      Array.from({length:10},(_,i)=>`<g transform="rotate(${36*i} 19 21)">` +
+        line('M19 21v-8', cream, 1.4) + line('M17 12l2 1 2-1M19 13v-2', '#fffce7', 1.8) + '</g>').join('') +
+      dot(19, 21, 2.5, '#ffcd73', '#865530', 1) +
+      line('M28 17l3-5m-3-1 3 1v-3m0 3 3-1M30 28l5-5m-3-2 3 2 3-1m-3 1 1-4', cream, 1.9) +
+      line('M28 17l-1 1M30 28l-1 1', '#ffbc52', 2.6)),
+    teatime: coin('#703348', '#bb6977',
+      line('M17 16c-4-3 3-4 0-7m6 7c-4-3 3-4 0-7m6 7c-4-3 3-4 0-7', cream, 2.2) +
+      outlined('M32 22c9-3 7 8-3 7', '#ff7465', 2.6) +
+      path('M11 20Q11 36 22 35Q33 36 33 20Z', '#f63742') +
+      path('M11 20q11-4 22 0-11 5-22 0Z', '#b75024', cream, 1.7) +
+      line('M15 25q0 3 3 5', '#ffb49a', 2) + glint(24, 28, 3.8, gold) +
+      outlined('M13 34q9 3 18 0', cream, 2.3)),
+    snowball: coin('#164080', '#407cc3',
+      line('M12 16h10M9 22h12M13 28h8', '#95efff', 2.7) +
+      dot(27, 24, 11.6, '#77d4ff', ink) + dot(25, 22, 9.5, '#fff') +
+      line('M18 24q0 6 7 6t6-6q-1-4-6-3', '#afddff', 2.5) +
+      dot(11, 29, 1.9, '#fff') + dot(16, 33, 2.8, '#b7efff') + glint(33, 15, 4)),
+    moonmoth: coin('#231644', '#59418f',
+      pair(line('M24 18q-1-6-5-8', cream, 1.8)) +
+      pair(path('M23 22Q9 23 14 31Q18 32 17 37Q22 34 23 23Z', '#b69bff', ink, 1.6)) +
+      pair(path('M24 20Q14 9 9 13Q7 24 13 27L23 24Z', '#b9a2ff', ink, 1.8)) +
+      pair(light('M11 15Q16 16 22 22L14 25Q10 22 11 15Z', '#4b388c')) +
+      pair(light('M15 16a3.7 3.7 0 1 0 4 5q-5 1-4-5Z')) +
+      pair(dot(17.5, 29, 1.6, cream)) +
+      path('M21 21Q24 16 27 21L24 33Z', '#ffdd83', ink, 1.6) + dot(24, 18, 3, cream, ink, 1.6)),
     skipcoal: coin('#721537', '#c7353f',
       line('M9 22q3 0 7 11 1-7 6-10', '#ffbf40', 2.8) +
       path('M17 16 26 10 34 14 37 22 30 30 20 27Z', '#ff4c19') +

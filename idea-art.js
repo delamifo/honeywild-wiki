@@ -449,3 +449,59 @@ function ideaBeeArt(id, flat=false, ascended=false) {
     p('M2 52L24 45L61 56L50 66Z','#e7fbff91')+
     front(back)+top+side+front(frontPlane)+wings+front(antenna+extra));
 }
+
+// The player's moonlit form. Inline layers keep repeated previews independent.
+function ideaMoonMothArt() {
+  const pair=left=>left+'<g transform="translate(256 0) scale(-1 1)">'+left+'</g>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="id-moth-art" viewBox="0 0 256 256" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#c59bff" opacity=".1">
+      <circle cx="128" cy="112" r="95"/><circle cx="128" cy="112" r="78"/>
+    </g>
+    <g fill="#ffe991">
+      <path d="M37 9Q38 21 47 22Q38 23 37 35Q35 23 27 22Q35 21 37 9M229 156Q231 170 241 172Q231 174 229 187Q227 174 217 172Q227 170 229 156M34 185Q35 194 43 195Q35 196 34 206Q33 196 25 195Q33 194 34 185M120 210Q121 224 133 225Q121 227 120 242Q118 227 107 225Q118 223 120 210"/>
+      <circle cx="205" cy="19" r="3"/><circle cx="17" cy="142" r="3"/><circle cx="94" cy="211" r="2"/><circle cx="149" cy="237" r="2"/>
+    </g>
+    <g fill="#e1ddff">
+      <path d="M224 16Q225 25 232 26Q225 27 224 36Q223 27 216 26Q223 25 224 16M141 195Q142 205 149 206Q142 207 141 217Q140 207 133 206Q140 205 141 195M17 158Q18 164 24 165Q18 166 17 173Q16 166 10 165Q16 164 17 158"/>
+      <circle cx="157" cy="220" r="3"/><circle cx="243" cy="146" r="2.5"/><circle cx="55" cy="31" r="2"/>
+    </g>
+    ${pair(`
+      <path d="M119 130C98 164 89 180 72 188C75 207 100 216 83 234C74 243 54 239 54 217Q59 225 66 222C68 210 37 194 43 169C17 163 17 132 51 115Z" fill="#624fac" stroke="#dac6ff" stroke-width="4"/>
+      <path d="M109 138C91 148 53 130 34 139Q26 156 50 163Q44 183 62 195C40 173 81 181 109 138" fill="#b9a2ff"/>
+      <path d="M101 146Q74 166 59 159C43 175 66 180 72 201Q61 182 74 174Z" fill="#8969d5"/>
+      <path d="M69 180Q64 188 77 207Q91 231 69 234Q79 229 75 216Q51 176 69 180" fill="#ffc7b8"/>
+      <path d="M46 135Q52 147 61 149Q48 151 45 159Q43 150 35 148Q44 145 46 135" fill="#fff3b7"/>
+      <circle cx="60" cy="158" r="3" fill="#fff7cf"/>
+      <path d="M114 116C94 71 60 41 16 42C4 42 3 62 11 80Q6 96 24 108Q24 124 44 131Q52 146 77 143Q97 147 116 135Z" fill="#56439a" stroke="#dfcaff" stroke-width="4.5"/>
+      <path d="M16 45C55 43 90 76 107 112Q92 116 85 127Q68 130 59 121Q39 118 36 105Q15 96 19 80Q11 63 16 45Z" fill="#8a72e0"/>
+      <path d="M11 64Q8 38 31 47C65 51 82 75 96 96Q64 68 45 74Q16 66 11 64" fill="#c4b1ff"/>
+      <path d="M18 49Q41 52 50 60Q32 56 23 59Z" fill="#fff2dc"/>
+      <path d="M110 128Q83 128 72 115Q66 123 46 110Q50 122 67 126Q81 136 110 128" fill="#d5b6fe"/>
+      <path d="M31 82C38 57 70 69 87 101Q76 123 51 114C36 109 28 99 31 82Z" fill="#5847a6"/>
+      <path d="M60 75C37 73 32 102 53 108Q71 114 78 96C59 107 46 86 60 75Z" fill="#ffca65" stroke="#fff1ae" stroke-width="2.5"/>
+      <path d="M57 76C38 78 35 102 56 106Q68 108 74 100C54 107 44 87 57 76" fill="#fff5c3"/>
+      <path d="M68 76Q69 85 76 86Q69 87 68 96Q67 87 60 86Q67 85 68 76" fill="#fff6c1"/>
+      <path d="M18 89l4 4m9 20 4 4m20 14 6 2" stroke="#ffdda0" stroke-width="4"/>
+      <circle cx="81" cy="137" r="2.8" fill="#f3dcff"/>
+      <path d="M115 73Q102 29 78 21" fill="none" stroke="#ffdb7d" stroke-width="5"/>
+      <path d="M106 47Q78 48 67 18Q82 16 90 23L88 15Q106 22 107 36L111 31L112 47Z" fill="#ffea8d" stroke="#fffac9" stroke-width="3"/>
+      <path d="M76 24Q96 33 104 44" fill="none" stroke="#e9a14f" stroke-width="3"/>
+    `)}
+    <path d="M106 141Q104 176 128 190Q152 176 150 141" fill="#8460bb" stroke="#ffe292" stroke-width="4"/>
+    <path d="M110 160Q128 168 146 160L142 170Q128 176 114 170Z" fill="#ffcf70"/>
+    <path d="M128 110L88 111L95 123L85 131L96 136L91 148L108 145L111 154L121 151L128 159L135 151L145 154L148 145L165 148L160 136L171 131L161 123L168 111Z" fill="#ffd47a" stroke="#fff6c4" stroke-width="3.5"/>
+    <path d="M128 136Q109 137 95 129L101 142L111 139L115 148L122 145L128 152L134 145L141 148L145 139L155 142L161 129Q147 137 128 136Z" fill="#fff8d5"/>
+    <path d="M86 89Q88 66 106 64L102 57Q112 55 121 60L128 51L135 60L148 55L147 63Q166 66 170 89L177 96L171 101L177 111L166 113Q158 133 128 133Q98 133 90 113L79 111L85 101L79 96Z" fill="#ffc360" stroke="#fff4b8" stroke-width="4"/>
+    <path d="M86 96Q91 64 109 66L106 59L122 64L128 54L135 64L146 59L143 67Q165 67 170 96L166 103Q160 125 128 125Q96 125 90 103Z" fill="#fff1a1"/>
+    <path d="M96 80Q104 65 116 70Q128 59 141 70Q155 66 161 80Q153 74 146 78L141 74Q130 84 121 75L113 79Q107 74 96 80Z" fill="#fffbd6"/>
+    ${pair(`
+      <ellipse cx="110" cy="94" rx="5.6" ry="8.1" fill="#34204c"/>
+      <circle cx="109" cy="91" r="1.8" fill="#fff"/>
+      <path d="M96 106L104 105" stroke-width="5" stroke="#fb976a"/>
+      <path d="M99 142C86 151 100 168 112 154L115 147" fill="#fff3ae" stroke="#d79758" stroke-width="3"/>
+    `)}
+    <path d="M119 106Q128 118 137 106" stroke="#41264e" stroke-width="4.4" fill="none"/>
+    <path d="M128 130L133 140L144 143L133 148L128 159L123 148L112 143L123 140Z" fill="#ffc455" stroke="#8f55a2" stroke-width="2.7"/>
+    <path d="M128 135L130 142L137 143L130 146L128 153L126 146L119 143L126 142Z" fill="#fffdf2"/>
+  </svg>`;
+}
