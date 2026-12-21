@@ -39,7 +39,208 @@ const ideaTokenArt = (() => {
     line('M14.5 24q1-3 3.5-4', '#fff', 2.2) + emblem +
     light('M32 6l1.5 5 6-1-4 4 3 5-6-3-4 3 1-5-3-3 5 .4Z', spark) + dot(32, 13, 2, '#fff');
 
+  const place = (x, y, scale, shape) =>
+    `<g transform="translate(${x} ${y}) scale(${scale})">${shape}</g>`;
+  const glint = (x, y, r, color = cream) =>
+    place(x, y, r / 5, light('M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z', color));
+  const heart = color => path('M0 11C-6 6-13 2-12-5Q-10-14 0-8Q10-14 12-5C13 2 6 6 0 11Z', color) +
+    line('M-8-4q.5-3 3-3', cream, 2.4);
+  const moon = path('M2-12A12 12 0 1 0 12 3Q-4 5 2-12Z', '#fff2ad') +
+    light('M-10-2Q-8 9 8 6Q-7 17-10-2Z', '#feaf4a');
+  const star = path('M0-13 4-5 13-4 6 3 8 12 0 8-8 12-6 3-13-4-4-5Z', gold) +
+    light('M0-10 0 0-9-3-3-3Z') + light('M0 0 6 9 0 6-6 9Z', '#fe8e39');
+  const flake = color => {
+    const arms = Array.from({ length: 6 }, (_, i) =>
+      `<g transform="rotate(${i * 60})">${line('M0 0V-12M-3-10l3 3 3-3', color, 2.5)}</g>`);
+    return arms.join('') + dot(0, 0, 3.2, '#4fc9ef', color, 1.8);
+  };
+  const crest = path('M-13 5Q-7 0-6-4Q-1-15 9-9Q14-6 11-2Q5-6 4 0Q3 5 11 6Q4 14-13 5Z', '#39c9f8') +
+    light('M-8 3Q-1 0-1-4Q1-10 7-8Q1-8 0-2Q-1 3-8 3Z', '#fff') +
+    light('M-7 6Q-1 6 1 0Q1 6 7 6Q1 10-7 6Z', '#2464d1');
+  const cloud = path('M14 24a5 5 0 0 1 0-10 7 7 0 0 1 13-1 5 5 0 0 1 8 3 4 4 0 0 1 0 8Z', '#effdff') +
+    light('M11 19q5 3 10 0 10 5 16 0l-2 4H14Z', '#9cb2ef');
+  const note = fill => path('M-1 5V-10L8-7V-1L2-4V6C2 13-10 14-9 8Q-8 4-1 5Z', fill) +
+    line('M-6 8l2-1', '#fff', 1.6);
+  const charm = (base, accent, gem, pips) =>
+    coin(base, accent,
+      pair(path('M21 21Q19 13 9 14Q8 19 13 21Q10 26 19 28Z', cream)) +
+      place(24, 21, .83, heart(gem)) +
+      Array.from({ length: pips }, (_, i) =>
+        dot(24 + (i - (pips - 1) / 2) * 6, 34, 2.4, gold, ink, 1.4)).join(''));
+
   return new Map(Object.entries({
+    verdant: coin('#155641', '#2aae80',
+      path('M15 28Q10 15 34 10Q36 33 18 31Z', '#b1ed45') +
+      light('M17 28Q20 21 32 13Q30 27 17 28Z', '#50bd4e') +
+      line('M13 34 28 18', ink, 2) +
+      outlined('M9 24h7l3-6 5 12 5-6h10', cream, 2.3)),
+    nectar: flower('#aa501d', '#fb952f', '#fff0a8'),
+    bubbleboost: coin('#193d99', '#167ebc',
+      dot(24, 23, 12, '#5fe2ff', ink) + dot(25, 21, 9.5, '#2185e7') +
+      line('M15 20q1-4 5-5', '#fff', 2.8) +
+      path('M16 24l8-10 8 10h-5v7h-6v-7Z', cream, ink, 1.6) +
+      dot(35, 13, 3.4, '#93ffff', ink, 1.5) + dot(12, 31, 2.5, '#93ffff', ink, 1.4)),
+    peace: coin('#258279', '#67dba0',
+      dot(24, 23, 12.5, gold, ink) + pair(line('M15 21q2-5 5 0', ink, 2.3)) +
+      line('M18 26q6 9 12 0', ink, 2.5) + pair(dot(15, 25, 1.7, '#ff8170')) +
+      glint(33, 13, 5)),
+    embrace: coin('#912855', '#ee6d7f',
+      place(24, 23, 1, heart('#ff6d9a')) +
+      pair(path('M10 19q-4 11 10 14q4 0 2-5l-7-4q2-3-1-4Z', cream)) +
+      pair(line('M15 24l2 2', '#f09454', 2))),
+    dash: coin('#714093', '#ad70d2',
+      line('M12 16h6M9 22h7M12 28h5', cream, 2.4) +
+      path('M14 35 23 23H17L24 11H37L26 21H33Z', gold) +
+      light('M21 21 25 13H32Z')),
+    relay: coin('#216380', '#45a2ad',
+      line('M11 18h6M10 24h4M30 28h6M29 33h4', '#b8fff9', 2.3) +
+      path('M12 32 29 10Q32 8 36 15L19 37Q14 37 12 32Z', '#ff8846') +
+      path('M18 24l7-9 7 5-7 9Z', gold, ink, 1.6) +
+      line('M16 31 30 13', cream, 1.8) + glint(35, 22, 3.5)),
+    downpour: coin('#183873', '#4365c4',
+      pair(outlined('M17 22l-5 8M23 23l-4 12', '#68edff', 2.5)) + cloud),
+    citrus: coin('#2b7049', '#77bf5d',
+      dot(23, 19, 10, cream, ink) + dot(23, 19, 7.5, '#ff9c2a') +
+      line('M23 11v16M16 15l14 8M16 23l14-8', cream, 1.6) +
+      path('M11 22Q20 27 31 19Q43 17 34 27L23 32Q28 35 32 31Q31 39 20 36Q10 32 23 27Q11 31 11 22Z', gold)),
+    purple: flower('#53278f', '#8053d1', '#d9a4ff'),
+    zest: coin('#a54316', '#ff8337',
+      path('M10 29Q15 13 30 16Q37 19 38 27Q28 40 14 33Z', '#ffe955') +
+      line('M15 28q2-6 7-7', '#fff', 2.8) +
+      path('M24 16Q23 8 12 10Q16 19 24 16Z', '#87dc52') +
+      glint(32, 14, 6) + glint(28, 27, 4)),
+    honey: coin('#954414', '#d87021',
+      path('M24 9Q14 20 14 26a10 10 0 1 0 20 0Q34 20 24 9Z', gold) +
+      light('M31 24Q31 34 17 29Q26 41 31 29Z', '#f59127') +
+      line('M18 25q0-2 3-6', cream, 3) + glint(29, 29, 3.8)),
+    boulder: coin('#713649', '#bf705e',
+      line('M11 17h8M9 23h6M12 29h6', '#ffd29f', 2.4) +
+      path('M15 24 19 15 28 12 36 17 39 25 34 34 23 36 16 31Z', '#bea599') +
+      light('M18 24 21 16 28 14 34 17 25 19Z', cream) +
+      light('M17 26 24 30 33 26 36 21 37 25 33 32 24 34 18 30Z', '#76556c') +
+      line('M33 18l-5 5 1 3-5-1', '#715265', 2)),
+    oyster: coin('#253776', '#3785c3',
+      path('M15 29Q4 17 13 15Q15 9 20 12Q24 6 28 12Q33 9 35 15Q44 17 33 29Z', '#f6bcfa') +
+      pair(line('M14 16l8 10M20 13l3 10', '#ad5ead', 2)) +
+      path('M10 27Q24 21 38 27Q25 47 10 27Z', '#ffacdb') +
+      line('M13 28q11 6 22 0', '#fff6b8', 2.4) +
+      dot(24, 24, 7.2, '#c2d5ff', ink) + dot(22, 22, 4.7, '#fff') + glint(31, 17, 4)),
+    crescent: coin('#322162', '#7444b1',
+      place(23, 22, 1, moon) + glint(30, 15, 5, gold) +
+      outlined('M11 30Q29 36 38 18', '#e9bfff', 2.5) + glint(36, 22, 3)),
+    moonbeam: coin('#27236c', '#5340a2',
+      light('M25 14 10 29 18 37 34 21Z', '#a087ff') +
+      line('M24 18 12 30M29 22 17 34', '#fff1ac', 2.5) +
+      place(30, 16, .68, moon) + glint(17, 30, 6)),
+    snowflake: coin('#194397', '#3685d4',
+      place(24, 23, 1.1, flake('#efffff'))),
+    rays: coin('#17567d', '#3e86b9',
+      outlined('M24 10v26M12 16l24 14M12 30l24-14', cream, 2.5) +
+      path('M17 19 24 15 31 19 31 27 24 31 17 27Z', '#78f6ff') +
+      light('M24 17v12l5-3v-6Z', '#7b7ef4') + glint(23, 22, 4)),
+    shard: coin('#55349a', '#b750d0',
+      path('M15 27 26 9 34 17 29 34 18 37Z', '#96f6ff') +
+      light('M18 27 26 12 23 25Z') +
+      light('M18 29 24 26 32 18 28 33 19 35Z', '#4988ed') +
+      light('M24 26 28 33 19 35Z', '#bf9dfc') +
+      glint(14, 17, 4) + glint(34, 30, 3)),
+    night: coin('#171739', '#462e83',
+      dot(24, 23, 12, '#251649', '#c693ff', 2.3) +
+      line('M24 8v5M9 23h5m20 0h5M24 33v5', '#ffd6ff', 2.4) +
+      place(23, 23, .72, moon) + glint(28, 19, 3.6)),
+    evil: coin('#2e0d38', '#721c62',
+      dot(24, 23, 12, '#270f30', '#ff527b', 2.3) +
+      path('M12 23Q24 9 36 23Q24 37 12 23Z', '#ff8791') +
+      path('M24 16Q17 23 24 30Q31 23 24 16Z', '#291137', ink, 1.3) +
+      line('M24 8v5M9 23h5m20 0h5M24 33v5', '#ffdf95', 2.4) + dot(22, 21, 1.5, '#fff')),
+    circuit: coin('#6c3419', '#b3651f',
+      line('M24 11 35 17V29L24 35 13 29V17ZM13 17 24 23 35 17M24 23v12', '#ffe582', 2.5) +
+      pair(dot(13, 17, 3.5, '#fe962c', ink, 1.7)) + dot(24, 35, 3.5, '#fe962c', ink, 1.7) +
+      path('M18 20 24 16 30 20V26L24 30 18 26Z', gold) + glint(23, 22, 3)),
+    hex: coin('#b25320', '#fb993d',
+      path('M20 9h8v6h7v5H13v-5h7Z', cream) +
+      path('M12 27h24v5H12Z', '#c6b7e9') +
+      path('M18 19 24 16 30 19V26L24 29 18 26Z', gold) +
+      line('M22 20l2-1', '#fff', 2) +
+      pair(line('M15 32v3', gold, 3.4)) + dot(24, 35, 2.7, gold, ink, 1.4)),
+    chain: coin('#58378c', '#8e53c3',
+      outlined(chain, gold, 3.5) + outlined('M19 28l10-10', cream, 2.8) +
+      glint(14, 16, 5) + glint(34, 29, 4)),
+    crimson: coin('#810d3e', '#e73c56',
+      path('M24 8 28 16 36 12 33 21 39 25 31 27 32 36 24 31 16 36 17 27 9 25 15 21 12 12 20 16Z', '#ff5635') +
+      light('M24 12 27 21 34 23 27 25 24 33 21 25 14 23 21 21Z', gold) + glint(24, 23, 5)),
+    symphony: coin('#165359', '#289b96',
+      path('M17 27V14L35 10V28C35 34 24 35 24 29Q24 24 31 25V18L21 20V30C21 36 10 37 10 31Q10 26 17 27Z', '#c4aeff') +
+      line('M20 16l12-3M13 31l2-1M27 29l2-1', '#fff', 1.9) +
+      glint(12, 19, 3.4, gold) + glint(32, 34, 3, gold)),
+    breaker: coin('#103769', '#2663bb',
+      place(23, 24, 1.14, crest) +
+      path('M19 16Q21 9 29 12Q37 11 37 19Q36 23 32 19Q30 24 27 18Q23 15 19 16Z', '#fff') +
+      dot(13, 16, 2.3, '#90fcff') + dot(15, 11, 1.3, '#fff')),
+    foam: coin('#16577e', '#30aaba',
+      path('M10 25Q9 21 15 21Q12 15 20 15Q22 9 28 15Q35 13 33 21Q41 21 38 27Q35 36 16 33Z', '#fff') +
+      light('M11 25q6 4 11 0 7 4 15 0-5 11-20 7Z', '#52dafe') +
+      line('M16 28q5 4 14 1', '#2981d3', 2.2) +
+      dot(13, 13, 2.5, '#e1ffff', ink, 1.5) + dot(35, 12, 1.7, '#c6ffff')),
+    ebb: coin('#112e60', '#3270ac',
+      line('M12 29q4 4 8 0t8 0 8 0M16 34q3 2 7 0t8 0', '#75ecff', 2.8) +
+      path('M35 25Q26 19 20 22L20 27 10 19 20 10V15Q35 12 35 25Z', cream) +
+      light('M19 18Q26 15 31 20Q25 18 19 20Z', '#6ee6ff')),
+    wishstar: coin('#4e3782', '#a047ae',
+      line('M10 28l10-6M13 34l11-8M20 36l8-6', '#ffb2d8', 2.4) +
+      place(27, 20, .92, star) + glint(13, 16, 3.5) + glint(32, 33, 3)),
+    orbit: coin('#232057', '#4343a1',
+      line('M10 31C0 21 33 4 38 14', '#f798e6', 3) +
+      dot(24, 23, 10.3, '#7268ed', ink) + line('M17 21q1-4 5-5', '#d2caff', 2.8) +
+      outlined('M10 30C15 39 44 20 38 14', cream, 2.6) +
+      place(33, 23, .48, star)),
+    twinkle: coin('#752f73', '#d45f9e',
+      path('M19 11Q21 20 29 23Q21 26 19 36Q16 26 9 23Q16 20 19 11Z', gold) +
+      glint(19, 23, 5) + glint(31, 15, 5) + glint(33, 29, 5, '#a3ffff')),
+    snowstorm: coin('#15366f', '#3b69a2',
+      place(2.4, .5, .9, cloud) + place(24, 29, .68, flake('#efffff')) +
+      line('M15 25l-3 5M36 25l-3 5', '#92f5ff', 2.2)),
+    comet: coin('#24195c', '#5748ac',
+      path('M11 25 28 10 26 17 38 12 33 22 38 21 26 34Z', '#6499fd') +
+      light('M16 26 25 17 24 22 34 15 26 29Z', '#82ffff') +
+      dot(20, 28, 8.6, '#2da7d9', ink) + place(20, 28, .53, flake('#fff'))),
+    cold: coin('#204485', '#4b85c4',
+      path('M12 17 24 11 36 17V30L24 36 12 30Z', '#85efff') +
+      light('M24 23 35 18V29L24 35Z', '#4571df') +
+      line('M12 17 24 23 36 17M24 23V35', ink, 2) +
+      path('M18 22Q12 30 18 31Q24 31 18 22Z', gold, ink, 1.4) +
+      glint(24, 15, 4) + glint(32, 26, 3)),
+    wind: coin('#185878', '#3698be',
+      outlined('M12 18h11a4 4 0 1 0-4-4M9 24h24a4 4 0 1 0-4-4M14 30h11a3 3 0 1 1-3 3', '#affbff', 2.6) +
+      glint(33, 31, 3.6)),
+    charm1: charm('#a44258', '#de777e', '#ff9db7', 1),
+    charm2: charm('#7d335f', '#c74985', '#ff5080', 2),
+    charm3: charm('#562669', '#8e3d99', '#ed2966', 3),
+    heartlink: coin('#8e2665', '#c74f99',
+      place(17, 26, .71, heart('#fe5e94')) +
+      place(31, 20, .71, heart('#ffaabc')) + outlined('M20 25l8-4', cream, 2.3)),
+    bell: coin('#18503e', '#319965',
+      dot(24, 33, 4, '#ec852c', ink) +
+      path('M11 31q4-3 4-9a9 9 0 0 1 18 0q0 6 4 9Z', gold) +
+      line('M16 28h16M19 23q0-4 2-5', cream, 2.5) +
+      pair(path('M24 12Q12 4 15 16Q17 19 24 14Z', '#ee364c', ink, 1.6)) +
+      dot(24, 13, 3, '#ff6062', ink, 1.6)),
+    carol: coin('#872443', '#db4d54',
+      place(22, 23, 1.1, note('#ffde56')) +
+      path('M12 15Q14 5 24 11Q31 12 34 19L28 21Q26 13 12 15Z', '#f94148', ink, 1.6) +
+      outlined('M12 16q5-4 13-1', '#fff', 3.3) + dot(34, 20, 3, cream, ink, 1.6) +
+      glint(31, 29, 5)),
+    resonance: coin('#6c311b', '#c76829',
+      pair(line('M14 13Q5 23 14 33M17 17Q12 23 17 29', '#ffe9a7', 2.3)) +
+      dot(24, 30, 2.7, '#ffd35c', ink, 1.5) +
+      path('M17 28q2-3 2-7a5 5 0 0 1 10 0q0 4 2 7Z', gold) +
+      glint(24, 14, 4.5)),
+    wish: coin('#0c5555', '#3d9983',
+      path('M13 21H35V34H13Z', '#cf3147') +
+      path('M11 18H37V24H11Z', '#ff5660') +
+      light('M22 19H26V33H22Z', gold) + place(24, 15, .55, star) +
+      glint(13, 15, 3) + glint(34, 13, 3)),
+
     red:   flower('#a81745', '#eb4044', '#ff8876'),
     blue:  flower('#2447aa', '#457ce1', '#79edff'),
     white: flower('#616782', '#99acc4', '#fffdf1'),

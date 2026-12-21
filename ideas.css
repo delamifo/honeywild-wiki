@@ -182,7 +182,7 @@ body:has(.id-dialog[open]){overflow:hidden}
 .id-phases{display:grid;grid-template-columns:auto 1fr auto;gap:0 6px;margin:12px 0;font-size:14px}
 .id-phases b,.id-phases span{border-bottom:1px solid #446050;padding:6px 0}
 .id-phases b{color:#b4ecdd}
-.id-formation+.id-formation{margin-top:10px}
+.id-sheet .id-formation+.id-formation,.id-lesson .id-formation+.id-formation{margin-top:10px}
 .id-example{margin:12px 0}
 .id-example label{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px;margin-top:12px}
 .id-example input{width:45%;padding:5px 7px;accent-color:#ffc747}
@@ -366,3 +366,72 @@ body:has(.id-dialog[open]){overflow:hidden}
   .id-levels{padding:7px}
   .id-field select{font-size:13px}
 }
+
+
+/* Reworked species and the concept hive. */
+.id-rarity[data-rarity=Mythic]{color:#cda2ff;background:#351c56}
+.ideas .id-return{flex-wrap:wrap;justify-content:flex-start;padding:9px 0}
+.ideas [data-returning]{margin-left:auto;padding:6px 10px;border:1px solid #856637}
+.id-kinds,.id-legacy>div,.id-origin{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ideas .id-kinds button,.ideas .id-legacy button{padding:7px 12px}
+.id-kinds span{opacity:.8;font-size:.88em}
+.id-origin{justify-content:space-between;border-top:1px solid var(--rim);margin-bottom:0;padding-top:9px;color:#d5c6a2;font-size:13px}
+.id-origin a{color:#ffdb78}
+.id-require,.id-legacy{display:block;margin-top:10px}
+.id-recipes>.id-formation{margin:0}
+.id-recipe-title small{flex-shrink:0}
+.id-recipe-title svg{width:40px;height:30px}
+.id-recipes .id-recipe-title{flex-wrap:wrap;gap:4px}
+.id-pairs{align-items:start}
+.id-token,.id-token>div,.id-token>div>div,.id-token p,.id-formation,.id-index .id-ability,.id-ability>div,.id-ability p{min-width:0;height:auto;max-height:none;overflow-wrap:anywhere;white-space:normal}
+.id-token .idea-token-icon{flex:none}
+.id-tabs button:last-child{grid-column:auto}
+.id-index-stage{padding:20px 10px;background:#20442c;border-radius:14px}
+.id-index-tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.id-index-tools label{display:flex;align-items:center;gap:8px}
+.id-index-tools input[type=number]{width:84px}
+.id-index{width:min(100%,466px);margin:auto;background:#cdb484;box-sizing:border-box;padding:10px;display:grid;gap:8px;border-radius:12px;font-family:var(--title);color:#3b291b;container-type:inline-size}
+.id-index-head,.id-index .id-ability,.id-index .id-index-story{background:#f0e2be;border-radius:8px}
+.id-index-head{display:grid;grid-template-columns:28% 1fr;align-items:center;min-height:26.91cqi;text-align:center;padding:6px 6px 6px 0;line-height:1.25;box-sizing:border-box}
+.id-index-face{position:relative;display:grid;place-items:center;width:19.5cqi;aspect-ratio:1;justify-self:center;isolation:isolate}
+.id-index-face:before,.id-index-face:after{content:"";position:absolute;width:92%;height:75%;background:#deb64d;transform:rotate(27deg);z-index:-1;border-radius:9%}
+.id-index-face:after{transform:rotate(-27deg)}
+.id-index-face[data-tier=Special]:before,.id-index-face[data-tier=Special]:after{background:#ee58a4}
+.id-index-face[data-tier=Mythic]:before,.id-index-face[data-tier=Mythic]:after{background:#9161cc}
+.id-index-face .idea-bee-art{display:block;width:15.48cqi;height:15.48cqi;outline:2px solid #392e23}
+.id-index-head strong{display:block;font-size:clamp(15px,7cqi,31px);letter-spacing:.01em}
+.id-index-meta{font-size:clamp(13px,5.6cqi,25px);color:#563f2c;margin:1.1cqi 0}
+.id-index-owned{font-size:clamp(13px,4.95cqi,22px);color:#604730}
+.id-index [data-ink=Colorless]{color:#4b5968}
+.id-index [data-ink=Red]{color:#ac2533}
+.id-index [data-ink=Blue]{color:#17599f}
+.id-index [data-ink=White]{color:#55535f}
+.id-index [data-ink=Regular]{color:#665536}
+.id-index [data-ink=Uncommon]{color:#346537}
+.id-index [data-ink=Rare]{color:#924620}
+.id-index [data-ink=Epic]{color:#7343a2}
+.id-index [data-ink=Legendary]{color:#815209}
+.id-index [data-ink=Mythic]{color:#57268c}
+.id-index [data-ink=Special]{color:#ab2166}
+.id-index .id-index-story{font:500 16px/1.35 var(--title);padding:12px 16px;color:#614225}
+.id-index .id-ability{display:grid;align-items:center;grid-template-columns:26% 71%;min-height:68px;padding:8px 0}
+.id-ability>span{display:grid;place-items:center;font-size:38px;color:#916128}
+.id-ability .idea-token-icon{width:min(15cqi,60px);height:auto;aspect-ratio:1}
+.id-ability b{display:block;font-size:18px;line-height:1.15}
+.id-ability p{font:15px/1.32 var(--title);color:#493323;margin:4px 0 0}
+@container(max-width:650px){
+ .id-kinds{display:grid;grid-template-columns:1fr 1fr}
+ .ideas .id-kinds button{padding:8px 2px;font-size:14px}
+ .id-index-stage{padding:8px 4px}
+ .id-index{padding:6px;gap:6px}
+ .id-index-head{min-height:84px}
+ .id-index-tools label:first-child{width:100%;justify-content:center}
+ .id-index-tools select{max-width:77%}
+ .ideas .id-return{gap:5px}
+ .ideas .id-return button{font-size:13px}
+ .id-recipe-title{flex-wrap:wrap}
+}
+
+.ideas [data-section=hive] .id-count{flex-wrap:wrap;margin-bottom:8px;gap:6px}
+.ideas [data-section=hive] .id-count span{margin-right:auto}
+.ideas [data-section=hive] .id-intro{scroll-margin-top:94px}
