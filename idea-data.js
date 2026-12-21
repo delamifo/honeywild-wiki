@@ -6,9 +6,9 @@ const beeIdeas = (() => {
   const colorBoost = color => token(color + ' Boost', 'Gather', 100/3, 4.5, 4.5,
     'Each stack grants +20% ' + color.toLowerCase() + ' nectar for 20 seconds. All sources share one limit of 10 stacks.');
   const tokens = {
-    verdant: token('Verdant Pulse','Both',28,5.5,16,'Gain +3% nectar and +3% bee speed for 18 seconds.'),
-    nectar: token('Nectar Boost','Gather',100/3,4.5,4.5,'Each stack grants +20% nectar of every color for 20 seconds. Up to ten stacks.'),
-    bubbleboost: token('Bubble Boost','Both',28,5.5,16,'Gain +4% blue nectar and +3% bee speed for 18 seconds.'),
+    skipcoal: token('Skipping Coal','Gather',35,5,12,'A coal bounces in the direction you last walked. It lands on the pickup flower, skips one flower between hops and gathers 50%, 100% and 150% of Ember’s Gather on its three landings. The field edge stops it.'),
+    bean: token('Beanstalk','Gather',35,5,14,'Plant a bean. After 2 seconds it grows toward your last step in a Y shape. The seed, one flower ahead and the two leaves diagonally beyond it each yield 75% of Sprout’s Gather. The seed flower then regrows 25% of its capacity.'),
+    ferry: token('Bubble Ferry','Gather',30,5,16,'A bubble carries your most tired awake teammate to its next flower within 10 seconds. That gather costs no energy. The bubble pops, wetting the flower and its four side neighbors for 8 seconds. One rider at a time.'),
     peace: token('Happy Peace','Combat',28,5.5,16,'Make one nearby mob friendly for 3 seconds. MiniBoss, Boss, Corrupted and AntiControl mobs are immune.'),
     embrace: token('Sweet Embrace','Gather',20,8,65,'Gain ×1.75 nectar of every color and +40% Loot Luck for 12 + 2 × bee level seconds. A second hug refreshes the timer without stacking.'),
     relay: token('Quickstep Relay','Both',30,5,15,'Quick flies at ×1.5 speed for 5 seconds, then dashes to three allies. Each gets ×1.25 speed for 5 seconds.'),
@@ -315,18 +315,18 @@ const beeIdeas = (() => {
 
   // Returning species keep their original stat lines. Kits below are wiki proposals.
   const debutCount=bees.length;
-  bee('Ember','Regular','Gatherer','Red','Bloom',[11,4,70,4,12,40,1.5],'flame red speed',
+  bee('Ember','Regular','Gatherer','Red','Bloom',[11,4,70,4,12,40,1.5],'skipcoal',
     'Keeps one coal warm all winter so the first spring picnic can start on time.',
-    'Light three separate patches and chase red stacks between them. Rain turns an oiled patch into a chance to empty your bag.',
-    ['Oiled Flame','For 45 seconds your flames have ×1.25 radius, ×1.5 gathering and ×1.5 damage. In Rain, oiled flames vaporize into bag conversion.'],'Brown flames with bright yellow cores.',{signature:[16,24,95]});
-  bee('Sprout','Regular','Gatherer','Colorless','Bloom',[12,4,65,4,11,40,1.1],'verdant nectar water',
+    'Turn down a long row just before pickup. The last bounce gathers three times as much as the first.',
+    ['Flying Sparks','On the third landing the coal splits sideways. Each spark harvests the flower beside the landing for 50% of Gather. A short throw loses the split.'],'Brown flames with bright yellow cores.');
+  bee('Sprout','Regular','Gatherer','Colorless','Bloom',[12,4,65,4,11,40,1.1],'bean',
     'Grew two leaves before it grew wings. Still waters them every morning.',
-    'Water a busy patch early. Build universal nectar stacks while the larger flowers fill.',
-    ['Root Network','Roots strengthen and restore a broad patch of connected flowers.'],'Two dark leaves with tiny veins.',{signature:[15,26,105]});
-  bee('Bubble','Regular','Support','Blue','Bloom',[10,4,80,4,12,40,1.2],'bubbleboost blue water',
+    'Face into the patch so both leaves have room. Save the seed flower for your next tool cut.',
+    ['Twin Roots','While the bean is growing, cut its seed flower with your tool. Two roots reach sideways from the seed at harvest, each taking 75% of Gather and restoring 25% of that flower’s capacity. Once per bean.'],'Two dark leaves with tiny veins.');
+  bee('Bubble','Regular','Support','Blue','Bloom',[10,4,80,4,12,40,1.2],'ferry',
     'Has been holding the same perfect bubble since breakfast.',
-    'Water blue flowers for a longer visit. Feed the same blue stack as Dew and Frost.',
-    ['Bubble Reservoir','Expand a flower patch and immediately refill part of its new capacity.'],'Round glassy eyes and a tiny surprised mouth.',{signature:[18,22,85]});
+    'Let Bubble keep a tired gatherer working. Frost can freeze the wet landing patch.',
+    ['Round Trip','The bubble left after a successful ride picks up a different tired teammate within 6 seconds. Its next gather gets the same free ride and wet landing. The second bubble always pops.'],'Round glassy eyes and a tiny surprised mouth.');
   bee('Happy','Uncommon','Support','Colorless','Guard',[12,4,50,5,12,40,1.5],'peace embrace mend',
     'Saves the last warm seat for whoever arrives late.',
     'Let Happy Peace turn a fight around. Keep Sweet Embrace for a big harvest or the moment a mob drops loot.',
@@ -401,7 +401,7 @@ const beeIdeas = (() => {
     ['Winter bell kit','Keep the four winter tokens. No extra Ascended signature.'],'Two purple notes and a smile on mint green.',{fixed:true});
   bees.slice(debutCount).forEach(b=>b.returning=true);
 
-  // A single optional starter path. Never add these six stages to the hatch pool.
+  // A single optional starter path. Never add these seven stages to the hatch pool.
   const noob = [
     ['Regular','First day','Waves at every flower. Waits for it to wave back.',
       'A tiny smile and two straight eyes.',[8,4,50,5,10,30,1],[],
@@ -418,10 +418,14 @@ const beeIdeas = (() => {
     ['Legendary','Pot luck','Patches up its paper crown after every rainy day.',
       'A hand-stitched blue and gold crown and a cheek star.',[25,3.5,210,5,13,48,3.2],['tumble','bomb','luck','mark','water'],
       'Open 25 cells and tip the pot across three flowers with nectar five times. A full three-flower tip now bounces at the last flower and takes 40% of Gather from each side of the line.'],
+    ['Mythic','Midnight snack','Promised to stay up until the picnic. Made a nightcap just in case.',
+      'A violet nightcap with a gold star and a crescent on one cheek.',[25,3.5,225,5,13.5,51,3.4],['tumble','bomb','luck','mark','water'],
+      'Open 30 cells and tip a pot inside your own Nectar Mark three times. From now on a full tip that starts inside your mark also wets the last flower for 8 seconds. No Mythic roll needed.'],
     ['Special','Saved you a seat','Brought enough sandwiches for the entire hive. Even the bees that used to laugh at the pot.',
       'A homemade star crown, a raised eyebrow and a fluffy collar.',[26,3.5,240,5,14,55,3.5],['picnic','tumble','bomb','luck','mark','water'],
-      'Open 35 cells and bring home a full bag from three different fields with Noob. Keep the pot’s sideways bounce and unpack a picnic so four friends can take a second bite.']
-  ].map(([rarity,title,character,look,stats,drops,lesson],i)=>({id:'noob'+i,name:'Noob Bee',rarity,title,character,look,stats,drops,lesson}));
+      'Open 35 cells and bring home a full bag from three different fields with Noob. Keep the sideways bounce and watering trick. Unpack a picnic so four friends can take a second bite.']
+  // Keep the original Special art ID stable. Stage order comes from this array.
+  ].map(([rarity,title,character,look,stats,drops,lesson],i)=>({id:'noob'+[0,1,2,3,4,6,5][i],name:'Noob Bee',rarity,title,character,look,stats,drops,lesson}));
   // Lucky Mistake changes Oops! without using another saved ability slot.
   const luckyMistake = {ascName:'Lucky Mistake', ascended:'Leave the Oops! pot alone for 5 seconds. When the pot breaks, it still takes 80% of Noob’s Gather from the center, then randomly triggers Petal Pop, Pop Bubble or Nectar Mark there. Each has a one-in-three chance. Tip it yourself to keep the straight harvest instead.'};
   // Candidate alternatives for discussion, with a single place in the hive for either version.
@@ -434,7 +438,7 @@ const beeIdeas = (() => {
   const order = ['Regular','Uncommon','Rare','Epic','Legendary','Mythic','Special'];
   bees.sort((a,b)=>order.indexOf(a.rarity)-order.indexOf(b.rarity));
 
-  // Three named cells. A starter of any stage fills the single Noob slot.
+  // Three named cells. Noob slots use the minimum rarity table below.
   const recipes = [
     ['First Watch','Line','Noob','Barb','Whistle','Barb attacks 15% faster. Whistle gains 5 energy and Noob gains 10 energy.'],
     ['Red Bed','Triangle','Noob','Poppy','Pepper','Each Red Boost stack grants +21% red nectar instead of +20%. Three stacks give +63% and ten give +210%.'],
@@ -468,14 +472,28 @@ const beeIdeas = (() => {
     ['Shell Beach','Line','Tsunami','Pearl','Dew','A returning Ebb Tide that crosses an open shell gathers the untouched half. It can complete the shell only once.'],
     ['Star Chart','Triangle','Sparkle','Storm','Lunar','A Zap that hits a silver tile lights the nearest unlit Twinkle point for free. One point per Zap.'],
     ['Deep Freeze','Line','Frost','Blizzard','Rain','Cloudburst on a frozen flower preserves the ice through one shatter. A flower can be preserved once per freeze.'],
-    ['Glassworks','Triangle','Crystal','Ember','Mosaic','The first Ember Spark tick at the base of a prism counts as one hit. The glass can take only one heat hit per prism.'],
+    ['Glassworks','Triangle','Crystal','Ember','Mosaic','A Skipping Coal landing at the base of a prism counts as one hit. Only one coal can score a hit per prism.'],
     ['Midnight Carol','Triangle','Shadow','Bellkeeper','Siren','If Carol releases a token inside Night Mark, collect it to send Golden Resonance’s first wave across the circle. Once per Carol.'],
     ['Wax Seal','Line','Honeycomb','Courier','Quick','Dash can deliver a wax cell before it cools. If it does, Quickstep Relay starts on the return trip. Once per press.'],
     ['Sunroom','Triangle','Sprout','Happy','Poppy','During Sweet Embrace, the first Petal Pop restores the same five flowers by 25% of capacity after gathering.'],
     ['Night Shift','Line','Lunar','Pearl','Shadow','A Moonbeam that lights the center of an open shell earns a second quarter for Lunar’s moon. Once per shell.'],
     ['Kitchen Band','Triangle','Candy','Toast','Siren','While Symphony is playing, picking up Honey wraps a Soft Caramel for the walk home. A second wrapper refreshes the timer.'],
-    ['First Snow','Line','Noob','Blizzard','Bellkeeper','After Carol releases a token, Noob places a Snowflake on its last gathered flower. Once per Carol, only in the same field.']
+    ['First Snow','Line','Noob','Blizzard','Bellkeeper','After Carol releases a token, Noob places a Snowflake on its last gathered flower. Once per Carol, only in the same field.'],
+    ['Bean Pot','Triangle','Noob','Sprout','Ember','Noob plants a bean in its pot on the first flower Skipping Coal jumps over. A Beanstalk grows there along the throw at 50% of Sprout’s normal yield. Once per coal.'],
+    ['Night Bus','Line','Noob','Bubble','Quick','Complete a three-flower pot tip that starts inside your Nectar Mark. Quick calls a free Bubble Ferry for the most tired awake teammate. If a ride is underway, restore 10% of that rider’s maximum energy instead. Once per pot.'],
+    ['Extra Chair','Triangle','Noob','Happy','Candy','A full Picnic Basket sets a fifth place. The fifth different teammate to gather beside it takes the usual second bite and brings Honey to the table. One Honey per basket, with a shared 120-second cooldown.']
   ];
+  // Key old recipes by stable source ID and new ones by title. Existing Rare Noobs
+  // retain all six of their named formations. A rarer starter inherits every prior slot.
+  const noobUnlocks = {
+    Regular:['First Watch','FoundingCrew','FirstHarvest','FirstTurn','GardenPath'],
+    Uncommon:['Red Bed','FirstFlight','PantryShelves','GardenRow','MorningShift','Bean Pot'],
+    Rare:['RainCheck','RoundTrip','WarmUp','TeamLunch','BrightIdea','DrumCircle'],
+    Epic:['FieldPals','ChalkLine','CornerBooth','WingPop','StoneGuard','Weave','SproutFork'],
+    Legendary:['SupplyChain','Gift Box','OreDividend','StoneSteps','SeedVault','FruitStand','SecondWind'],
+    Mythic:['OldRoots','WorkSong','SeedDrill','Night Bus'],
+    Special:['Nursery','DeepRoots','First Snow','Extra Chair','HeartOfSpring']
+  };
   // Each row gives the copy count, distinct species count and highest active tier.
   const tags = {
     Damage: ['attack for Damage bees', [[3,2,3],[6,3,6],[10,5,9]]],
@@ -506,7 +524,7 @@ const beeIdeas = (() => {
     const choices=trainingBonuses({level,training});
     const factor=1+(level-1)/10;
     const scaled=n=>rounding(n*factor);
-    const affinity={Regular:10,Uncommon:20,Rare:30,Epic:40,Legendary:50,Mythic:60,Special:bee.id==='noob5'?50:10}[bee.rarity];
+    const affinity={Regular:10,Uncommon:20,Rare:30,Epic:40,Legendary:50,Mythic:60,Special:bee.id==='noob5'?60:10}[bee.rarity];
     const speed=scaled(flight);
     const A=scaled(baseA), C=scaled(baseC), E=energy+level-1;
     const G=scaled(baseG)*choices.gather;
@@ -525,11 +543,20 @@ const beeIdeas = (() => {
     };
   }
   // Each pair gives a normal tile and an Ascended extension. Collect the rank bonus once per distinct flower.
-  function footprint(id, p, x, y, elapsed, upgraded) {
+  function footprint(id, p, dx, dy, elapsed, upgraded) {
+    const x=Math.abs(dx),y=Math.abs(dy);
     const {G,A,ticks}=p;
     const d=Math.max(x,y);
     let main=0, extra=0;
     switch(id){
+      case 'skipcoal':
+        if(!y && (dx===0||dx===2||dx===4)) main=(.5+dx/4)*G;
+        if(upgraded && dx===4 && y===1) extra=.5*G;
+        break;
+      case 'bean':
+        if((!y && (dx===0||dx===1)) || (dx===2 && y===1)) main=.75*G;
+        if(upgraded && dx===0 && y===1) extra=.75*G;
+        break;
       case 'bomb': if(d<=1) main=(.75*G+A)*(d===0?2:1);break;
       case 'flame':
         if(x+y<=1) main=.20*G*elapsed;
@@ -548,17 +575,17 @@ const beeIdeas = (() => {
     }
     return {value:main+extra>0?p.tile(main+extra):0,extra:extra>0};
   }
-  const patterns={bomb:'match',flame:'marigold',petals:'poppy',bubble:'dew',cut:'sickle',rays:'mosaic'};
+  const patterns={bomb:'match',flame:'marigold',petals:'poppy',bubble:'dew',cut:'sickle',rays:'mosaic',skipcoal:'ember',bean:'sprout'};
   function fieldCast(id,p,origin=12,elapsed=p.ticks,upgraded=false) {
     let total=0, touched=0;
     const tiles=Array.from({length:25},(_,i)=>{
-      const x=Math.abs(i%5-origin%5);
-      const y=Math.abs(Math.floor(i/5)-Math.floor(origin/5));
+      const x=i%5-origin%5;
+      const y=Math.floor(i/5)-Math.floor(origin/5);
       const tile=footprint(id,p,x,y,elapsed,upgraded);
       if(tile.value>0){touched++;total+=tile.value;}
       return tile;
     });
     return {tiles,touched,total:rounding(total)};
   }
-  return {projection,durations,levelChoices,fieldCast,patterns,bees, tokens, recipes, tags, noob, luckyMistake, replacements};
+  return {projection,durations,levelChoices,fieldCast,patterns,noobUnlocks,bees, tokens, recipes, tags, noob, luckyMistake, replacements};
 })();

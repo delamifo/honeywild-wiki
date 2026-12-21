@@ -359,12 +359,13 @@ function ideaBeeArt(id, flat=false, ascended=false) {
     case 'noob2':
     case 'noob3':
     case 'noob4':
+    case 'noob6': // Mythic was added later. Keep the existing Special portrait on noob5.
     case 'noob5': {
       const stage=Number(id.slice(-1)), black='#110e14', edge='#803a20';
       const star=p('M0 -10L3 -4L10 -3L5 2L6 9L0 6L-6 9L-5 2L-10 -3L-3 -4Z',gold,1.8,edge)+
         p('M0 -8L0 0L-7 -2L-2 -3Z',white);
-      base=['#ffe880','#ffdf58','#ffdb44','#ffdb51','#ffd346','#ffcd36'][stage];
-      stripe=['#8e7246','#926038','#2961bb','#2854b2','#264e9e','#213c83'][stage];
+      base=['#ffe880','#ffdf58','#ffdb44','#ffdb51','#ffd346','#ffcd36','#ffda57'][stage];
+      stripe=['#8e7246','#926038','#2961bb','#2854b2','#264e9e','#213c83','#6551a9'][stage];
       // Keep the Rare portrait's close-set oval eyes and wide smile in every later form.
       eye=p('M40 18C44.6 18 44.6 34 40 34C35.4 34 35.4 18 40 18Z',black);
       mouth=line('M32 62Q50 96 68 62',5.3,black);
@@ -388,6 +389,20 @@ function ideaBeeArt(id, flat=false, ascended=false) {
         extra=g(p('M26 5L22 -18L37 -10L50 -27L61 -10L77 -18L73 5Z','#fff7dc',2,'#95642e')+
           p('M24 -15L38 -7L50 -24L44 -1H28Z','#f0c67f')+p('M50 -24L61 -9L55 -1Z','#dd9d54')+
           p('M26 -3H73V6H26Z','#ffe29a',2,'#95642e')+line('M57 1H66',2,white),'rotate(10 50 0)');
+      } else if(stage===6) {
+        const hem='#43286f';
+        const cap=p('M12 2Q25 -35 58 -36Q89 -37 90 18L67 -3L69 6Z',stripe,2.2,hem)+
+          p('M17 -1Q30 -31 58 -34Q48 -25 44 0Z','#9674df')+
+          p('M67 0Q67 -14 59 -21Q75 -16 83 11Z',hem)+
+          p('M12 -5Q42 -11 73 -4L74 10Q41 5 10 11Z','#cdc2ff',2,hem)+
+          line('M17 5L21 4M28 4L32 3M39 3H43M50 3L54 4M61 4L65 5',2,stripe)+
+          shine(37,-17,.95)+shine(55,-25,.64)+shine(76,-12,.62)+
+          g(star,'translate(86 18) rotate(13) scale(1.13)');
+        // The small portrait keeps the folded hem and dangling star in frame.
+        if(flat) mouth+=g(cap,'translate(0 5)');
+        else extra=cap;
+        mouth+=pair(line('M16 48L24 46',5,'#ff9755'))+
+          p('M13 18C2 36 23 43 29 28Q14 34 13 18Z','#6746a2');
       } else if(stage>=4) {
         const master=stage===5;
         mouth+=g(star,'translate(79 46) rotate(11)')+line('M15 51L25 49',5,'#fa9246');
