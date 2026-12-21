@@ -110,7 +110,6 @@ body:has(.id-dialog[open]){overflow:hidden}
 .id-sheet>h3{margin:20px 0 10px}
 .id-sheet .id-token+.id-token,.id-sheet .id-pairs+small{display:block;margin-top:9px}
 .id-sheet .id-ascend,.id-sheet .id-use{margin:15px 0 0}
-.id-ascend b{color:#ffdb67;margin-right:6px}
 .id-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .id-stats>div{background:#40341e;padding:10px 12px}
 .id-stats b{display:block;color:#ffdf89;font:500 20px/1.25 var(--title);margin-top:3px}
@@ -237,7 +236,6 @@ body:has(.id-dialog[open]){overflow:hidden}
 .id-swaps b{font:500 16px var(--title)}
 .id-swaps small{flex:1 1 270px}
 .id-drops>span:first-child{flex-basis:100%;font-weight:600;color:#fff4d8}
-.ideas .id-noob-link{color:#ffda69;margin-bottom:12px}
 .id-path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .id-path button{display:grid;gap:7px;justify-items:center;align-content:center;padding:11px 5px}
 .id-path .idea-bee-art{width:75%;max-width:98px;height:auto;border-radius:12%}
@@ -287,4 +285,41 @@ body:has(.id-dialog[open]){overflow:hidden}
 @container(max-width:360px){
   .id-field .id-presets button{flex-basis:100%}
   .id-path .id-rarity{font-size:9px}
+}
+/* The partner occupies one card across all six rarity filters. */
+.id-grid .id-partner{border-color:#eeb750}
+.id-partner .id-stage{background:radial-gradient(ellipse at 50% 80%,#e09a47,#75431b 90%)}
+.id-journey{font:500 17px/1.3 var(--title);color:#ffc86e;margin:10px 0 4px}
+.id-lessons{font:500 15px/1.3 var(--title);color:#ffeac4}
+.id-gift{display:block;color:#ffdd83;font:500 16px/1.3 var(--title);padding-top:12px;margin-top:auto}
+.id-gift b{display:flex;align-items:center;gap:6px;border-top:1px solid #73532b;padding-top:9px;font-weight:600}
+.id-gift b span{color:#ffc948}
+.id-gift svg,.id-ascend svg{flex-shrink:0}
+.id-gift>span{display:block;color:#fff4d7;font:15px/1.48 Arial,sans-serif;margin-top:8px}
+.id-upgraded .id-gift{margin-top:0}
+.id-upgraded .id-gift b{font-size:19px}
+.id-compare{display:flex;flex-direction:column}
+.id-ascend{background:linear-gradient(112deg,#4c3519,#362515);padding:14px;border:1px solid #886232;border-radius:12px;margin:14px 0 0}
+.id-ascend .id-kicker{font-size:11px}
+.id-ascend h3{display:flex;align-items:center;gap:6px;margin:5px 0;color:#ffdb7b}
+.id-ascend small{display:block;margin-top:6px}
+.id-compare[data-upgraded=true] .id-ascend{order:-1;border-color:#ffc55a}
+.ideas .id-unlock{color:#ffdb7b;margin-top:15px}
+.id-bed button.id-extra{background:#dab9ff;color:#4a196a;border-color:#cf99ff}
+.id-bed .id-extra[aria-pressed=true]{box-shadow:0 0 0 2px #e59328}
+.ideas [data-field-asc]{font-size:15px;margin-top:6px;padding:8px;color:#ffdc76}
+.ideas [data-field-asc][aria-pressed=true]{background:#e2c6fc;color:#49216a;border-color:#cc98ee}
+@container(max-width:680px){
+  .id-journey,.id-gift,.id-upgraded .id-gift b{font-size:15px}
+  .id-lessons{font-size:13px}
+  .id-upgraded{grid-template-columns:1fr}
+  .id-upgraded .id-card{display:grid;grid-template-columns:30% 1fr}
+  .id-upgraded .id-stage{justify-content:flex-start;padding-top:38px}
+  .id-upgraded .id-art{width:98%}
+  .id-upgraded .id-stage:after{display:none}
+  .id-upgraded .id-gift>span{font-size:14px}
+}
+@container(max-width:360px){
+  .id-grid .id-gift b{font-size:14px}
+  .id-upgraded .id-stage .id-rarity{font-size:8px;left:4px;padding:4px}
 }

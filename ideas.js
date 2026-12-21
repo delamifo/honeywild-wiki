@@ -1,24 +1,25 @@
 // The Ideas page is deliberately separate from the wiki's playable roster.
 function mountIdeas(main) {
-  const {bees, tokens, recipes, tags, noob, replacements} = beeIdeas;
+  const {bees, tokens, recipes, tags, noob, luckyMistake, replacements} = beeIdeas;
   const getBee = id => bees.find(b => b.id === (id==='guard'?'buckler':id));
   const related = b => recipes.filter(r => r.slice(3,5).includes(b.name.slice(0,-4)));
   const dropsFor = b => b.drops.concat(b.ascDrops);
   const carriers = id => bees.filter(b => dropsFor(b).includes(id));
-  const options = field => [...new Set(bees.map(b => b[field]))].map(x => `<option>${x}</option>`).join('');
+  const options = field => [...new Set((field==='rarity'?noob:bees).map(b => b[field]))].map(x => `<option>${x}</option>`).join('');
   const query = new URLSearchParams(location.hash.split('?')[1]);
   const tabs = {bees:'Bees',gather:'Gathering',tokens:'Tokens',hive:'Tags & synergies',noob:'Noob Bee'};
   const gatherers = bees.filter(b=>b.role==='Gatherer');
-  const tabCounts = {bees:bees.length,gather:gatherers.length,tokens:Object.keys(tokens).length};
+  const tabCounts = {bees:bees.length+1,gather:gatherers.length,tokens:Object.keys(tokens).length};
   const gatherRate = b => b.stats[0]/b.stats[1];
   const fmtRate = n => Number(n.toFixed(2));
   let view = Object.hasOwn(tabs,query.get('tab')) ? query.get('tab') : 'bees';
   let stage = noob[Number(query.get('stage'))] ? Number(query.get('stage')) : 0;
-  let flat = false, asc = false, focusBee, list = bees, size = 25;
+  if (/^noob(?:[ -]?bee)?$/i.test(query.get('bee'))) view = 'noob';
+  let flat = false, asc = query.get('asc')==='1', focusBee, list = bees, size = 25;
   main.innerHTML = `<div class="ideas">
     <div class="id-hero">
       <div><span class="id-kicker">Concept gallery</span><h1>Bee ideas</h1>
-      <p>Explore ${bees.length} new bees and reworks, try a harvest or raise Noob Bee from Regular to Special.</p>
+      <p>Meet Noob Bee and ${bees.length} other concepts. Switch on Ascended to see what each bee learns.</p>
       <strong>Design ideas only. Your in-game hive stays the same.</strong></div>
       <div class="id-flight" role="img" aria-label="Toast, Special Noob and Quilt Bee">${['toast','noob5','quilt'].map(id=>ideaBeeArt(id)).join('')}</div>
     </div>
@@ -29,10 +30,9 @@ function mountIdeas(main) {
         <label>${icon('search')}<input type="search" aria-label="Search bee concepts" placeholder="Find a bee, token or tag" maxlength="70"></label>
         <select aria-label="Filter by role" id="id-role"><option value="">All roles</option>${options('role')}</select>
         <select aria-label="Filter by rarity" id="id-tier"><option value="">All rarities</option>${options('rarity')}</select>
-        <div class="id-modes"><button data-art-toggle aria-pressed="false">Face decals</button><button data-asc-toggle aria-pressed="false">Ascended</button></div>
+        <div class="id-modes"><button data-art-toggle aria-pressed="false">Face decals</button><button data-asc-toggle aria-pressed="${asc}">Ascended</button></div>
       </div>
       <div class="id-count"><span role="status"></span><button data-reset hidden>Clear filters</button></div>
-      <button class="id-noob-link" data-stage="0" hidden>Explore Noob Bee from Regular to Special →</button>
       <div class="id-grid"></div>
     </div>
     <div data-section="gather" hidden></div>
@@ -52,29 +52,66 @@ function mountIdeas(main) {
     const params = new URLSearchParams();
     if (view!=='bees') params.set('tab',view);
     if (view==='noob') params.set('stage',stage);
+    if (asc) params.set('asc','1');
     if (focusBee) params.set('bee',focusBee.id);
     const suffix = params.toString();
     history.replaceState(null,'','#ideas'+(suffix?'?'+suffix:''));
   }
+  function ascSummary(b) {
+    const unlock = b.ascDrops?.[0];
+    return `<span class="id-gift" title="Ascended · ${b.ascName}">
+      <b>${unlock?ideaTokenIcon(unlock):'<span aria-hidden="true">✦</span>'} ${b.ascName}</b>
+      ${asc?`<span>${b.ascended}</span>`:''}
+    </span>`;
+  }
+  function ascPanel(b) {
+    const unlock=b.ascDrops?.[0];
+    return `<div class="id-ascend">
+      <span class="id-kicker">Ascended${unlock?' · New token':''}</span>
+      <h3>${unlock?ideaTokenIcon(unlock):''}${b.ascName}</h3>
+      <p>${unlock?tokens[unlock].effect:b.ascended}</p>
+      ${unlock?`<small>${tokens[unlock].activity} · ${tokens[unlock].chance}% chance · ${tokens[unlock].interval}s between attempts · ${tokens[unlock].cooldown}s cooldown</small>`:''}
+    </div>`;
+  }
+  function partnerCard(term) {
+    if(role.value && role.value!=='Support') return '';
+    const match=noob.findIndex((b,i)=>(!tier.value || b.rarity===tier.value) &&
+      ['Noob Bee','NoobBee','Noob-Bee','Support','Colorless','Field Specialist',b.rarity,b.title,
+        i>=2?luckyMistake.ascName:'',...b.drops.map(id=>tokens[id].name)]
+        .join(' ').toLowerCase().includes(term));
+    if(match<0) return '';
+    const i=asc && !tier.value && match===0?5:match;
+    const b=noob[i];
+    return `<button class="id-card id-partner" data-stage="${i}" data-color="Colorless">
+      <span class="id-stage">${badge(b)}${art(b,flat,asc && i>=2)}</span>
+      <span class="id-body"><strong>Noob Bee</strong>
+        <span class="id-meta"><b data-role="Support">Support</b> · Field Specialist</span>
+        <span class="id-journey">Regular → Special</span>
+        <span class="id-lessons">Explore all six stages →</span>
+        ${asc && i<2?'<span class="id-gift">Lucky Mistake unlocks at Rare.</span>':ascSummary(luckyMistake)}
+      </span>
+    </button>`;
+  }
   function showGallery() {
     const term = search.value.trim().toLowerCase();
     list = bees.filter(b => (!role.value || b.role===role.value) && (!tier.value || b.rarity===tier.value) &&
-      [b.name,replacements[b.id]?.[0],b.id==='buckler'?'Guard Bee':'',b.role,b.color,b.trait,b.rarity,b.passive?.[0],...dropsFor(b).map(id=>tokens[id].name),...related(b).flatMap(r=>r.slice(0,5))]
+      [b.name,replacements[b.id]?.[0],b.id==='buckler'?'Guard Bee':'',b.role,b.color,b.trait,b.rarity,b.ascName,b.passive?.[0],...dropsFor(b).map(id=>tokens[id].name),...related(b).flatMap(r=>r.slice(0,5))]
         .join(' ').toLowerCase().includes(term));
-    find('.id-count span').textContent = list.length+' of '+bees.length+' bees';
+    const partner=partnerCard(term);
+    find('.id-count span').textContent = (list.length+Number(!!partner))+' of '+(bees.length+1)+' bees'+(asc?' · Ascended abilities':'');
     find('[data-reset]').hidden = !(term||role.value||tier.value);
-    const noobMatch = term.length >= 2 && 'noob bee'.startsWith(term);
-    find('.id-noob-link').hidden = !noobMatch;
-    find('.id-grid').innerHTML = list.map(b => `
+    find('.id-grid').classList.toggle('id-upgraded',asc);
+    find('.id-grid').innerHTML = partner+list.map(b => `
       <button class="id-card" data-concept="${b.id}" data-color="${b.color}" aria-haspopup="dialog">
         <span class="id-stage">${badge(b)}${art(b,flat)}</span>
         <span class="id-body"><strong>${b.name}</strong>
           <span class="id-meta"><b data-role="${b.role}">${b.role}</b> · ${b.trait}</span>
-          ${b.role==='Gatherer'?`<span class="id-rate">${fmtRate(gatherRate(b))} nectar/s base</span>`:''}
-          <span class="id-drops">${dropsFor(b).map(id=>`<span>${ideaTokenIcon(id)}${tokens[id].name}${b.ascDrops.includes(id)?' · Ascended':''}</span>`).join('')||'<span>No tokens</span>'}
-            ${b.passive?`<span class="id-passive-label">Passive · ${b.passive[0]}</span>`:''}</span>
+          ${asc?'':`${b.role==='Gatherer'?`<span class="id-rate">${fmtRate(gatherRate(b))} nectar/s base</span>`:''}
+          <span class="id-drops">${b.drops.map(id=>`<span>${ideaTokenIcon(id)}${tokens[id].name}</span>`).join('')||'<span>No base tokens</span>'}
+            ${b.passive?`<span class="id-passive-label">Passive · ${b.passive[0]}</span>`:''}</span>`}
+          ${ascSummary(b)}
         </span>
-      </button>`).join('') || (noobMatch?'':'<p class="id-empty">No bees match. Try a different name or clear the filters.</p>');
+      </button>`).join('') || '<p class="id-empty">No bees match. Try a different name or clear the filters.</p>';
   }
 
   function statBlock(b) {
@@ -85,7 +122,7 @@ function mountIdeas(main) {
   function renderNoob() {
     const pane = find('[data-section="noob"]');
     pane.innerHTML = `
-      <div class="id-intro"><h2>One little Noob, six rarities</h2>
+      <div class="id-intro"><h2>Noob Bee · One partner, six rarities</h2>
       <p>Start with a silly smile in one of your first hive slots. Help the same bee grow from Regular to Special. Pick a portrait to see what it learns.</p></div>
       <div class="id-path" role="group" aria-label="Noob Bee rarity">${noob.map((b,i)=>`<button data-stage="${i}">${ideaBeeArt(b.id,true)}${badge(b)}</button>`).join('')}</div>
       <div class="id-lesson"></div>
@@ -103,13 +140,14 @@ function mountIdeas(main) {
     root.querySelectorAll('.id-path button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===stage)));
     find('.id-lesson').innerHTML = `
       <div class="id-profile id-demo">
-        <div class="id-portrait" data-color="Colorless">${art(b,false,false)}</div>
+        <div class="id-portrait" data-color="Colorless">${art(b,false,asc && stage>=2)}</div>
         <div>${badge(b)}<h2>Noob Bee · ${b.title}</h2>
           <p>${b.character}</p><small>${b.look}</small>
           <p class="id-step">${b.lesson}</p>
           <small>Level 1 · Colorless · Support</small>${statBlock(b)}
         </div>
       </div>
+      ${stage>=2?ascPanel(luckyMistake):'<p class="id-unlock">From Rare onward, Ascended Noob learns Lucky Mistake. Rarity and Ascension progress separately.</p>'}
       <div class="id-intro"><h2>${learned.length?'Learns '+learned.map(id=>tokens[id].name).join(' · '):stage?'Learns a second bounce':'Just a smile'}</h2>
         <p>${stage?b.drops.length+' tokens available at this stage.':'No abilities yet. Watch it carry home its first bit of nectar.'}</p></div>
       <div class="id-pairs">${b.drops.map(id=>tokenBlock(id,false,stage)).join('')}</div>`;
@@ -123,6 +161,11 @@ function mountIdeas(main) {
       cut:(x,y)=>x||y?12:0,
       prism:x=>x?12:0
     };
+    const upgrades={
+      flame:['marigold',(x,y,t)=>x===1 && y===1 && t===6?8:0],
+      cut:['sickle',(x,y)=>Math.max(x,y)===2?4:0],
+      prism:['mosaic',(x,y)=>x===0 && y<=1?12:0],
+    };
     let origin=12, kind='bomb';
     const field=find('.id-field');
     field.innerHTML=`
@@ -133,19 +176,28 @@ function mountIdeas(main) {
         <p>Choose an ability, then tap a flower to aim it. Try a corner to see how much you lose at the edge.</p>
         <div class="id-presets" role="group" aria-label="Harvest pattern">${Object.keys(patterns).map(id=>`<button data-pattern="${id}">${ideaTokenIcon(id)}${tokens[id].name}</button>`).join('')}</div>
         <label hidden>Burn time <input type="range" min="1" max="6" value="6" aria-label="Burn seconds"><b></b></label>
+        <button data-field-asc aria-pressed="false" hidden></button>
         <output role="status"></output><p class="id-effect"></p>
         <small>One pickup on full flowers, with space in your bag. Each number shows nectar taken from that flower.</small>
         <div class="id-carriers"></div>
       </div>`;
     const burn=field.querySelector('input');
+    const enhance=field.querySelector('[data-field-asc]');
     const flowers=field.querySelectorAll('[data-tile]');
     const patternButtons=field.querySelectorAll('[data-pattern]');
     function paint() {
+      const bonus=upgrades[kind];
+      enhance.hidden=!bonus;
+      const owner=bonus && getBee(bonus[0]);
+      enhance.textContent=owner?'✦ Ascended '+owner.name+' · '+owner.ascName:'';
+      const upgraded=owner && enhance.getAttribute('aria-pressed')==='true';
       let amount=0, touched=0;
       flowers.forEach((tile,i)=>{
         const x=Math.abs(i%5-origin%5);
         const y=Math.abs(Math.floor(i/5)-Math.floor(origin/5));
-        const nectar=x>1||y>1 ? 0 : patterns[kind](x,y,+burn.value);
+        const extra=upgraded ? bonus[1](x,y,+burn.value) : 0;
+        const nectar=(x>1||y>1 ? 0 : patterns[kind](x,y,+burn.value))+extra;
+        tile.classList.toggle('id-extra',!!extra);
         if(nectar) {amount+=nectar; touched++;}
         tile.setAttribute('aria-pressed',String(i===origin));
         tile.setAttribute('aria-label','Row '+(Math.floor(i/5)+1)+', column '+(i%5+1)+', '+nectar+' nectar');
@@ -156,11 +208,20 @@ function mountIdeas(main) {
       burn.parentElement.hidden=kind!=='flame';
       burn.nextElementSibling.textContent=burn.value+'s';
       field.querySelector('output').textContent=amount+' nectar from '+touched+(touched===1?' flower':' flowers');
-      field.querySelector('.id-effect').textContent=tokens[kind].effect;
-      field.querySelector('.id-carriers').innerHTML=carrierButtons(kind);
+      field.querySelector('.id-effect').textContent=upgraded?owner.ascended:tokens[kind].effect;
+      field.querySelector('small').textContent=upgraded?'Gold shows the base harvest. Purple shows the extra nectar when the condition is met. This counts only the pattern.':'One pickup on full flowers, with space in your bag. Each number shows nectar taken from that flower.';
+      field.querySelector('.id-carriers').innerHTML=upgraded?beeButton(owner):carrierButtons(kind);
     }
     flowers.forEach((btn,i)=>btn.onclick=()=>{origin=i;paint()});
-    patternButtons.forEach(btn=>btn.onclick=()=>{kind=btn.dataset.pattern;paint()});
+    enhance.onclick=()=>{
+      enhance.setAttribute('aria-pressed',String(enhance.getAttribute('aria-pressed')!=='true'));
+      paint();
+    };
+    patternButtons.forEach(btn=>btn.onclick=()=>{
+      kind=btn.dataset.pattern;
+      enhance.setAttribute('aria-pressed','false');
+      paint();
+    });
     burn.oninput=paint;
     paint();
   }
@@ -213,9 +274,10 @@ function mountIdeas(main) {
   }
   function tokenBlock(id, showBees=false, partnerStage=-1) {
     const t = tokens[id];
+    const ascOnly=carriers(id).some(b=>b.ascDrops.includes(id));
     const activity = t.activity==='Both'?'Gather + combat':t.activity;
     return `<div class="id-token">
-      <div>${ideaTokenIcon(id)}<div><h3>${t.name}</h3><span>${activity} · ${t.chance===100/3?'1 in 3':t.chance+'%'} chance</span></div></div>
+      <div>${ideaTokenIcon(id)}<div><h3>${t.name}</h3><span>${ascOnly?'Ascended only · ':''}${activity} · ${t.chance===100/3?'1 in 3':t.chance+'%'} chance</span></div></div>
       <p>${t.effect}${id==='tumble' && partnerStage>=4?' At Legendary and Special, a full three-flower tip adds up to 8 on either side of the last flower.':''}</p>
       <small>Try every ${t.interval}s at most · ${t.cooldown}s cooldown</small>
       ${showBees?`<div class="id-carriers">${carrierButtons(id)}</div>`:''}
@@ -236,20 +298,28 @@ function mountIdeas(main) {
         <p>After a successful gather or basic hit, try the first listed token for that activity if it’s ready. If it’s waiting or misses, try one other ready token. Rotate through the other choices. This lets Poppy keep popping petals even when it also carries Red Boost.</p>
         <p>Each attempt starts that token’s interval. A success starts its cooldown too. Wait for both timers to finish. Each bee rolls separately and can produce one drop per action. Ascended Poppy and Dew can roll three separate pickups of their color boost.</p>
         <p>Drops last 10 seconds unless specified. Pick up Links, Last Light, Finish Line, Special Delivery, Patchwork Quilt and Oops! by hand. The pot breaks after 5 seconds even if you leave it. Link can reach up to five other eligible drops at any distance. A linked harvest starts at the original drop.</p>
+        <p>Ascended-only tokens join the end of that bee’s list. A free replay, counter or bonus harvest uses the base effect once. It can’t activate another Ascended ability, repeat itself or roll a token. Only the original set of three Poppy or Dew drops counts as a trio.</p>
         <p>Each flower gives only the nectar left in it. Stop at field edges and at a full bag. An extra harvest, instant delivery or bonus hit never rolls another token. A shatter can follow a normal harvest or Lightning but never another shatter.</p>
         <p>Stacks share a timer except for Converting Boost. Other timed effects refresh without adding charges. Each bee keeps its own attack charges. Only the bee that earned a token upgrade changes its own drops. A higher shared cap applies once across the hive. A lost target or expired window spends the drop.</p>
       </details>
       <div class="id-filters">
         <label>${icon('search')}<input type="search" aria-label="Search token names and carriers" placeholder="Find a token or bee" maxlength="70"></label>
         <select aria-label="Filter by activity"><option value="">All activities</option><option>Gather</option><option>Combat</option></select>
+        <button data-only-upgrades aria-pressed="false">Ascended only</button>
       </div>
       <div class="id-count" role="status"></div>
       <div class="id-pairs"></div>`;
     const filter=pane.querySelector('input'), activity=pane.querySelector('select');
+    const upgrades=pane.querySelector('[data-only-upgrades]');
+    upgrades.onclick=()=>{
+      upgrades.setAttribute('aria-pressed',String(upgrades.getAttribute('aria-pressed')!=='true'));
+      listTokens();
+    };
     function listTokens() {
       const term=filter.value.trim().toLowerCase();
       const ids=Object.keys(tokens).filter(id=>{
         const t=tokens[id];
+        if(upgrades.getAttribute('aria-pressed')==='true' && !carriers(id).some(b=>b.ascDrops.includes(id))) return false;
         const names=[t.name,...carriers(id).map(b=>b.name)];
         if(noob.some(b=>b.drops.includes(id))) names.push('Noob Bee');
         return (!activity.value||t.activity==='Both'||t.activity===activity.value) && names.join(' ').toLowerCase().includes(term);
@@ -366,18 +436,19 @@ function mountIdeas(main) {
           <div>${badge(b)}<h2 id="id-name">${b.name}</h2><strong data-role="${b.role}">${b.role} · ${b.trait} · ${b.color}</strong>
           <p>${b.character}</p><small>${b.look}</small></div>
         </div>
-        <p class="id-use">${b.use}</p>
+        <div class="id-compare" data-upgraded="${asc}">
+          <p class="id-use">${b.use}</p>
+          ${ascPanel(b)}
+        </div>
         ${replacements[b.id]?`<p class="id-source"><b>Possible rework of ${replacements[b.id][0]}.</b> ${replacements[b.id][1]}</p>`:''}
         <h3>Level 1 stats</h3>
         ${statBlock(b)}
         <p class="id-rate">Base gathering · ${fmtRate(gatherRate(b))} nectar/s on full flowers before travel and rest.</p>
-        <p class="id-ascend"><b>Ascended</b> ${b.ascended}</p>
         ${b.passive?`<div class="id-passive"><h3>Passive · ${b.passive[0]}</h3><p>${b.passive[1]}</p>
           ${b.phases?`<div class="id-phases"><b>Phase</b><b>Courier</b><b>Shared</b>${b.phases.map(row=>row.map(x=>`<span>${x}</span>`).join('')).join('')}</div>
             <small>Shared values need Ascension. Proposed cycle of 9–12 minutes of daylight and 3–6 minutes of night. Morning, midday and evening divide the daylight.</small>`:''}</div>`:''}
-        <h3>${b.drops.length>1?'Tokens · '+b.drops.length:'Tokens'}</h3>
+        <h3>${b.drops.length>1?'Base tokens · '+b.drops.length:'Base tokens'}</h3>
         ${b.drops.length?b.drops.map(id=>tokenBlock(id)).join(''):'<p>No base token drops. Hive deliveries could count toward rank progress.</p>'}
-        ${b.ascDrops.map(id=>`<h3>Ascended only</h3>${tokenBlock(id)}`).join('')}
         ${exampleFor(b)}
         <h3>Appears in hive synergies</h3>${related(b).map(formation).join('')}
         <h3>Tag bonuses</h3>
@@ -433,7 +504,8 @@ function mountIdeas(main) {
     if ('dismiss' in data) dialog.close();
     if ('decal' in data || 'asc' in data) {
       btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));
-      find('.id-portrait .id-art').outerHTML = art(focusBee,
+      dialog.querySelector('.id-compare').dataset.upgraded=find('[data-asc]').getAttribute('aria-pressed');
+      dialog.querySelector('.id-portrait .id-art').outerHTML = art(focusBee,
         find('[data-decal]').getAttribute('aria-pressed')==='true',
         find('[data-asc]').getAttribute('aria-pressed')==='true');
     }
@@ -441,6 +513,8 @@ function mountIdeas(main) {
       asc = !asc;
       btn.setAttribute('aria-pressed',String(asc));
       showGallery();
+      if (find('.id-lesson')) showStage();
+      updateAddress();
     }
     if ('artToggle' in data) {
       flat = !flat;

@@ -19,6 +19,16 @@ const ideasLink = '<a href="#ideas" class="ideas-link" data-category="ideas"><sv
 $('#navigation [data-category="bees"]').insertAdjacentHTML('afterend', ideasLink);
 
 // Load the concept gallery separately. It must never enter the playable catalog.
+// The concept stays separate from the playable Rare article and its stats.
+const noobIdeas = 'ideas?tab=noob';
+document.addEventListener('DOMContentLoaded',()=>{
+  const article = ARTICLES.find(a=>a.category==='bees' && beeDefinition(a)?.Id==='NoobBee');
+  if (article) RICH_SEARCH.push({
+    id:noobIdeas, article, group:'IDEAS', title:'Noob Bee · Regular to Special',
+    summary:'Design proposal · One partner, six stages and Lucky Mistake',
+    text:'Help Noob Bee grow through six rarities, from Regular to Special. See how Lucky Mistake changes a spilled honey pot. Explore the Ascended Noob Bee design and its first six lessons. NoobBee'
+  });
+},{once:true});
 let ideasReady;
 function openIdeas() {
   document.title = 'Bee ideas · ' + WIKI_NAME + ' Wiki';
@@ -28,8 +38,9 @@ function openIdeas() {
       new Promise((resolve, reject) => {
         const css = file.endsWith('.css');
         const el = document.createElement(css ? 'link' : 'script');
-        if (css) { el.rel = 'stylesheet'; el.href = file; }
-        else el.src = file;
+        const url = file+'?v=asc6';
+        if (css) { el.rel = 'stylesheet'; el.href = url; }
+        else el.src = url;
         el.onload = resolve;
         el.onerror = reject;
         document.head.append(el);
@@ -59,7 +70,11 @@ function articleTables(a){if(a.type==='Equipment shop')return shopInventory(a);r
 function article(a){
  const tabNames=a.quests?[['overview','Overview'],['quests','Quests'],['dialogue','Dialogue'],['notes','Sources']]:[['overview','Overview'],['notes','Sources']];
  $('#main').innerHTML=`<div class="breadcrumb"><a href="#home">Home</a><span>/</span><a href="#${a.category}">${categoryName(a.category)}</a><span>/</span><span>${esc(a.title)}</span></div><div class="article-grid ${a.type==='Equipment shop'?'shop-mode':''}"><article><div class="eyebrow">${esc(a.type)} / ${esc(WIKI_NAME.toUpperCase())} FIELD GUIDE</div><h1>${esc(a.title)}</h1><div class="article-meta"><span class="badge ${a.verified?'checked':''}">${status(a)}</span>${a.verified?'<a class="snapshot-date" href="#wiki-updates">Snapshot · '+esc(snapshotDateLabel(a))+'</a>':''}</div><p class="lead">${esc(a.summary)}</p>${gameScene(a)}<div class="tabs" role="tablist" aria-label="Article sections">${tabNames.map(([id,label],i)=>`<button id="tab-${id}" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-controls="article-content" data-tab="${id}">${label}</button>`).join('')}</div><div id="article-content" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div></article><aside class="article-aside" aria-label="Article facts">${a.image&&!a.scene?`<figure class="art"><img src="${assetPath(a.image)}" alt="${esc(a.imageLabel)}"><figcaption>${esc(a.imageLabel)}</figcaption></figure>`:''}<section class="panel"><h3>At a glance</h3><dl class="facts">${a.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section><section class="panel related"><h3>Connected pages</h3>${a.related.map(link).join('')}</section><p class="source">${a.verified?'Configuration checked in Studio. Values may change as Honeywild develops.':'This entry is being written. Undocumented details are not yet confirmed.'}</p></aside></div>`;
- if(a.category==='bees')enhanceBeeArticle(a);
+ if(a.category==='bees'){
+  enhanceBeeArticle(a);
+  if(beeDefinition(a)?.Id==='NoobBee') $('.article-grid .lead').insertAdjacentHTML('afterend',
+    `<a class="button-link" href="#${noobIdeas}">IDEAS · Noob Bee from Regular to Special →</a>`);
+ }
  const selectTab=key=>{
  document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===key);b.tabIndex=b.dataset.tab===key?0:-1});$('#article-content').setAttribute('aria-labelledby',`tab-${key}`);
  $('.article-grid').classList.toggle('quest-mode',key==='quests'||key==='dialogue');
