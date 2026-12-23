@@ -600,65 +600,104 @@ const beeIdeas = (() => {
   // Separate candidates for review. They do not enter the normal drop lists or alter saved kits.
   const harvestIdeas = {
     moonmoth:{
-      ...token('Moon Moth','Gather',20,8,90,'Become a fluffy moon moth for 8 + level seconds. Your tool gathers ×2 nectar. Every third successful swing opens both wings and sweeps three flowers on each side for 75% of Lunar’s Gather apiece.'),
-      owner:'lunar', theme:'Player transformation', slot:'Add a fourth drop',
-      tip:'Step across a fresh row before the third swing. Your wings can reach six flowers that the tool missed.',
-      detail:'The wings use Lunar’s Gather. Only your ordinary tool cut gets the morph multiplier. A wing sweep can’t count as another swing.'
+      ...token('Moon Moth','Gather',20,8,90,'Gain ×1.75 Tool Nectar. Each swing picks three extra flowers at random around your tool’s pattern. All the flowers in that swing get the multiplier.'),
+      owner:'lunar', theme:'Tool nectar', slot:'Add a fourth drop',
+      tip:'Try a smaller tool. Adding the same three flowers makes a bigger difference when your swing starts small.',
+      detail:'Suggested duration is 8 + level seconds. Start with the tool’s real pattern, rotated to face the swing. Sample distinct, nonempty flowers touching it, including diagonals. Stay in the same field segment. Take fewer if the edge is bare. Each extra flower uses one ordinary tool hit and cannot trigger another swing.'
     },
     jackpot:{
-      ...token('Lucky Break','Gather',22,7,70,'Double all nectar for 8 + level seconds. A golden leaf appears on a flower within three tiles. Cut it by hand to trade the remaining time for 4 seconds of ×3 nectar.'),
+      ...token('Lucky Break','Gather',22,7,70,'Multiply all fresh nectar by 1.25 + 0.05 × level for 10 + 0.5 × level seconds. Ascended Clover makes the bonus 50% stronger and the buff 25% shorter.'),
       owner:'clover', theme:'All nectar', slot:'Add a second drop',
-      tip:'Wait until the last second to take the leaf, or take it early if a big harvest is about to land.',
-      detail:'One leaf per cast. It disappears when the double harvest ends. If there is no suitable flower, keep the full ×2 window. Lucky Patch still works as usual.'
+      tip:'Collect it just before a big harvest. Ascended Clover packs the extra nectar into a shorter window.',
+      detail:'Ascension scales the part above ×1. Multiply (0.25 + 0.05 × level) by 1.5, then add 1. Multiply the original time by 0.75. The boost applies to tool, bee and ability harvests of every color. Converting stored nectar gets no bonus.'
     },
     teatime:{
-      ...token('Tea Time','Gather',25,6,45,'Kettle pours three steaming cups in a triangle. Walk through each cup to convert up to 50% of Kettle’s Convert from your bag. Finish all three within 8 seconds for ×2.5 red nectar for 8 + level seconds.'),
-      owner:'kettle', theme:'Red nectar & conversion', slot:'Add a fourth drop',
-      tip:'Drink the first two cups to make room. Save the last sip for the moment your red bees are ready.',
-      detail:'Each cup works once, even with an empty bag. Only carried nectar can convert. A charged Converter bonus raises the first cup’s cap once. The red multiplier applies to fresh nectar only.'
+      ...token('Tea Time','Gather',25,6,45,'Three teapots appear at random places in the field. Collect all three to give every bee Additional Convert Amount for 45 seconds. Each load gains Kettle’s Convert ÷ (3 − 0.05 × level).'),
+      owner:'kettle', theme:'Hive conversion', slot:'Add a fourth drop',
+      tip:'Pick up the last pot just before flying home. A bee keeps the larger load if Tea Time ends on the way to its cell.',
+      detail:'Put each pot on a different reachable tile. Collect them by hand in any order. Leave the field before the third and the set clears. Use Kettle’s leveled Convert before shared bonuses. Add the result to every bee’s load, including Kettle’s, before Convert Rate and Convert Rate At Hive. Round the final load once and cap it at the nectar left in the bag. Spin time stays the same.'
     },
     snowball:{
-      ...token('Snowball Run','Gather',30,6,28,'Push a snowball along your path for 6 seconds. Each of the first eight different flowers yields 75% of Frost’s Gather. The ball bursts over four fresh flowers for 100% each. Roll over three frozen flowers to triple the burst to twelve.'),
+      ...token('Snowball Run','Gather',30,6,28,'A snowball rolls across the field for 3 + 0.2 × level seconds. It grows as it gathers, and larger snowballs take more nectar. Ice Nectar grows it three times as fast. After 1.5 seconds total in fire, it melts.'),
       owner:'frost', theme:'Moving harvest', slot:'Add a fifth drop',
-      tip:'Lay down Pop Bubble and Ice Bomb first. Gather three frozen tiles on the way out, then steer toward untouched flowers.',
-      detail:'Count frozen tiles before draining them. Burst at the last tile, targeting the closest untouched flowers within three tiles. The roll and burst cannot trigger another shatter.'
+      tip:'An intact snowball gathers eight more flowers. Melting ends the run with one Vaporise burst instead and grants Melted Winter, +5% Ice Nectar for 10 seconds.',
+      detail:'Suggested tuning uses one fresh flower every 0.2s. Each gives 25% of Frost’s Gather × size. Size starts at ×1 and rises by 0.2 per Gather collected before bonuses, up to ×3. Count frozen nectar three times for growth only. An intact finish takes 50% of Gather × size from each of eight fresh neighbors. A melt uses one roll hit × (7 + remaining water seconds ÷ 15) and applies Vaporise Nectar once. The sample uses a dry finish. The ball keeps its earlier harvest either way.'
     },
     wishfan:{
-      ...token('Make a Wish','Gather',35,5,20,'Blow eight seeds in a fan two to three tiles ahead. Each lands on a different flower for 75% of Dandelion’s Gather. Walk back through the stem within 6 seconds to sweep four nearby untouched flowers for 150% each.'),
-      owner:'dandelion', theme:'Out and back', slot:'Try in place of Petal Pop',
-      tip:'Start near a field edge and face inward. A full return harvests 12 × Gather. Dandelion’s current Petal Pop reaches 3.25 × Gather.',
-      detail:'The stem grows on the Seed Drift flower if one is active, otherwise at pickup. Face the fan with your last step. Move at least two tiles from the stem before returning. The stem itself is saved for Seed Drift.'
+      ...token('Make a Wish','Gather',35,5,20,'Scatter eight seeds on random flowers. Each flower pays ×(5 + 0.1 × level) on its next successful harvest. A tool, a bee or even a bomb can use the seed.'),
+      owner:'dandelion', theme:'Single-use flowers', slot:'Try in place of Petal Pop',
+      tip:'Aim a bomb at a cluster of seeds. Only the marked flowers pay extra. Blast the same spot again to see what’s left.',
+      detail:'Choose distinct flowers in the field. One seed per flower. Multiply that flower’s normal payout once and leave the physical drain unchanged. An empty hit leaves the seed in place. The first successful hit spends it, even in a multi-hit ability. Unused seeds clear when you leave or scatter a new set.'
     }
   };
-  // Compute one cast, before bag and field limits. A single strongest field boost may
-  // multiply the tool, bee or ability harvest. The moth only doubles the tool portion.
-  function harvestResult(id,p,actions,boost=1){
-    const amount=(n,ratio)=>n*p.tile(ratio*p.G);
-    const n=Math.max(0,Math.floor(actions));
-    const duration=8+p.level;
+
+  // These small maps illustrate one field segment. Limit candidates before sampling.
+  function scatterFlowers(available,count,pattern=null,random=Math.random){
+    const choices=[...new Set(available)].filter(i=>!pattern || (!pattern.includes(i) &&
+      pattern.some(j=>Math.abs(i%5-j%5)<=1 && Math.abs(Math.floor(i/5)-Math.floor(j/5))<=1)));
+    const picked=[];
+    while(choices.length && picked.length<count) {
+      picked.push(choices.splice(Math.floor(random()*choices.length),1)[0]);
+    }
+    return picked;
+  }
+
+  // G is already leveled. Only the unboosted roll feeds growth. Fire intervals
+  // may be separated. End at the threshold before paying a simultaneous tick.
+  function snowballRun(p,{ice=false,fire=[]}){
+    const duration=3000+200*p.level;
+    let contact=0,elapsed=duration,covered=0;
+    for(const [from,end] of [...fire].sort((a,b)=>a[0]-b[0])){
+      const start=Math.max(from,covered);
+      const time=Math.max(0,Math.min(end,duration)-start);
+      covered=Math.max(covered,end);
+      if(contact+time>=1500){
+        elapsed=start+1500-contact;
+        contact=1500;
+        break;
+      }
+      contact+=time;
+    }
+    const melted=contact===1500;
+    let size=1,rolled=0;
+    const steps=[];
+    for(let ms=200;ms<=elapsed && (!melted || ms<elapsed);ms+=200){
+      const hit=p.G*.25*size;
+      rolled+=p.tile(hit);
+      size=Math.min(3,size+.2*(hit/p.G)*(ice?3:1));
+      steps.push(size);
+    }
+    const finish=melted?p.tile(.25*p.G*size*7):8*p.tile(.5*p.G*size);
+    return {duration:duration/1000,elapsed:elapsed/1000,contact:contact/1000,melted,size,steps,rolled,finish,total:rolled+finish};
+  }
+
+  function harvestResult(id,p,state={}){
+    const L=p.level;
     switch(id){
       case 'moonmoth':{
-        const sweeps=Math.floor(n/3);
-        return {duration,sweeps,tool:2*boost,bonus:amount(sweeps*6,.75)*boost};
+        const flowers=state.pattern.length+state.extra.length;
+        return {duration:8+L,flowers,tool:1.75,equivalent:flowers*1.75};
       }
       case 'jackpot':{
-        const banked=n>=duration?duration:n;
-        const triple=banked<duration?4:0;
-        return {duration,banked,triple,total:banked+triple};
+        const bonus=(.25+.05*L)*(state.ascended?1.5:1);
+        return {multiplier:1+bonus,duration:(10+.5*L)*(state.ascended ? .75 : 1)};
       }
       case 'teatime':{
-        const cups=Math.min(3,n);
-        return {duration:cups===3?duration:0,cups,cap:Math.round(.5*cups*p.C+(cups?p.extraLoad:0))};
+        const count=new Set(state.collected).size;
+        const divisor=3-.05*L;
+        const amount=count===3?p.C/divisor:0;
+        return {count,divisor,amount,duration:count===3?45:0,load:C=>Math.round(C+amount)};
       }
-      case 'snowball':{
-        const burst=n>=3?12:4;
-        return {burst,flowers:8+burst,bonus:amount(8,.75)+amount(burst,1)};
-      }
+      case 'snowball':return snowballRun(p,state);
       case 'wishfan':{
-        const back=n?4:0;
-        return {flowers:8+back,bonus:amount(8,.75)+amount(back,1.5)};
+        const multiplier=5+.1*L;
+        const hits=[...new Set(state.patch)];
+        const used=state.base>0?hits.filter(i=>state.seeds.includes(i)):[];
+        const perSeed=state.base*multiplier;
+        const total=(hits.length-used.length)*state.base+used.length*perSeed;
+        return {multiplier,perSeed,total,used,remaining:state.seeds.filter(i=>!used.includes(i))};
       }
     }
   }
-  return {harvestIdeas,harvestResult,projection,durations,levelChoices,fieldCast,patterns,noobUnlocks,bees, tokens, recipes, tags, noob, luckyMistake, replacements};
+  return {harvestIdeas,scatterFlowers,harvestResult,projection,durations,levelChoices,fieldCast,patterns,noobUnlocks,bees, tokens, recipes, tags, noob, luckyMistake, replacements};
 })();

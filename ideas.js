@@ -500,17 +500,50 @@ function mountIdeas(main) {
     const pane=find('[data-section="harvest"]');
     const t=harvestIdeas[chosen],b=getBee(t.owner),p=statsAt(b);
     const [interval,cooldown]=timers(t,b);
-    const maxTime=8+p.level;
-    const controls={
-      moonmoth:['Successful swings',[[2,'2'],[3,'3'],[6,'6'],[9,'9']],6],
-      jackpot:['Cut the golden leaf',[[0,'Now'],[Math.floor(maxTime/2),'Halfway'],[maxTime-1,'Last second'],[maxTime,'Skip it']],maxTime-1],
-      teatime:['Cups collected',[[0,'None'],[1,'One'],[2,'Two'],[3,'Three']],3],
-      snowball:['Frozen flowers on the path',[[0,'None'],[1,'One'],[2,'Two'],[3,'3 or more']],3],
-      wishfan:['After the seeds land',[[0,'Keep walking'],[1,'Return to the stem']],1]
-    };
-    const [prompt,choices,initial]=controls[chosen];
-    const state=trials[chosen]??={index:choices.findIndex(([n])=>n===initial),boost:1};
-    const boosts=[[1,'None'],[1.75,'Sweet Embrace'],[2,'Night Mark or Lucky Break'],[2.5,'Tea Time · red flowers'],[3,'Golden leaf']];
+    const state=trials[chosen]??={};
+    const cells=Array.from({length:25},(_,i)=>i);
+    const draw=(n,pattern)=>beeIdeas.scatterFlowers(cells,n,pattern);
+    const shapes=[[12],[11,12,13],[7,11,12,13,17]];
+    const fires=[[],[[0,1400]],[[0,750],[1500,2250]],[[0,1500]]];
+    const picks=(key,title,labels)=>`<strong>${title}</strong>
+      <div class="id-harvest-picks" role="group" aria-label="${title}">${labels.map((label,i)=>
+        `<button data-choice="${key}" data-pick="${i}">${label}</button>`).join('')}</div>`;
+    const board=(label,help,buttons)=>`<div class="id-trial-garden">
+      <div class="id-trial-bed" role="group" aria-label="${label}">${cells.map(i=>buttons?
+        `<button data-cell="${i}"></button>`:'<span aria-hidden="true"></span>').join('')}</div>
+      <div class="id-trial-tools">${help}</div></div>`;
+    let controls;
+    if(chosen==='moonmoth'){
+      state.shape??=2;
+      state.extra??=draw(3,shapes[state.shape]);
+      controls=board('Tool footprint',picks('shape','Tool pattern',['Dot','Row','Cross'])+
+        `<small><b class="id-honey-key">✿</b> Tool pattern<br><b class="id-lunar-key">✦</b> Extra flowers</small>
+        <button data-action="roll">Swing again</button>`,false);
+    }else if(chosen==='jackpot'){
+      state.mode=Number(asc);
+      controls=picks('mode','Clover Bee',['Normal','✦ Ascended'])+'<div class="id-buff-bar" aria-hidden="true"></div>';
+    }else if(chosen==='teatime'){
+      state.pots??=draw(3);
+      state.collected??=[];
+      state.bee??='button';
+      controls=board('Collect three teapots',`<strong>Pick up the teapots</strong>
+        <label>Compare loads with<select data-recipient>${rosterOptions()}</select></label>
+        <button data-action="reset">Scatter again</button>`,true);
+    }else if(chosen==='snowball'){
+      state.ice??=0;
+      state.heat??=0;
+      controls=picks('ice','Flowers on the route',['Ordinary','Frozen'])+
+        picks('heat','Time in fire',['None','1.4s','2 × 0.75s','1.5s'])+
+        '<div class="id-snow-track" aria-hidden="true"></div>';
+    }else{
+      if(state.last && state.last.level!==p.level)state.last=null;
+      state.seeds??=draw(8);
+      state.base??=100;
+      controls=board('Aim a bomb at any flower',`<strong>Tap to blast a 3 × 3 patch</strong>
+        <small><b class="id-honey-key">✦</b> Seeded · <b class="id-lunar-key">✓</b> Used</small>
+        <label>Base hit per flower<select data-base>${[0,25,100,250].map(n=>`<option value="${n}">${n||'Empty hit'}</option>`).join('')}</select></label>
+        <button data-action="reset">Scatter again</button>`,true);
+    }
     pane.innerHTML=`
       <div class="id-harvest-choices" role="group" aria-label="Proposed harvest tokens">${Object.entries(harvestIdeas).map(([id,k])=>
         `<button data-harvest="${id}" aria-pressed="${id===chosen}">${ideaTokenIcon(id)}<span>${k.name}<small>${getBee(k.owner).name}</small></span></button>`).join('')}</div>
@@ -525,11 +558,7 @@ function mountIdeas(main) {
           <h2>${t.name}</h2>
           <p>${t.effect}</p>
           <div class="id-harvest-action">
-            <div class="id-recipe-title">
-              <strong>${prompt}</strong>
-              ${chosen==='moonmoth'?`<label>Field boost <select aria-label="Field boost">${boosts.map(([v,label])=>`<option value="${v}"${state.boost===v?' selected':''}>${label}</option>`).join('')}</select></label>`:''}
-            </div>
-            <div class="id-harvest-picks" role="group" aria-label="${prompt}">${choices.map(([,label],i)=>`<button data-pick="${i}">${label}</button>`).join('')}</div>
+            ${controls}
             <output aria-live="polite"></output>
           </div>
           <p class="id-harvest-tip">${t.tip}</p>
@@ -538,36 +567,129 @@ function mountIdeas(main) {
       </article>
       <details class="id-rules"><summary>How the harvest works</summary>
         <p>${t.detail}</p>
-        <p>These five trials leave the gallery’s base kits intact. Pick them up by hand in the same field. They expire after 10 seconds on the ground. Each player can run one copy of each effect. Duplicates share its cooldown.</p>
-        <p>Use the strongest applicable timed nectar multiplier. Sweet Embrace, Night Mark, Lucky Break and Tea Time share that slot for this preview. Moon Moth doubles tool cuts separately, up to ×6 with the golden leaf. Ordinary color stacks remain separate. Bag conversion never receives these multipliers.</p>
-        <p>Examples assume full flowers and room in the bag. Extra harvests stay in the field, respect available nectar and never roll another token. Level choices and matching flowers affect the caster. A charged Gatherer adds 15% of Gather once per distinct flower. The projections assume fresh flowers for each wing sweep.</p>
+        <p>These are optional trials. The gallery keeps each bee’s original kit. Pick up the first token by hand within 10 seconds. Copies of the same bee share a cooldown. Only one instance of each effect can be active per player.</p>
+        <p>Use the strongest timed nectar boost from Lucky Break, Sweet Embrace or Night Mark. Moon Moth applies separately to tools. A seed multiplies just its own flower’s payout. Conversion never receives harvest multipliers.</p>
+        <p>Samples assume full flowers, room in the bag and no extra field buffs. Frost’s preview includes your Gather choices, matching flowers and a charged Gatherer’s bonus once per distinct flower. Extra hits cannot roll a new token.</p>
       </details>`;
-    const result=pane.querySelector('output');
-    const buttons=pane.querySelectorAll('[data-pick]');
-    const boost=pane.querySelector('select');
-    function previewCast(){
-      buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===state.index)));
-      const n=choices[state.index][0];
-      const out=beeIdeas.harvestResult(chosen,p,n,state.boost);
-      const note=p.extraGather?' · Rank 1 included':'';
-      let headline,detail;
-      if(chosen==='moonmoth'){
-        headline=state.boost>1?`×${out.tool} tool nectar during overlap`:`×2 tool nectar for ${out.duration}s`;
-        detail=`${out.sweeps} wing sweep${out.sweeps===1?'':'s'} · ${fmtRate(out.bonus)} extra nectar from ${out.sweeps*6} flowers${note}.${state.boost>1?' Only swings during the overlap count here.':''}`;
-      }else if(chosen==='jackpot'){
-        headline=`${out.banked?'×2 for '+out.banked+'s':''}${out.triple?(out.banked?' then ':'')+'×3 for 4s':''}`;
-        detail=`${out.total} boosted seconds in all. At a steady pace you gain as much extra nectar as ${out.banked+out.triple*2} unboosted seconds.`;
-      }else if(chosen==='teatime'){
-        headline=out.duration?`×2.5 red nectar for ${out.duration}s`:'Finish all three for the red boost';
-        detail=`Convert up to ${out.cap} nectar from your bag${p.extraLoad&&out.cups?' including one Rank 1 bonus':''}. A cup holds half of Kettle’s ${p.C} Convert.`;
-      }else{
-        headline=`${fmtRate(out.bonus)} nectar from ${out.flowers} flowers`;
-        detail=chosen==='snowball'?`Eight on the path and ${out.burst} in the burst${note}.`:`Eight in the fan${n?' and four on the return':''}${note}.`;
-      }
-      result.innerHTML=`<b>${headline}</b><span>${detail}</span>`;
+    const action=pane.querySelector('.id-harvest-action');
+    const result=action.querySelector('output');
+    const tiles=action.querySelectorAll('.id-trial-bed > *');
+    const precise=n=>Number(n.toFixed(3));
+    const outcome=options=>beeIdeas.harvestResult(chosen,p,options);
+    const show=(headline,detail)=>{result.innerHTML=`<b>${headline}</b><span>${detail}</span>`};
+    function paint(i,kind,symbol,label){
+      const tile=tiles[i];
+      tile.className=kind;
+      tile.innerHTML=symbol;
+      if(label)tile.setAttribute('aria-label',label+' · row '+(1+Math.floor(i/5))+', column '+(1+i%5));
     }
-    buttons.forEach((btn,i)=>btn.onclick=()=>{state.index=i;previewCast()});
-    if(boost)boost.onchange=()=>{state.boost=Number(boost.value);previewCast()};
+    function previewCast(){
+      for(const btn of action.querySelectorAll('[data-choice]')){
+        btn.setAttribute('aria-pressed',String(state[btn.dataset.choice]===Number(btn.dataset.pick)));
+      }
+      if(chosen==='moonmoth'){
+        const pattern=shapes[state.shape];
+        const out=outcome({pattern,extra:state.extra});
+        for(const i of cells){
+          if(pattern.includes(i))paint(i,'is-gold','✿');
+          else if(state.extra.includes(i))paint(i,'is-violet','✦');
+          else paint(i,'','✿');
+        }
+        show(`×${out.tool} Tool Nectar for ${out.duration}s`,
+          `${pattern.length} + ${state.extra.length} = ${out.flowers} flowers per swing. On equal flowers that’s ${out.equivalent} ordinary flower hits, or ×${fmtRate(out.equivalent/pattern.length)} the original swing.`);
+      }else if(chosen==='jackpot'){
+        const out=outcome({ascended:asc});
+        const regular=outcome({ascended:false});
+        const extra=(out.multiplier-1)*100;
+        action.querySelector('.id-buff-bar').innerHTML=Array.from({length:16},(_,i)=>
+          `<i class="${i<Math.round(16*out.duration/regular.duration)?'is-active':''}"></i>`).join('');
+        show(`×${precise(out.multiplier)} nectar for ${precise(out.duration)}s`,
+          `+${fmtRate(extra)}% nectar at level ${p.level}. ${asc?
+            `The normal +${fmtRate((regular.multiplier-1)*100)}% bonus grows by half. You keep 75% of the ${regular.duration}s window.`:
+            'Applies to your tool, your bees and their gathering abilities.'}`);
+      }else if(chosen==='teatime'){
+        const out=outcome(state);
+        const other=noob[0].id===state.bee?noob[0]:getBee(state.bee);
+        const recipient=statsAt(other);
+        for(const i of cells){
+          const pot=state.pots.includes(i),taken=state.collected.includes(i);
+          tiles[i].disabled=!pot||taken;
+          if(taken)paint(i,'is-gold','✓','Collected');
+          else if(pot)paint(i,'is-pot',ideaTokenIcon('teatime'),'Take teapot');
+          else paint(i,'','✿','Flower');
+        }
+        const formula=`${p.C} ÷ ${fmtRate(out.divisor)}`;
+        show(out.duration?`+${fmtRate(out.amount)} Additional Convert Amount · ${out.duration}s`:`${out.count} / 3 teapots collected`,
+          out.duration?`${formula} added to every load. Kettle goes from ${Math.round(p.C)} to ${out.load(p.C)}. ${other.id==='kettle'?'':`${other.name} goes from ${Math.round(recipient.C)} to ${out.load(recipient.C)}. `}Full loads before other bonuses. Spin times stay the same.`:
+          `Collect all three for +${fmtRate(p.C/out.divisor)} per bee load (${formula}). Kettle’s ${p.cs}s spin stays the same.`);
+      }else if(chosen==='snowball'){
+        const out=outcome({ice:state.ice,fire:fires[state.heat]});
+        const track=action.querySelector('.id-snow-track');
+        track.innerHTML=Array.from({length:Math.round(out.duration*5)},(_,i)=>
+          `<i class="${out.steps[i]?'size-'+Math.round(out.steps[i]*2):'stopped'}"></i>`).join('');
+        track.classList.toggle('is-melted',out.melted);
+        show(`${out.melted?'Vaporise':'Intact finish'} · ${fmtRate(out.total)} nectar`,
+          `Rolled ${out.elapsed}s of ${out.duration}s · ${out.contact}s in fire · ×${fmtRate(out.size)} size. ${fmtRate(out.rolled)} on the path + ${fmtRate(out.finish)} ${out.melted?'in steam. Melted Winter grants +5% Ice Nectar for 10s.':'from eight more flowers.'}`);
+      }else{
+        const out=outcome({base:state.base,seeds:state.seeds,patch:[]});
+        for(const i of cells){
+          const hit=state.last?.patch.includes(i);
+          if(state.seeds.includes(i))paint(i,'is-gold','✦','Blast seeded flower');
+          else if(state.last?.used.includes(i))paint(i,'is-violet','✓','Blast spent flower');
+          else paint(i,'','✿','Blast flower');
+          tiles[i].classList.toggle('is-hit',!!hit);
+        }
+        const last=state.last;
+        show(`×${precise(out.multiplier)} once · ${state.base} → ${fmtRate(out.perSeed)} nectar`,
+          (last?`${fmtRate(last.total)} in the last blast. ${last.used.length} of ${last.patch.length} flowers used a seed. `:'')+
+          `${state.seeds.length} seeds left. ${state.base?'Other flowers still give '+state.base+'.':'Empty hits leave seeds in place.'}`);
+      }
+    }
+    const receiver=action.querySelector('[data-recipient]');
+    if(receiver){
+      receiver.value=state.bee;
+      receiver.onchange=()=>{state.bee=receiver.value;previewCast()};
+    }
+    const base=action.querySelector('[data-base]');
+    if(base){
+      base.value=state.base;
+      base.onchange=()=>{state.base=Number(base.value);state.last=null;previewCast()};
+    }
+    action.onclick=event=>{
+      const button=event.target.closest('button');
+      if(!button || button.disabled)return;
+      const {choice,pick,cell}=button.dataset;
+      if(choice)state[choice]=Number(pick);
+      if(chosen==='moonmoth'){
+        state.extra=draw(3,shapes[state.shape]);
+      }else if(chosen==='jackpot'){
+        asc=!!state.mode;
+        find('[data-asc-toggle]').setAttribute('aria-pressed',String(asc));
+        pane.querySelector('.id-harvest-picture').innerHTML=ideaBeeArt(b.id,false,asc)+ideaTokenIcon(chosen);
+        showGallery();
+        if(find('.id-lesson'))showStage();
+        updateAddress();
+      }else if(chosen==='teatime'){
+        if(cell!==undefined){
+          state.collected.push(Number(cell));
+        }else{
+          state.pots=draw(3);
+          state.collected=[];
+        }
+      }else if(chosen==='wishfan'){
+        if(cell!==undefined){
+          const center=Number(cell);
+          const patch=cells.filter(i=>Math.abs(i%5-center%5)<=1 && Math.abs(Math.floor(i/5)-Math.floor(center/5))<=1);
+          const blast=outcome({patch,seeds:state.seeds,base:state.base});
+          state.last={...blast,patch,level:p.level};
+          state.seeds=blast.remaining;
+        }else{
+          state.seeds=draw(8);
+          state.last=null;
+        }
+      }
+      previewCast();
+    };
     previewCast();
   }
   function renderTokens() {
