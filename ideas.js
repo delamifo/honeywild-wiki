@@ -526,7 +526,12 @@ function mountIdeas(main) {
       state.pots??=draw(3);
       state.collected??=[];
       state.bee??='button';
+      state.convert??=0;
       controls=board('Collect three teapots',`<strong>Pick up the teapots</strong>
+        <label>Kettle’s Convert<select data-tea-convert>
+          <option value="0">Level ${p.level} · ${p.C}</option>
+          <optgroup label="Future examples">${[1000,16000,100000,1000000,2000000,3000000,3165623,5000000].map(n=>`<option value="${n}">${n.toLocaleString('en-US')}</option>`).join('')}</optgroup>
+        </select></label>
         <label>Compare loads with<select data-recipient>${rosterOptions()}</select></label>
         <button data-action="reset">Scatter again</button>`,true);
     }else if(chosen==='snowball'){
@@ -608,7 +613,8 @@ function mountIdeas(main) {
             `The normal +${fmtRate((regular.multiplier-1)*100)}% bonus grows by half. You keep 75% of the ${regular.duration}s window.`:
             'Applies to your tool, your bees and their gathering abilities.'}`);
       }else if(chosen==='teatime'){
-        const out=outcome(state);
+        const C=state.convert||p.C;
+        const out=beeIdeas.harvestResult(chosen,{...p,C},state);
         const other=noob[0].id===state.bee?noob[0]:getBee(state.bee);
         const recipient=statsAt(other);
         for(const i of cells){
@@ -618,10 +624,10 @@ function mountIdeas(main) {
           else if(pot)paint(i,'is-pot',ideaTokenIcon('teatime'),'Take teapot');
           else paint(i,'','✿','Flower');
         }
-        const formula=`12 × (${p.C} ÷ 152)<sup>2/3</sup>`;
+        const source=state.convert?`Future example at ${C.toLocaleString('en-US')} Convert. `:'';
         show(out.duration?`+${fmtRate(out.amount)} Additional Convert Amount · ${out.duration}s`:`${out.count} / 3 teapots collected`,
-          out.duration?`${formula} added to every load. Kettle goes from ${Math.round(p.C)} to ${out.load(p.C)}. ${other.id==='kettle'?'':`${other.name} goes from ${Math.round(recipient.C)} to ${out.load(recipient.C)}. `}Full loads before other bonuses. Spin times stay the same.`:
-          `Collect all three for +${fmtRate(out.bonus)} per bee load (${formula}). Kettle’s ${p.cs}s spin stays the same.`);
+          out.duration?`${source}Kettle goes from ${Math.round(C).toLocaleString('en-US')} to ${out.load(C).toLocaleString('en-US')}. ${other.id==='kettle'?'':`${other.name} goes from ${Math.round(recipient.C)} to ${out.load(recipient.C)}. `}Full loads before other bonuses. Spin times stay the same.`:
+          `${source}Collect all three for +${fmtRate(out.bonus)} per bee load. Kettle’s ${p.cs}s spin stays the same.`);
       }else if(chosen==='snowball'){
         const out=outcome({ice:state.ice,fire:fires[state.heat]});
         const track=action.querySelector('.id-snow-track');
@@ -644,6 +650,11 @@ function mountIdeas(main) {
           (last?`${fmtRate(last.total)} in the last blast. ${last.used.length} of ${last.patch.length} flowers used a seed. `:'')+
           `${state.seeds.length} seeds left. ${state.base?'Other flowers still give '+state.base+'.':'Empty hits leave seeds in place.'}`);
       }
+    }
+    const convert=action.querySelector('[data-tea-convert]');
+    if(convert){
+      convert.value=state.convert;
+      convert.onchange=()=>{state.convert=Number(convert.value);previewCast()};
     }
     const receiver=action.querySelector('[data-recipient]');
     if(receiver){
