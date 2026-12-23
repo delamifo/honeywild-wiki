@@ -618,10 +618,10 @@ function mountIdeas(main) {
           else if(pot)paint(i,'is-pot',ideaTokenIcon('teatime'),'Take teapot');
           else paint(i,'','✿','Flower');
         }
-        const formula=`${p.C} ÷ ${fmtRate(out.divisor)}`;
+        const formula=`12 × (${p.C} ÷ 152)<sup>2/3</sup>`;
         show(out.duration?`+${fmtRate(out.amount)} Additional Convert Amount · ${out.duration}s`:`${out.count} / 3 teapots collected`,
           out.duration?`${formula} added to every load. Kettle goes from ${Math.round(p.C)} to ${out.load(p.C)}. ${other.id==='kettle'?'':`${other.name} goes from ${Math.round(recipient.C)} to ${out.load(recipient.C)}. `}Full loads before other bonuses. Spin times stay the same.`:
-          `Collect all three for +${fmtRate(p.C/out.divisor)} per bee load (${formula}). Kettle’s ${p.cs}s spin stays the same.`);
+          `Collect all three for +${fmtRate(out.bonus)} per bee load (${formula}). Kettle’s ${p.cs}s spin stays the same.`);
       }else if(chosen==='snowball'){
         const out=outcome({ice:state.ice,fire:fires[state.heat]});
         const track=action.querySelector('.id-snow-track');

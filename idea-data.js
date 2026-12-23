@@ -612,10 +612,10 @@ const beeIdeas = (() => {
       detail:'Ascension scales the part above ×1. Multiply (0.25 + 0.05 × level) by 1.5, then add 1. Multiply the original time by 0.75. The boost applies to tool, bee and ability harvests of every color. Converting stored nectar gets no bonus.'
     },
     teatime:{
-      ...token('Tea Time','Gather',25,6,45,'Three teapots appear at random places in the field. Collect all three to give every bee Additional Convert Amount for 45 seconds. Each load gains Kettle’s Convert ÷ (3 − 0.05 × level).'),
+      ...token('Tea Time','Gather',25,6,45,'Three teapots appear at random places in the field. Collect all three to give every bee Additional Convert Amount for 45 seconds. At level 1 that’s +12 per load. The bonus grows more slowly than Kettle’s Convert and caps at +275.'),
       owner:'kettle', theme:'Hive conversion', slot:'Add a fourth drop',
       tip:'Pick up the last pot just before flying home. A bee keeps the larger load if Tea Time ends on the way to its cell.',
-      detail:'Put each pot on a different reachable tile. Collect them by hand in any order. Leave the field before the third and the set clears. Use Kettle’s leveled Convert before shared bonuses. Add the result to every bee’s load, including Kettle’s, before Convert Rate and Convert Rate At Hive. Round the final load once and cap it at the nectar left in the bag. Spin time stays the same.'
+      detail:'Put each pot on a different reachable tile. Collect them by hand in any order. Leave the field before the third and the set clears. The bonus is 12 × (C ÷ 152)^(2/3), capped at 275. C is Kettle’s leveled Convert before shared bonuses. At 1,000 Convert this gives +42.13. The cap needs about 16,675 Convert, well beyond today’s levels. Add the result to every bee’s load, including Kettle’s, before Convert Rate and Convert Rate At Hive. Round the final load once and cap it at the nectar left in the bag. Spin time stays the same.'
     },
     snowball:{
       ...token('Snowball Run','Gather',30,6,28,'A snowball rolls across the field for 3 + 0.2 × level seconds. It grows as it gathers, and larger snowballs take more nectar. Ice Nectar grows it three times as fast. After 1.5 seconds total in fire, it melts.'),
@@ -684,9 +684,9 @@ const beeIdeas = (() => {
       }
       case 'teatime':{
         const count=new Set(state.collected).size;
-        const divisor=3-.05*L;
-        const amount=count===3?p.C/divisor:0;
-        return {count,divisor,amount,duration:count===3?45:0,load:C=>Math.round(C+amount)};
+        const bonus=Math.min(275,12*(p.C/152)**(2/3));
+        const amount=count===3?bonus:0;
+        return {count,bonus,amount,duration:count===3?45:0,load:C=>Math.round(C+amount)};
       }
       case 'snowball':return snowballRun(p,state);
       case 'wishfan':{
